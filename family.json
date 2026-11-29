@@ -1,12 +1,12 @@
 {
   "format": "formai-family",
   "format_version": 1,
-  "generated": "2026-11-29T02:30:37Z",
+  "generated": "2026-11-29T10:54:02Z",
   "source": {
     "repository": "nodemode-dev/formcompiler",
     "registry_version": "0.25.1"
   },
-  "content_sha256": "661ec53ae7652b1cf4b54bf11154ff1d2475ebfa3fc3c7e2747feea779e23aac",
+  "content_sha256": "148210ad52dad94ac4d33ca615e6390447090277a3aafe4b841972ee64d02a83",
   "apps": [
     {
       "id": "formai",
@@ -219,10 +219,10 @@
         "skills": ".claude/skills"
       },
       "release": {
-        "version": "0.9.4",
-        "tag": "v0.9.4",
-        "published": "2026-11-29T00:13:39Z",
-        "url": "https://github.com/nodemode-dev/formcraft/releases/tag/v0.9.4",
+        "version": "0.11.0",
+        "tag": "v0.11.0",
+        "published": "2026-11-29T06:03:09Z",
+        "url": "https://github.com/nodemode-dev/formcraft/releases/tag/v0.11.0",
         "skills": [
           "formcraft-driving",
           "formcraft-harness"
@@ -447,10 +447,10 @@
         "skills": ".claude/skills"
       },
       "release": {
-        "version": "0.11.0",
-        "tag": "v0.11.0",
-        "published": "2026-11-25T21:09:55Z",
-        "url": "https://github.com/nodemode-dev/form.ext/releases/tag/v0.11.0",
+        "version": "0.12.2",
+        "tag": "v0.12.2",
+        "published": "2026-11-29T06:51:12Z",
+        "url": "https://github.com/nodemode-dev/form.ext/releases/tag/v0.12.2",
         "skills": [
           "formcut-mcp",
           "formdeck-harness",
@@ -1439,10 +1439,10 @@
         "skills": ".claude/skills"
       },
       "release": {
-        "version": "2.8.2",
-        "tag": "v2.8.2",
-        "published": "2026-11-27T00:19:08Z",
-        "url": "https://github.com/nodemode-dev/formvis/releases/tag/v2.8.2",
+        "version": "2.8.4",
+        "tag": "v2.8.4",
+        "published": "2026-11-29T06:03:10Z",
+        "url": "https://github.com/nodemode-dev/formvis/releases/tag/v2.8.4",
         "skills": [
           "formvis-colour-science",
           "formvis-driving",
