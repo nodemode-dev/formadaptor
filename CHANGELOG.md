@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0 · 2026-12-02
+
+- `spec/ids.json` gains FormCite (`nodemode-dev/formcite`, catalogue and site id `formcite`) and FormLedger (`nodemode-dev/formledger`, catalogue and site id `formledger`). formcompiler 0.26.0 registers both, and the spec build stopped with "spec/ids.json is not in step with the registry" until they were paired. The file now pairs all 39 registry entries.
+- The spec build runs every 12 hours instead of every hour: `hourly.yml` is now `spec.yml`, named `spec`, at `33 */12 * * *` (00:33 and 12:33 UTC), and can still be run by hand (Actions, spec, Run workflow). formcompiler's `adaptor.yml` follows 15 minutes later in its own pull request, and formai-github.zsh 1.9.0 adds `fadaptor`, which runs both by hand.
+- 82 tests in 5 files.
+
 ## v0.3.1 · 2026-11-25
 
 - `plan` writes no plan when its branch is already the head of an open pull request in the target, so formcompiler's `adaptor.yml` starts no `propose` job, and asks for no approval, while a proposal waits for a merge.
