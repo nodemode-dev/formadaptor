@@ -1,12 +1,12 @@
 {
   "format": "formai-family",
   "format_version": 1,
-  "generated": "2026-12-01T16:31:27Z",
+  "generated": "2026-12-02T17:31:41Z",
   "source": {
     "repository": "nodemode-dev/formcompiler",
-    "registry_version": "0.25.1"
+    "registry_version": "0.26.0"
   },
-  "content_sha256": "37ec93115fc3072df0121d5d54bfb9784585d29b844c7dc746c05b66ee4baed0",
+  "content_sha256": "7f79b72f33ce29a9834364bec3aae513b227bf888dbe96ae560d6b082debf068",
   "apps": [
     {
       "id": "formai",
@@ -26,10 +26,10 @@
         "skills": ".claude/skills"
       },
       "release": {
-        "version": "0.73.2",
-        "tag": "v0.73.2",
-        "published": "2026-11-27T04:47:52Z",
-        "url": "https://github.com/nodemode-dev/formportal/releases/tag/v0.73.2",
+        "version": "0.75.0",
+        "tag": "v0.75.0",
+        "published": "2026-12-02T04:11:41Z",
+        "url": "https://github.com/nodemode-dev/formportal/releases/tag/v0.75.0",
         "skills": [
           "formportal-harness",
           "formportal-skillset"
@@ -202,6 +202,34 @@
       }
     },
     {
+      "id": "formcite",
+      "public": true,
+      "app": "formcite",
+      "repo": "formcite",
+      "repository": "nodemode-dev/formcite",
+      "site": "formcite",
+      "name": "FormCite",
+      "kind": "citations",
+      "summary": "Reference library and citation formatting: import, organize and cite in any CSL style.",
+      "licence": "GPL-3.0-only",
+      "state": "live",
+      "launcher": "formcite",
+      "agents": {
+        "mcp": true,
+        "skills": ".claude/skills"
+      },
+      "release": {
+        "version": "0.15.2",
+        "tag": "v0.15.2",
+        "published": "2026-12-02T04:11:40Z",
+        "url": "https://github.com/nodemode-dev/formcite/releases/tag/v0.15.2",
+        "skills": [
+          "formcite",
+          "formcite-harness"
+        ]
+      }
+    },
+    {
       "id": "formcraft",
       "public": true,
       "app": "formcraft",
@@ -247,10 +275,10 @@
         "skills": ".claude/skills"
       },
       "release": {
-        "version": "2.21.1",
-        "tag": "v2.21.1",
-        "published": "2026-12-01T05:47:53Z",
-        "url": "https://github.com/nodemode-dev/formcut/releases/tag/v2.21.1",
+        "version": "2.22.0",
+        "tag": "v2.22.0",
+        "published": "2026-12-01T17:49:53Z",
+        "url": "https://github.com/nodemode-dev/formcut/releases/tag/v2.22.0",
         "skills": [
           "formcut-mcp",
           "formcut-skillset"
@@ -550,6 +578,33 @@
           "tabs": 6
         },
         "extensions": null
+      }
+    },
+    {
+      "id": "formledger",
+      "public": true,
+      "app": "formledger",
+      "repo": "formledger",
+      "repository": "nodemode-dev/formledger",
+      "site": "formledger",
+      "name": "FormLedger",
+      "kind": "ledger",
+      "summary": "Books for a small company: sales, purchases, payments and stock as numbered documents that post to shared ledgers, local-first.",
+      "licence": "Apache-2.0",
+      "state": "live",
+      "launcher": "formledger",
+      "agents": {
+        "mcp": false,
+        "skills": ".claude/skills"
+      },
+      "release": {
+        "version": "0.15.1",
+        "tag": "v0.15.1",
+        "published": "2026-12-02T04:11:38Z",
+        "url": "https://github.com/nodemode-dev/formledger/releases/tag/v0.15.1",
+        "skills": [
+          "formledger-harness"
+        ]
       }
     },
     {
@@ -920,7 +975,31 @@
     },
     {
       "id": "formrec",
-      "public": false
+      "public": true,
+      "app": "formrec",
+      "repo": "formREC",
+      "repository": "nodemode-dev/formREC",
+      "site": "formrec",
+      "name": "FormREC",
+      "kind": "recording",
+      "summary": "Recording for walkthroughs, podcasts, corporate messages and live feeds, by a person or by an agent.",
+      "licence": "Apache-2.0",
+      "state": "live",
+      "launcher": "formrec",
+      "agents": {
+        "mcp": true,
+        "skills": ".claude/skills"
+      },
+      "release": {
+        "version": "0.11.0",
+        "tag": "v0.11.0",
+        "published": "2026-12-02T05:17:40Z",
+        "url": "https://github.com/nodemode-dev/formREC/releases/tag/v0.11.0",
+        "skills": [
+          "formrec-harness",
+          "formrec-skillset"
+        ]
+      }
     },
     {
       "id": "formref",
