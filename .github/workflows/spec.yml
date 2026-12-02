@@ -1,15 +1,15 @@
-name: hourly
+name: spec
 
 on:
   schedule:
-    - cron: "33 * * * *"
+    - cron: "33 */12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hourly
+  group: spec
   cancel-in-progress: false
 
 jobs:

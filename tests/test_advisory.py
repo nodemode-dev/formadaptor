@@ -80,7 +80,7 @@ def test_the_script_never_fails(tmp_path):
     assert "offers agents what its newest release does" in (tmp_path / "summary.md").read_text()
 
 
-def test_the_hourly_run_calls_it_in_a_step_that_cannot_fail_the_job():
-    text = (REPO / ".github" / "workflows" / "hourly.yml").read_text()
+def test_the_spec_run_calls_it_in_a_step_that_cannot_fail_the_job():
+    text = (REPO / ".github" / "workflows" / "spec.yml").read_text()
     step = text.split("- name: Main against the released tags (advisory)", 1)[1].split("- uses:", 1)[0]
     assert "continue-on-error: true" in step and "python3 -I scripts/advisory.py" in step
