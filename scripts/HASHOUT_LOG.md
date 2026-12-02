@@ -2,8 +2,22 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.3.1
-Last updated: 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Current build version: v0.4.0
+Last updated: 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+
+### spec/ids.json · FormCite and FormLedger
+- refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
+- kind: fix
+- logged: v0.4.0 · 2026-12-02
+
+The spec run of 2 December stopped with "formcite: in the registry, not in spec/ids.json; formledger: in the registry, not in spec/ids.json". formcompiler 0.26.0 registered both apps for their 1 December release, and `build` refuses to publish while the two files disagree. Both rows use the same id everywhere: repository `nodemode-dev/formcite` and `nodemode-dev/formledger`, catalogue and site ids `formcite` and `formledger` (their registry `catalog.id` and the site's `/formcite/` and `/formledger/`). `registry.py ids --check` against formcompiler's main: 39 entries, in step. The test's two counts go from 37 to 39.
+
+### spec.yml · every 12 hours at minute 33, and by hand
+- refers-to: .github/workflows/spec.yml (was hourly.yml); tests/test_workflows.py; tests/test_advisory.py; docs/SPEC.md; docs/OWNER_SETUP.md; CLAUDE.md; CONTRIBUTING.md; SECURITY.md
+- kind: change
+- logged: v0.4.0 · 2026-12-02
+
+The owner asked for the spec and proposal runs every 12 hours, with a manual run beside them. The schedule is `33 */12 * * *`, so 00:33 and 12:33 UTC (7:33 PM and 7:33 AM EST); minute 33 is kept for the reason in the hourly entry below. `workflow_dispatch` stays, so Run workflow still works and `fadaptor` in formai-github.zsh 1.9.0 calls it with `gh workflow run spec.yml`. The file and the workflow are renamed `spec`, since "hourly" would no longer be true; the concurrency group follows. formcompiler's `adaptor.yml` moves to `48 */12 * * *` in its own pull request, so a proposal still reads a spec at most 15 minutes old. The earlier entries below keep the name hourly.yml as it was then.
 
 ### propose.py · an open proposal starts nothing; a pushed branch is not pushed again; the token goes to git through the environment
 - refers-to: scripts/propose.py :: already_open, plan_command, push

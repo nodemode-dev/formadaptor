@@ -49,7 +49,7 @@ def test_scripts_run_isolated(path):
             pytest.fail(line)
 
 
-@pytest.mark.parametrize("name", ["hourly.yml"])
+@pytest.mark.parametrize("name", ["spec.yml"])
 def test_every_job_that_publishes_or_proposes_is_guarded(name):
     for job, body in jobs((REPO / ".github" / "workflows" / name).read_text()).items():
         assert GUARD in body and "github.ref == 'refs/heads/main'" in body, f"{name}: {job}"
@@ -59,16 +59,18 @@ def test_least_permissions():
     for path in WORKFLOWS:
         text = path.read_text()
         assert "\npermissions:\n  contents: read\n" in text, path.name
-    hourly = jobs((REPO / ".github" / "workflows" / "hourly.yml").read_text())
-    assert [name for name, body in hourly.items() if "contents: write" in body] == ["publish"]
+    spec = jobs((REPO / ".github" / "workflows" / "spec.yml").read_text())
+    assert [name for name, body in spec.items() if "contents: write" in body] == ["publish"]
 
 
-def test_the_hourly_run_is_at_minute_33():
-    assert 'cron: "33 * * * *"' in (REPO / ".github" / "workflows" / "hourly.yml").read_text()
+def test_the_spec_run_is_every_12_hours_at_minute_33_and_by_hand():
+    text = (REPO / ".github" / "workflows" / "spec.yml").read_text()
+    assert 'cron: "33 */12 * * *"' in text
+    assert "\n  workflow_dispatch:\n" in text
 
 
 def test_no_workflow_holds_a_secret():
-    assert [p.name for p in WORKFLOWS] == ["hourly.yml", "self-check.yml"]
+    assert [p.name for p in WORKFLOWS] == ["self-check.yml", "spec.yml"]
     for path in WORKFLOWS:
         text = path.read_text()
         assert "secrets." not in text and "FORMADAPTOR_APP" not in text, path.name
@@ -81,4 +83,4 @@ def test_every_version_site_agrees():
         match = re.search(pattern, (REPO / name).read_text(encoding="utf-8"), re.M)
         assert match, name
         found[name] = match.group(1)
-    assert set(found.values()) == {"0.3.1"}, found
+    assert set(found.values()) == {"0.4.0"}, found

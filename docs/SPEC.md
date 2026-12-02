@@ -2,7 +2,7 @@
 
 ## family.json
 
-Published at `https://github.com/nodemode-dev/formadaptor/blob/spec/family.json` (raw: `https://raw.githubusercontent.com/nodemode-dev/formadaptor/spec/family.json`) by the hourly workflow, only when its content changed. Schema: `spec/family.schema.json`.
+Published at `https://github.com/nodemode-dev/formadaptor/blob/spec/family.json` (raw: `https://raw.githubusercontent.com/nodemode-dev/formadaptor/spec/family.json`) by the `spec` workflow (every 12 hours at minute 33, 00:33 and 12:33 UTC, or by hand, or `fadaptor` in formai-github.zsh), only when its content changed. Schema: `spec/family.schema.json`.
 
 | Field | Meaning |
 | --- | --- |
