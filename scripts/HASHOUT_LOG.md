@@ -2,8 +2,15 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.4.1
-Last updated: 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Current build version: v0.4.2
+Last updated: 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+
+### spec/ids.json · FormChem and FormShot
+- refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
+- kind: fix
+- logged: v0.4.2 · 2026-12-05
+
+formcompiler 0.29.0 registers FormChem and FormShot, live for their Group 9 launch on 5 December beside FormBlocks, and the spec run would refuse to publish with "formchem: in the registry, not in spec/ids.json" and the same for formshot. Both rows use the same id everywhere: repository `nodemode-dev/formchem` and `nodemode-dev/formshot`, catalogue ids `formchem` and `formshot` (their registry `catalog.id`), and site ids the same, which are the paths of their pages on formai.tools from the site's 0.77.0. `registry.py ids --check` against formcompiler 0.29.0's branch: 43 entries, in step; against formcompiler's main before that merges it names both the other way round, so formcompiler's pull request merges first. The test's two counts go from 41 to 43.
 
 ### spec/ids.json · FormDepth and FormBlocks
 - refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
