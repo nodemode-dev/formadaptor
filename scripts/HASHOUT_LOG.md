@@ -2,8 +2,15 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.4.0
-Last updated: 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Current build version: v0.4.1
+Last updated: 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+
+### spec/ids.json · FormDepth and FormBlocks
+- refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
+- kind: fix
+- logged: v0.4.1 · 2026-12-05
+
+formcompiler 0.27.0 registered FormDepth and did not pair it here, so every spec run since stops with "formdepth: in the registry, not in spec/ids.json"; formcompiler 0.28.0 registers FormBlocks, live for its Group 9 launch on 5 December, which would add "formblocks" to the same refusal. Both rows use the same id everywhere: repository `nodemode-dev/formdepth` and `nodemode-dev/formblocks`, catalogue ids `formdepth` and `formblocks` (their registry `catalog.id`), and site ids the same, as for every app whose catalogue id is its repository name. `registry.py ids --check` against formcompiler 0.28.0's branch: 41 entries, in step; against formcompiler's main before that merges it names formblocks the other way round ("in spec/ids.json, not in the registry"), so formcompiler's pull request merges first. The test's two counts go from 39 to 41.
 
 ### spec/ids.json · FormCite and FormLedger
 - refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
