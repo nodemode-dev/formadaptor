@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.2 · 2026-12-05
+
+- `spec/ids.json` gains FormChem (`nodemode-dev/formchem`, catalogue and site id `formchem`) and FormShot (`nodemode-dev/formshot`, catalogue and site id `formshot`), registered by formcompiler 0.29.0. The file now pairs all 43 registry entries.
+- 82 tests in 5 files.
+
 ## v0.4.1 · 2026-12-05
 
 - `spec/ids.json` gains FormDepth (`nodemode-dev/formdepth`, catalogue and site id `formdepth`) and FormBlocks (`nodemode-dev/formblocks`, catalogue and site id `formblocks`). formcompiler 0.27.0 registers FormDepth and 0.28.0 FormBlocks, and the spec build stops with "spec/ids.json is not in step with the registry" until both are paired. The file now pairs all 41 registry entries.
