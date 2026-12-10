@@ -2,8 +2,15 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.4.2
-Last updated: 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Current build version: v0.4.3
+Last updated: 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+
+### spec/ids.json · FormAvatar and FormSocial
+- refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once
+- kind: fix
+- logged: v0.4.3 · 2026-12-09
+
+formcompiler 0.33.1 registers FormAvatar and FormSocial, live for their Group 10 launch on 9 December beside FormDepth, and the spec run would refuse to publish with "formavatar: in the registry, not in spec/ids.json" and the same for formsocial. Both rows use the same id everywhere: repository `nodemode-dev/formavatar` and `nodemode-dev/formsocial`, catalogue ids `formavatar` and `formsocial` (their registry `catalog.id`), and site ids the same, the paths of their pages on formai.tools. `registry.id_problems` against formcompiler 0.33.1's `apps/`: none; against formcompiler's main before that merges it names both the other way round, so formcompiler's pull request merges first. The test's two counts go from 43 to 45.
 
 ### spec/ids.json · FormChem and FormShot
 - refers-to: spec/ids.json; tests/test_sources.py :: test_ids_file_pairs_every_registry_entry_once

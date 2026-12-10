@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.3 · 2026-12-09
+
+- `spec/ids.json` gains FormAvatar (`nodemode-dev/formavatar`, catalogue and site id `formavatar`) and FormSocial (`nodemode-dev/formsocial`, catalogue and site id `formsocial`), registered by formcompiler 0.33.1 for the launch of 9 December. The file now pairs all 45 registry entries.
+- 82 tests in 5 files.
+
 ## v0.4.2 · 2026-12-05
 
 - `spec/ids.json` gains FormChem (`nodemode-dev/formchem`, catalogue and site id `formchem`) and FormShot (`nodemode-dev/formshot`, catalogue and site id `formshot`), registered by formcompiler 0.29.0. The file now pairs all 43 registry entries.
