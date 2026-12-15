@@ -66,7 +66,7 @@ def public_app(gh, entry, row, yanked):
             app["manifest"] = manifest.counts(doc)
         on_android = facts.android_extra(entry) and facts.android_tree(gh, repo, app["release"]["tag"])
     found = facts.of(entry, launcher, app["release"], form_app, doc, on_android)
-    app["agents"].update(found.pop("dock"))
+    app["agents"].update(found.pop("dock"), mcp=found["mcp"]["available"])
     app.update(found)
     return app
 
