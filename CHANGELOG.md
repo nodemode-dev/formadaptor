@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.0 · 2026-12-14
+
+- `spec/ids.json` gains FormAnything (`nodemode-dev/formanything`, catalogue and site id `formanything`), FormLingo (`nodemode-dev/formlingo`, `formlingo`) and FormMark (`nodemode-dev/formmark`, `formmark`), registered in formcompiler 0.34.8. The file now pairs all 48 registry entries.
+- Each public app in `family.json` says what it offers per platform: `android` (whether the release has an Android build, the APK's name, API 34 and up, its form factors), `mcp` (whether it has a server, the command that starts it, its transport, how it runs on Android), `skills` (folder, and Android), `providers` (the language model presets and a custom entry), `assistant`, `menus`, `formslot`, and the agent dock's entries in `agents.desktop` and `agents.android`.
+- Android counts only when the registry has the app's `android` extra and the release tag has `android/build.gradle.kts`; Android values are empty or `none` otherwise.
+- An app can state these facts in a new optional `platforms` block of its `agents/manifest.json`; `scripts/manifest.py check` and the manifest schema accept and check it. Where an app says nothing, the suite's defaults are written.
+- The new fields are optional in both schemas and `format_version` stays 1, so formMCP, formskills, form.ext and formai-templates keep reading the spec as before.
+- The targets are unchanged: formai-templates stays on, the organisation profile stays off.
+- 82 tests in 5 files.
+
 ## v0.4.3 · 2026-12-09
 
 - `spec/ids.json` gains FormAvatar (`nodemode-dev/formavatar`, catalogue and site id `formavatar`) and FormSocial (`nodemode-dev/formsocial`, catalogue and site id `formsocial`), registered by formcompiler 0.33.1 for the launch of 9 December. The file now pairs all 45 registry entries.
