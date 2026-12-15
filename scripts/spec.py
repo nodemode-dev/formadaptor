@@ -9,6 +9,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import facts
 import manifest
 import registry
 import releases
@@ -39,6 +40,8 @@ def public_app(gh, entry, row, yanked):
     catalog = entry["catalog"]
     agents = entry.get("agents") or {}
     repo = row["repo"]
+    form_app = {}
+    launcher = (entry.get("build") or {}).get("cli") or entry["app"]
     app = {
         "id": catalog["id"],
         "public": True,
@@ -51,14 +54,20 @@ def public_app(gh, entry, row, yanked):
         "summary": catalog["summary"],
         "licence": catalog["licence"],
         "state": catalog["state"],
-        "launcher": (entry.get("build") or {}).get("cli") or entry["app"],
+        "launcher": launcher,
         "agents": {"mcp": bool(agents.get("mcp")), "skills": agents.get("skills") or ""},
-        "release": releases.latest(gh, repo, entry["app"], yanked),
+        "release": releases.latest(gh, repo, entry["app"], yanked, form_app),
     }
+    doc = None
+    on_android = False
     if app["release"]:
-        counts = manifest.read(gh, repo, app["release"]["tag"], entry["app"])
-        if counts is not None:
-            app["manifest"] = counts
+        doc = manifest.read_doc(gh, repo, app["release"]["tag"], entry["app"])
+        if doc is not None:
+            app["manifest"] = manifest.counts(doc)
+        on_android = facts.android_extra(entry) and facts.android_tree(gh, repo, app["release"]["tag"])
+    found = facts.of(entry, launcher, app["release"], form_app, doc, on_android)
+    app["agents"].update(found.pop("dock"))
+    app.update(found)
     return app
 
 

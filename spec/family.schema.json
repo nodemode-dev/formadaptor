@@ -54,7 +54,79 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["mcp", "skills"],
-          "properties": {"mcp": {"type": "boolean"}, "skills": {"type": "string"}}
+          "properties": {
+            "mcp": {"type": "boolean"},
+            "skills": {"type": "string"},
+            "desktop": {"type": "array", "uniqueItems": true, "items": {"enum": ["claude-code", "codex", "opencode", "grok-build", "cursor", "antigravity", "ollama", "providers"]}, "description": "The agent dock's entries on the desktop. Optional; from spec 0.5.0."},
+            "android": {"type": "array", "uniqueItems": true, "items": {"enum": ["claude-code", "codex", "opencode", "grok-build", "ollama", "providers"]}, "description": "The agent dock's entries on Android; empty when the app has no Android build. Optional; from spec 0.5.0."}
+          }
+        },
+        "android": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["available", "apk", "min_sdk", "form_factors"],
+          "properties": {
+            "available": {"type": "boolean", "description": "The registry has an android extra and the release tag has android/build.gradle.kts."},
+            "apk": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+-android-arm64\\.apk$"},
+            "min_sdk": {"type": "integer", "minimum": 34},
+            "form_factors": {"type": "array", "uniqueItems": true, "items": {"enum": ["desktop", "tablet", "phone"]}}
+          }
+        },
+        "mcp": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["available", "command", "transport", "android"],
+          "properties": {
+            "available": {"type": "boolean"},
+            "command": {"type": "array", "items": {"type": "string"}, "description": "Program and arguments; empty when available is false."},
+            "transport": {"enum": ["stdio", "http"]},
+            "android": {"enum": ["termux", "none", "in-app"]}
+          }
+        },
+        "skills": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["path", "android"],
+          "properties": {"path": {"type": "string"}, "android": {"enum": ["termux", "none"]}}
+        },
+        "providers": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["presets", "custom"],
+          "properties": {
+            "presets": {"type": "array", "uniqueItems": true, "items": {"enum": ["opencode-zen", "opencode-go", "anthropic", "openai", "xai", "google", "openrouter", "ollama", "lmstudio"]}},
+            "custom": {"type": "boolean"}
+          }
+        },
+        "assistant": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["available", "default_enabled"],
+          "properties": {"available": {"type": "boolean"}, "default_enabled": {"type": "boolean"}}
+        },
+        "menus": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["macos", "linux", "windows", "linux_desktop_titlebar_setting"],
+          "properties": {
+            "macos": {"enum": ["global", "none"]},
+            "linux": {"enum": ["titlebar", "native", "none"]},
+            "windows": {"enum": ["titlebar", "native", "none"]},
+            "linux_desktop_titlebar_setting": {"type": "boolean"}
+          }
+        },
+        "formslot": {
+          "type": "object",
+          "description": "Optional; from spec 0.5.0.",
+          "additionalProperties": false,
+          "required": ["bundled_on_android"],
+          "properties": {"bundled_on_android": {"type": "boolean"}}
         },
         "release": {
           "description": "The newest published, non-draft, stable, non-yanked release, or null.",
