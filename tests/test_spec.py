@@ -7,7 +7,8 @@ from conftest import FIXTURES, client, contents
 import registry
 import spec
 
-PUBLIC_KEYS = {"id", "public", "app", "repo", "repository", "site", "name", "kind", "summary", "licence", "state", "launcher", "agents", "release"}
+PUBLIC_KEYS = {"id", "public", "app", "repo", "repository", "site", "name", "kind", "summary", "licence", "state", "launcher", "agents", "release",
+               "android", "mcp", "skills", "providers", "assistant", "menus", "formslot"}
 
 
 def built(compiler, routes, generated="2026-11-19T00:00:00Z"):

@@ -68,6 +68,58 @@
         "tabs": {"$ref": "#/$defs/names"}
       }
     },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional. What the app offers per platform: Android, the agent dock's entries, language model providers, the assistant panel and its menus. Each key is optional; the family spec fills a missing one with its default. See docs/SPEC.md.",
+      "properties": {
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form_factors", "min_sdk", "mcp", "skills", "agents", "formslot"],
+          "properties": {
+            "form_factors": {"type": "array", "uniqueItems": true, "items": {"enum": ["desktop", "tablet", "phone"]}},
+            "min_sdk": {"type": "integer", "minimum": 34},
+            "mcp": {"enum": ["termux", "none", "in-app"]},
+            "skills": {"enum": ["termux", "none"]},
+            "agents": {"type": "array", "uniqueItems": true, "items": {"enum": ["claude-code", "codex", "opencode", "grok-build", "ollama", "providers"]}},
+            "formslot": {"type": "boolean", "description": "FormSlot ships inside the APK."}
+          }
+        },
+        "desktop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agents"],
+          "properties": {"agents": {"type": "array", "uniqueItems": true, "items": {"enum": ["claude-code", "codex", "opencode", "grok-build", "cursor", "antigravity", "ollama", "providers"]}}}
+        },
+        "providers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presets", "custom"],
+          "properties": {
+            "presets": {"type": "array", "uniqueItems": true, "items": {"enum": ["opencode-zen", "opencode-go", "anthropic", "openai", "xai", "google", "openrouter", "ollama", "lmstudio"]}},
+            "custom": {"type": "boolean"}
+          }
+        },
+        "assistant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "default_enabled"],
+          "properties": {"available": {"type": "boolean"}, "default_enabled": {"type": "boolean"}}
+        },
+        "menus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["macos", "linux", "windows", "linux_desktop_titlebar_setting"],
+          "properties": {
+            "macos": {"enum": ["global", "none"]},
+            "linux": {"enum": ["titlebar", "native", "none"]},
+            "windows": {"enum": ["titlebar", "native", "none"]},
+            "linux_desktop_titlebar_setting": {"type": "boolean"}
+          }
+        }
+      }
+    },
     "extensions": {
       "description": "The form.ext host API version the app implements, or null when it hosts no extensions.",
       "oneOf": [

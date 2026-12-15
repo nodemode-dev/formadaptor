@@ -15,6 +15,14 @@ HOST_API = re.compile(r"^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){0,2}$")
 TRANSPORTS = {"stdio", "http"}
 POSITIONS = {"left", "right", "bottom", "floating"}
 TOP = {"format", "version", "app", "mcp", "skills", "dock", "extensions"}
+PRESETS = ("opencode-zen", "opencode-go", "anthropic", "openai", "xai", "google", "openrouter", "ollama", "lmstudio")
+DESKTOP_AGENTS = ("claude-code", "codex", "opencode", "grok-build", "cursor", "antigravity", "ollama", "providers")
+ANDROID_AGENTS = ("claude-code", "codex", "opencode", "grok-build", "ollama", "providers")
+FORM_FACTORS = ("desktop", "tablet", "phone")
+MCP_ANDROID = ("termux", "none", "in-app")
+SKILLS_ANDROID = ("termux", "none")
+MENU_SYSTEMS = ("macos", "linux", "windows")
+MIN_SDK = 34
 
 
 def names(value, where, problems):
@@ -59,10 +67,55 @@ def dispatch_problems(dispatch, tools, problems):
             problems.append(f"{where}.reaches must be a whole number of at least 1")
 
 
+def choice(value, allowed, where, problems):
+    if value not in allowed:
+        problems.append(f"{where} must be one of {', '.join(allowed)}")
+
+
+def picks(value, allowed, where, problems):
+    if not isinstance(value, list) or not all(v in allowed for v in value) or len(set(value)) != len(value):
+        problems.append(f"{where} must list {', '.join(allowed)}, each at most once")
+
+
+def flag(value, where, problems):
+    if not isinstance(value, bool):
+        problems.append(f"{where} must be true or false")
+
+
+def platforms_problems(platforms, problems):
+    if not exact(platforms, set(), "platforms", problems, {"android", "desktop", "providers", "assistant", "menus"}):
+        return
+    if "android" in platforms and exact(platforms["android"], {"form_factors", "min_sdk", "mcp", "skills", "agents", "formslot"}, "platforms.android", problems):
+        android = platforms["android"]
+        picks(android["form_factors"], FORM_FACTORS, "platforms.android.form_factors", problems)
+        if not isinstance(android["min_sdk"], int) or isinstance(android["min_sdk"], bool) or android["min_sdk"] < MIN_SDK:
+            problems.append(f"platforms.android.min_sdk must be a whole number of at least {MIN_SDK}")
+        choice(android["mcp"], MCP_ANDROID, "platforms.android.mcp", problems)
+        choice(android["skills"], SKILLS_ANDROID, "platforms.android.skills", problems)
+        picks(android["agents"], ANDROID_AGENTS, "platforms.android.agents", problems)
+        flag(android["formslot"], "platforms.android.formslot", problems)
+    if "desktop" in platforms and exact(platforms["desktop"], {"agents"}, "platforms.desktop", problems):
+        picks(platforms["desktop"]["agents"], DESKTOP_AGENTS, "platforms.desktop.agents", problems)
+    if "providers" in platforms and exact(platforms["providers"], {"presets", "custom"}, "platforms.providers", problems):
+        picks(platforms["providers"]["presets"], PRESETS, "platforms.providers.presets", problems)
+        flag(platforms["providers"]["custom"], "platforms.providers.custom", problems)
+    if "assistant" in platforms and exact(platforms["assistant"], {"available", "default_enabled"}, "platforms.assistant", problems):
+        flag(platforms["assistant"]["available"], "platforms.assistant.available", problems)
+        flag(platforms["assistant"]["default_enabled"], "platforms.assistant.default_enabled", problems)
+    if "menus" in platforms and exact(platforms["menus"], {*MENU_SYSTEMS, "linux_desktop_titlebar_setting"}, "platforms.menus", problems):
+        menus = platforms["menus"]
+        choice(menus["macos"], ("global", "none"), "platforms.menus.macos", problems)
+        choice(menus["linux"], ("titlebar", "native", "none"), "platforms.menus.linux", problems)
+        choice(menus["windows"], ("titlebar", "native", "none"), "platforms.menus.windows", problems)
+        flag(menus["linux_desktop_titlebar_setting"], "platforms.menus.linux_desktop_titlebar_setting", problems)
+
+
 def problems_of(doc, app=None):
     problems = []
-    if not exact(doc, TOP, "manifest", problems):
+    if not exact(doc, TOP, "manifest", problems, {"platforms"}):
         return problems
+    if "platforms" in doc:
+        platforms_problems(doc["platforms"], problems)
     if doc["format"] != FORMAT:
         problems.append(f"format must be {FORMAT!r}")
     if doc["version"] != VERSION or isinstance(doc["version"], bool):
@@ -136,6 +189,11 @@ def counts(doc):
 
 
 def read(gh, repo, tag, app):
+    doc = read_doc(gh, repo, tag, app)
+    return None if doc is None else counts(doc)
+
+
+def read_doc(gh, repo, tag, app):
     try:
         text = gh.file_at(f"{ORG}/{repo}", PATH, tag)
     except ApiError as error:
@@ -154,7 +212,7 @@ def read(gh, repo, tag, app):
     if found:
         print(f"::warning::{app} {tag}: {PATH} does not follow the schema ({found[0]}); its counts are left out")
         return None
-    return counts(doc)
+    return doc
 
 
 def main():
