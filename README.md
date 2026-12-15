@@ -18,4 +18,8 @@ python3 -I scripts/propose.py changed --plans plans
 python3 -I scripts/advisory.py --family family.json
 ```
 
+## Android and the platform fields
+
+From 0.5.0 each public app in `family.json` also says what it offers per platform: whether its release has an Android build and the APK's name (`android`), how its MCP server starts on the desktop and on Android (`mcp`), its skills folder (`skills`), its language model presets (`providers`), its assistant panel (`assistant`), its agent dock's entries on the desktop and on Android (`agents.desktop`, `agents.android`), where its menus are (`menus`) and whether FormSlot ships in its APK (`formslot`). They come from the registry's `android` extra, the `android/` folder at the release tag, the release's `form-app.json` and the optional `platforms` block of the app's `agents/manifest.json`, with the suite's defaults where those say nothing. The fields are optional in the schema, so readers of the 0.4 spec keep working. formadaptor itself is a set of scripts and has no Android build.
+
 Version 0.4.3. Licence: GPL-3.0-only (see LICENSE and NOTICE).
