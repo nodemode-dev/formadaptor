@@ -38,7 +38,7 @@ def newest(release_list, app, yanked=frozenset()):
     return best
 
 
-def form_app_skills(gh, release, app, version):
+def form_app(gh, release, app, version):
     asset = next((a for a in release.get("assets") or [] if a.get("name") == "form-app.json"), None)
     if not asset or not asset.get("browser_download_url"):
         return None
@@ -47,14 +47,21 @@ def form_app_skills(gh, release, app, version):
     except (ApiError, ValueError):
         print(f"::warning::{app} {version}: form-app.json could not be read; its skills are left out")
         return None
+    if not isinstance(data, dict):
+        print(f"::warning::{app} {version}: form-app.json is not an object; its skills are left out")
+        return None
     if data.get("app") != app or data.get("version") != version:
         print(f"::warning::{app} {version}: form-app.json names {data.get('app')} {data.get('version')}; its skills are left out")
         return None
+    return data
+
+
+def skills_of(data):
     skills = ((data.get("agents") or {}).get("skills") or {}).get("skills") or []
     return sorted(str(s.get("folder") or s.get("name")) for s in skills if isinstance(s, dict))
 
 
-def latest(gh, repo, app, yanked=frozenset()):
+def latest(gh, repo, app, yanked=frozenset(), found_form_app=None):
     try:
         release_list = gh.paged(f"/repos/{ORG}/{repo}/releases")
     except ApiError as error:
@@ -71,7 +78,9 @@ def latest(gh, repo, app, yanked=frozenset()):
         "published": release.get("published_at") or release.get("created_at") or "",
         "url": release.get("html_url") or f"https://github.com/{ORG}/{repo}/releases/tag/{release['tag_name']}",
     }
-    skills = form_app_skills(gh, release, app, version)
-    if skills is not None:
-        block["skills"] = skills
+    data = form_app(gh, release, app, version)
+    if data is not None:
+        block["skills"] = skills_of(data)
+        if found_form_app is not None:
+            found_form_app.update(data)
     return block
