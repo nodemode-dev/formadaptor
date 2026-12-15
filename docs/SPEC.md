@@ -38,7 +38,7 @@ From 0.5.0 every public app carries the fields below, and `agents` gains `deskto
 
 ```json
 {
-  "android": {"available": true, "apk": "formpdf-0.73.0-android-arm64.apk", "min_sdk": 34, "form_factors": ["desktop", "tablet", "phone"]},
+  "android": {"available": true, "apk": "formpdf-0.73.0-android-arm64.apk", "package": "ai.nodemode.formpdf", "min_sdk": 34, "form_factors": ["desktop", "tablet", "phone"]},
   "mcp": {"available": true, "command": ["formpdf", "mcp"], "transport": "stdio", "android": "none"},
   "skills": {"path": ".claude/skills", "android": "none"},
   "providers": {"presets": ["opencode-zen", "opencode-go", "anthropic", "openai", "xai", "google", "openrouter", "ollama", "lmstudio"], "custom": true},
@@ -55,6 +55,7 @@ From 0.5.0 every public app carries the fields below, and `agents` gains `deskto
 | --- | --- | --- |
 | `android.available` | The release has an Android build. | True only when the registry entry has an extra named `android` (`extras[].name`) and the repository has `android/build.gradle.kts` at `release.tag`. False with no release. |
 | `android.apk` | The APK's file name. | `<registry app>-<release.version>-android-arm64.apk` when available, else `null`. |
+| `android.package` | The Android application id, which formMCP uses to find the app's engine on a device. | Registry `catalog.identifier` (the APK's `applicationId`), written whether or not the release has an Android build; `null` when the registry has none. |
 | `android.min_sdk` | Lowest Android API level. | Platforms `android.min_sdk`, else 34. |
 | `android.form_factors` | Layouts the app has on Android, of `desktop`, `tablet`, `phone`. | Platforms `android.form_factors`, else all three; empty when not available. |
 | `mcp.available` | The app has an MCP server. | form-app.json `agents.mcp.available`, else registry `agents.mcp`. |
