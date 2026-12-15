@@ -2,7 +2,7 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.5.0
+Current build version: v0.5.1
 Last updated: 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
 
 ### facts.py · android.package
