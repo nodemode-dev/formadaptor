@@ -60,6 +60,7 @@ def of(entry, launcher, release, form_app, doc, on_android):
         "android": {
             "available": on_android,
             "apk": f"{entry['app']}-{release['version']}-android-arm64.apk" if on_android else None,
+            "package": entry["catalog"].get("identifier") or None,
             "min_sdk": android["min_sdk"] if android else MIN_SDK,
             "form_factors": [f for f in FORM_FACTORS if f in android["form_factors"]] if android else (list(FORM_FACTORS) if on_android else []),
         },

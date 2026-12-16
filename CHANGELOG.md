@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.1 · 2026-12-15
+
+- Each public app's `android` block in `family.json` carries `package`, the Android application id: the registry's `catalog.identifier`, which every APK uses as its `applicationId`. formMCP reads it to find each app's engine on a device. It is written whether or not the release has an Android build, and is optional in the schema, so a 0.5.0 spec still validates.
+- 82 tests in 5 files.
+
 ## v0.5.0 · 2026-12-14
 
 - `spec/ids.json` gains FormAnything (`nodemode-dev/formanything`, catalogue and site id `formanything`), FormLingo (`nodemode-dev/formlingo`, `formlingo`) and FormMark (`nodemode-dev/formmark`, `formmark`), registered in formcompiler 0.34.8. The file now pairs all 48 registry entries.
