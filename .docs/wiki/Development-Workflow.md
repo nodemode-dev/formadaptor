@@ -22,7 +22,7 @@ Read `CLAUDE.md`, `README.md`, `docs/SPEC.md`, `docs/TARGETS.md` and `scripts/HA
 | `test` | `python3 -m pytest tests` (82 tests in 5 files) |
 | `lint` | actionlint (pinned and hash-checked) on the workflows, `py_compile` of the scripts, `registry.py ids --check` against formcompiler's `main`, `propose.py matrix` (the targets file loads), no em dash in tracked Markdown and no emoji in tracked text |
 
-`.github/workflows/spec.yml` is the production pipeline (see [[Pipeline]]); `.github/workflows/wiki.yml` publishes this wiki.
+`.github/workflows/spec.yml` is the production pipeline (see [[Pipeline]]). There is no wiki workflow: `tests/test_workflows.py` allows only these two, so the wiki is published by hand (see [[Home]], Editing this wiki).
 
 ## Changing it safely
 
