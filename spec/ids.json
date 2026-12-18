@@ -21,6 +21,7 @@
     {"app": "formdeck", "repo": "formdeck", "catalog": "formslide", "site": "formslide"},
     {"app": "formdepth", "repo": "formdepth", "catalog": "formdepth", "site": "formdepth"},
     {"app": "formdesign", "repo": "formdesign", "catalog": "formdesign", "site": "formdesign"},
+    {"app": "formdirector", "repo": "formdirector", "catalog": "formdirector", "site": "formdirector"},
     {"app": "formencoder", "repo": "formencoder", "catalog": "formencoder", "site": "formencoder"},
     {"app": "formfabric", "repo": "formfabric", "catalog": "formfabric", "site": "formfabric"},
     {"app": "formledger", "repo": "formledger", "catalog": "formledger", "site": "formledger"},
