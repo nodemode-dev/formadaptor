@@ -15,7 +15,7 @@ def test_ids_file_pairs_every_registry_entry_once():
     rows = json.loads((REPO / "spec" / "ids.json").read_text(encoding="utf-8"))["apps"]
     by_app = {r["app"]: r for r in rows}
     assert len(rows) == len(by_app) == 49
-    assert by_app["formdeck"]["catalog"] == by_app["formdeck"]["site"] == "formslide"
+    assert by_app["formdeck"]["catalog"] == by_app["formdeck"]["site"] == "formdeck"
     assert by_app["formportal"]["catalog"] == "formai"
     assert by_app["formrec"]["repo"] == "formREC"
     assert by_app["formCAD"] == {"app": "formCAD", "repo": "formCAD", "catalog": "formcad", "site": "formcad"}
@@ -27,9 +27,9 @@ def test_id_check_names_a_changed_catalogue_id(compiler):
     entries = registry.load(root)
     assert registry.id_problems(entries, ids) == []
     data = json.loads((root / "apps" / "formdeck.json").read_text())
-    data["catalog"]["id"] = "formdeck"
+    data["catalog"]["id"] = "formslide"
     (root / "apps" / "formdeck.json").write_text(json.dumps(data))
-    assert registry.id_problems(registry.load(root), ids) == ["formdeck: catalog is 'formdeck' in the registry, 'formslide' in spec/ids.json"]
+    assert registry.id_problems(registry.load(root), ids) == ["formdeck: catalog is 'formslide' in the registry, 'formdeck' in spec/ids.json"]
 
 
 def test_registry_refuses_a_folder_that_is_not_a_checkout(tmp_path):

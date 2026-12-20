@@ -16,7 +16,7 @@ An app whose repository is private is `{"id": "<catalogue id>", "public": false}
 
 | Field | Meaning | Comes from |
 | --- | --- | --- |
-| `id` | The catalogue id (`formslide` for FormDeck, `formai` for FormPortal). | Registry `catalog.id`. |
+| `id` | The catalogue id (`formai` for FormPortal). | Registry `catalog.id`. |
 | `public` | `true`. | GitHub: `GET /repos/nodemode-dev/<repo>` answers 200 with `"private": false`. |
 | `app` | Registry name. | Registry `app`. |
 | `repo` | Repository name. | formadaptor's `spec/ids.json` `repo` (checked against the registry's `repository` on every build). |

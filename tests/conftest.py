@@ -65,7 +65,7 @@ def entry(app, repo, catalog_id, name, enabled=True, skills=".claude/skills", mc
 
 MINI = [
     entry("formvis", "formvis", "formvis", "FormVis"),
-    entry("formdeck", "formdeck", "formslide", "FormDeck"),
+    entry("formdeck", "formdeck", "formdeck", "FormDeck"),
     entry("formsecret", "formSecret", "formsecret", "FormSecret"),
     entry("formCAD", "formCAD", "formcad", "FormCAD"),
     entry("formlater", "formlater", "formlater", "FormLater", enabled=False),

@@ -20,7 +20,7 @@ def built(compiler, routes, generated="2026-11-19T00:00:00Z"):
 def test_private_apps_are_a_bare_id_and_nothing_about_them_is_read(compiler, routes):
     doc, fake = built(compiler, routes)
     by_id = {a["id"]: a for a in doc["apps"]}
-    assert [a["id"] for a in doc["apps"]] == ["formcad", "formsecret", "formslide", "formvis"]
+    assert [a["id"] for a in doc["apps"]] == ["formcad", "formdeck", "formsecret", "formvis"]
     assert by_id["formsecret"] == {"id": "formsecret", "public": False}
     assert by_id["formcad"] == {"id": "formcad", "public": False}
     assert "FormSecret" not in json.dumps(doc) and "formCAD" not in json.dumps(doc) and "FormCAD" not in json.dumps(doc)
@@ -31,9 +31,9 @@ def test_private_apps_are_a_bare_id_and_nothing_about_them_is_read(compiler, rou
 def test_public_apps_carry_ids_release_and_manifest_counts(compiler, routes):
     doc, _ = built(compiler, routes)
     by_id = {a["id"]: a for a in doc["apps"]}
-    deck, vis = by_id["formslide"], by_id["formvis"]
+    deck, vis = by_id["formdeck"], by_id["formvis"]
     assert set(deck) == PUBLIC_KEYS
-    assert (deck["app"], deck["repo"], deck["site"], deck["name"]) == ("formdeck", "formdeck", "formslide", "FormDeck")
+    assert (deck["app"], deck["repo"], deck["site"], deck["name"]) == ("formdeck", "formdeck", "formdeck", "FormDeck")
     assert deck["release"]["version"] == "0.39.0"
     assert vis["release"]["skills"] == ["formvis-harness"]
     assert vis["manifest"]["skills"] == {"count": 1, "sub_skills": 3, "names": ["formvis-harness"]}
