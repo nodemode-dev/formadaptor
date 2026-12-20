@@ -67,6 +67,21 @@ def dispatch_problems(dispatch, tools, problems):
             problems.append(f"{where}.reaches must be a whole number of at least 1")
 
 
+def launch_problems(launch, problems):
+    """mcp.launch: how an installed copy starts its stdio MCP server, the same rules as formcompiler's agents.mcp_launch."""
+    if not exact(launch, set(), "mcp.launch", problems, {"binary", "command", "args"}):
+        return
+    binary, command = launch.get("binary"), launch.get("command")
+    if (binary is None) == (command is None):
+        problems.append("mcp.launch names exactly one of binary or command")
+    if binary is not None and not (isinstance(binary, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._-]{0,127}", binary)):
+        problems.append("mcp.launch.binary must be a plain program name, for example formcut-engine, that FormPortal finds inside the installed app")
+    if command is not None and (not isinstance(command, str) or not command.strip() or command.startswith("/") or ".." in Path(command).parts):
+        problems.append("mcp.launch.command must be a path inside the installed app, relative to form-app.json")
+    if not isinstance(launch.get("args", []), list) or not all(isinstance(a, str) for a in launch.get("args", [])):
+        problems.append("mcp.launch.args must be a list of strings")
+
+
 def choice(value, allowed, where, problems):
     if value not in allowed:
         problems.append(f"{where} must be one of {', '.join(allowed)}")
@@ -123,10 +138,12 @@ def problems_of(doc, app=None):
     if app is not None and doc["app"] != app:
         problems.append(f"app is {doc['app']!r}, the registry name is {app!r}")
     mcp = doc["mcp"]
-    if mcp is not None and exact(mcp, {"tools", "read_only", "approval_gated", "transports"}, "mcp", problems, {"dispatch"}):
+    if mcp is not None and exact(mcp, {"tools", "read_only", "approval_gated", "transports"}, "mcp", problems, {"dispatch", "launch"}):
         tools = set(names(mcp["tools"], "mcp.tools", problems))
         if "dispatch" in mcp:
             dispatch_problems(mcp["dispatch"], tools, problems)
+        if "launch" in mcp:
+            launch_problems(mcp["launch"], problems)
         for key in ("read_only", "approval_gated"):
             for name in names(mcp[key], f"mcp.{key}", problems):
                 if name not in tools:

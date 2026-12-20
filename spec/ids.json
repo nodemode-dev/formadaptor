@@ -18,7 +18,7 @@
     {"app": "formcite", "repo": "formcite", "catalog": "formcite", "site": "formcite"},
     {"app": "formcraft", "repo": "formcraft", "catalog": "formcraft", "site": "formcraft"},
     {"app": "formcut", "repo": "formcut", "catalog": "formcut", "site": "formcut"},
-    {"app": "formdeck", "repo": "formdeck", "catalog": "formslide", "site": "formslide"},
+    {"app": "formdeck", "repo": "formdeck", "catalog": "formdeck", "site": "formdeck"},
     {"app": "formdepth", "repo": "formdepth", "catalog": "formdepth", "site": "formdepth"},
     {"app": "formdesign", "repo": "formdesign", "catalog": "formdesign", "site": "formdesign"},
     {"app": "formdirector", "repo": "formdirector", "catalog": "formdirector", "site": "formdirector"},

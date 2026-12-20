@@ -16,7 +16,7 @@ An app whose repository is private is `{"id": "<catalogue id>", "public": false}
 
 | Field | Meaning | Comes from |
 | --- | --- | --- |
-| `id` | The catalogue id (`formslide` for FormDeck, `formai` for FormPortal). | Registry `catalog.id`. |
+| `id` | The catalogue id (`formai` for FormPortal). | Registry `catalog.id`. |
 | `public` | `true`. | GitHub: `GET /repos/nodemode-dev/<repo>` answers 200 with `"private": false`. |
 | `app` | Registry name. | Registry `app`. |
 | `repo` | Repository name. | formadaptor's `spec/ids.json` `repo` (checked against the registry's `repository` on every build). |
@@ -98,7 +98,7 @@ Each app will write `agents/manifest.json` with its own `agents sync` and keep i
 }
 ```
 
-Rules: every key is required and no other key is allowed, except the optional field `mcp.dispatch` and the optional block `platforms` (both below). `app` is the registry name. `mcp` is `null` when the app has no MCP server; otherwise `tools` lists every tool name the server lists, `read_only` the ones that change nothing, `approval_gated` the ones that wait for the person's approval in the app (both subsets of `tools`), and `transports` one or both of `stdio` and `http`. `skills` lists each skill folder the app ships with the names of its sub-skills (empty list for none). `dock.positions` uses `left`, `right`, `bottom`, `floating`; `dock.tabs` names the dock's tabs. `extensions` is `null` unless the app hosts form.ext extensions, then the host API version it implements. Names are `[A-Za-z0-9][A-Za-z0-9._-]*`, at most 80 characters, each once per list.
+Rules: every key is required and no other key is allowed, except the optional fields `mcp.dispatch` and `mcp.launch` and the optional block `platforms` (all below). `app` is the registry name. `mcp` is `null` when the app has no MCP server; otherwise `tools` lists every tool name the server lists, `read_only` the ones that change nothing, `approval_gated` the ones that wait for the person's approval in the app (both subsets of `tools`), and `transports` one or both of `stdio` and `http`. `skills` lists each skill folder the app ships with the names of its sub-skills (empty list for none). `dock.positions` uses `left`, `right`, `bottom`, `floating`; `dock.tabs` names the dock's tabs. `extensions` is `null` unless the app hosts form.ext extensions, then the host API version it implements. Names are `[A-Za-z0-9][A-Za-z0-9._-]*`, at most 80 characters, each once per list.
 
 ### `mcp.dispatch`: tools that run many commands
 
@@ -109,6 +109,16 @@ Some apps put most of what they offer behind one tool that takes a command or to
 ```
 
 `tool` is the dispatching tool's name; it must be in `mcp.tools`, once. `reaches` is a whole number of at least 1: how many commands or tools it can run that `mcp.tools` does not list. Like every other field it is written by the app's sync from its own registry of commands, never typed. An app with no such tool leaves the field out (not an empty list); a manifest without it stays valid and means the same as before.
+
+### `mcp.launch`: how an installed copy starts its server
+
+From 0.5.2 `mcp` may carry `launch`, the program an installed copy runs to serve its tools over stdio:
+
+```json
+"launch": {"binary": "formcut-engine", "args": ["--mcp"]}
+```
+
+It names exactly one of `binary`, a plain program name FormPortal finds inside the installed app (`Contents/MacOS` on macOS, `usr/bin` in a Linux package, `<name>.exe` on Windows), or `command`, a path inside the installed app relative to `form-app.json`; `args` is an optional list of strings. These are the rules of formcompiler's registry field `agents.mcp_launch`, and formcompiler 0.36.1 reads this field when the registry has none, so the release's `form-app.json` names the program (`agents.mcp.binary` or `agents.mcp.command`, with `args`). Without a program there, FormPortal and FormMCP cannot start the app's tools. An app that sets neither leaves the field out; a manifest without it stays valid and means the same as before.
 
 ### `platforms`: what the app offers per platform
 
