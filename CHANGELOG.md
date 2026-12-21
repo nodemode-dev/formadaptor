@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 · 2026-12-21
+
+- `docs/SPEC.md` publishes the MCP launch contract: one command, `<program> run mcp`, starts any Form app's MCP server, with the seven points every app keeps. The wording is the same as in formcompiler's `docs/REGISTRY.md`.
+- `spec/agent-manifest.schema.json` now has the optional `mcp.launch`, which the checker has accepted since 0.5.2, and names `["run", "mcp"]` as the family's args. A manifest without it, or with an older spelling, stays valid.
+- 82 tests in 5 files.
+
 ## v0.5.2 · 2026-12-20
 
 - An app's `agents/manifest.json` may carry `mcp.launch`, the program an installed copy runs to serve its MCP tools (`{"binary": "formcut-engine", "args": ["--mcp"]}`), with the rules of formcompiler's `agents.mcp_launch`. formcompiler 0.36.1 puts it into the release's `form-app.json` when its registry names no program, so FormPortal and FormMCP can start the app's tools (nodemode-dev/formcut#75). Optional: a manifest without it stays valid.
