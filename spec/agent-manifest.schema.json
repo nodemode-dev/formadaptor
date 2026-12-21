@@ -40,6 +40,17 @@
                   "reaches": {"type": "integer", "minimum": 1, "description": "How many commands or tools it can run that tools does not list."}
                 }
               }
+            },
+            "launch": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Optional. The program an installed copy runs to serve its tools on standard input and output. The family's args are [\"run\", \"mcp\"]. See \"The MCP launch contract\" in docs/SPEC.md.",
+              "oneOf": [{"required": ["binary"]}, {"required": ["command"]}],
+              "properties": {
+                "binary": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$", "description": "A plain program name, for example formcut-engine, that FormPortal finds inside the installed app on every system."},
+                "command": {"type": "string", "minLength": 1, "description": "A path inside the installed app, relative to form-app.json."},
+                "args": {"type": "array", "items": {"type": "string"}, "description": "What the program is started with: [\"run\", \"mcp\"] across the family."}
+              }
             }
           }
         }

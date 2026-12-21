@@ -15,7 +15,7 @@ The latest build the owner reported warned for eight apps:
 | formNET v0.13.0: manifest.skills_mirror is not a manifest field | no top-level key outside the seven (plus `platforms`) is allowed | drop `skills_mirror` |
 | formpromo v2.14.1: manifest.clients is not a manifest field | the same | drop `clients` |
 | formsocial v0.9.1: manifest.app_version is not a manifest field | the same | drop `app_version` |
-| formslot v0.20.0: mcp.own_store is not a manifest field | `mcp` takes only `tools`, `read_only`, `approval_gated`, `transports` and optional `dispatch` | drop `own_store` |
+| formslot v0.20.0: mcp.own_store is not a manifest field | `mcp` takes only `tools`, `read_only`, `approval_gated`, `transports` and optional `dispatch` and `launch` | drop `own_store` |
 | formsurface v0.72.1: mcp.gate is not a manifest field | the same | drop `gate`, list gated tools in `approval_gated` |
 
 ## Other failures

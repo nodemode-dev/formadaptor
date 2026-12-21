@@ -5,6 +5,13 @@ Living log of all comment content, explainers, rationale, TODOs and removed code
 Current build version: v0.5.2
 Last updated: 2026-12-20 · mcp.launch in an app's manifest (v0.5.2); 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
 
+### spec/agent-manifest.schema.json, docs/SPEC.md · the MCP launch contract
+- refers-to: spec/agent-manifest.schema.json :: mcp.launch; docs/SPEC.md "The MCP launch contract"; scripts/manifest.py :: launch_problems (unchanged); formcompiler docs/REGISTRY.md "The MCP launch contract" (0.37.0)
+- kind: contract
+- logged: v0.6.0 · 2026-12-21
+
+The family has one command for its MCP servers, `<program> run mcp`, and formcompiler 0.37.0 published the seven points an app keeps. They are repeated here word for word because this file is where an app's agents sync reads what its manifest may hold. A change to the points is made in both files in the same sprint. 0.5.2 added `mcp.launch` to the checker and the prose but not to the JSON schema, whose `additionalProperties` is false, so a validator that used the schema refused a manifest the checker accepted. The schema now has it, optional, with the checker's rules, and its description names `["run", "mcp"]` as the family's args. The checker does not require those args: an app on the older spelling stays valid.
+
 ### manifest.py · mcp.launch, how an installed copy starts its server
 - refers-to: scripts/manifest.py :: launch_problems, problems_of (the mcp block); docs/SPEC.md "mcp.launch"; formcompiler scripts/agents.py :: own_launch (0.36.1); formcut issue #75
 - kind: feature
