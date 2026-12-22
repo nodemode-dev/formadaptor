@@ -115,10 +115,22 @@ Some apps put most of what they offer behind one tool that takes a command or to
 From 0.5.2 `mcp` may carry `launch`, the program an installed copy runs to serve its tools over stdio:
 
 ```json
-"launch": {"binary": "formcut-engine", "args": ["--mcp"]}
+"launch": {"binary": "formcut-engine", "args": ["run", "mcp"]}
 ```
 
 It names exactly one of `binary`, a plain program name FormPortal finds inside the installed app (`Contents/MacOS` on macOS, `usr/bin` in a Linux package, `<name>.exe` on Windows), or `command`, a path inside the installed app relative to `form-app.json`; `args` is an optional list of strings. These are the rules of formcompiler's registry field `agents.mcp_launch`, and formcompiler 0.36.1 reads this field when the registry has none, so the release's `form-app.json` names the program (`agents.mcp.binary` or `agents.mcp.command`, with `args`). Without a program there, FormPortal and FormMCP cannot start the app's tools. An app that sets neither leaves the field out; a manifest without it stays valid and means the same as before.
+
+### The MCP launch contract
+
+One command starts any Form app's MCP server on standard input and output: `<program> run mcp`. `<program> mcp` and `<program> --mcp` do the same and always will. formcompiler's `docs/REGISTRY.md` carries the same seven points; `scripts/mcp_smoke.py` below is formcompiler's.
+
+1. One program inside every desktop package serves MCP: the bundled engine where the app has one, else the app's own program.
+2. `run mcp`, `mcp` and `--mcp` start it, before anything opens a window, a port or the network.
+3. Standard output carries only the protocol. Logs go to standard error or a file.
+4. `initialize` and `tools/list` answer with no window open and no network, within 10 seconds. A tool that needs the window opens the app or returns an error result that says so.
+5. `<program> run mcp --check` prints one JSON line, `{"app", "version", "tools", "transports"}`, and exits 0.
+6. The app names the program in its own `agents/manifest.json`, `mcp.launch`, `{"binary": "<program>", "args": ["run", "mcp"]}`, written by its agents sync from the code.
+7. The release proves it: `scripts/mcp_smoke.py` finds the program in the package the desktop job just built, starts it with an empty home folder and no display, asks `initialize` and `tools/list`, and compares the number of tools with `agents/manifest.json`. It warns, or stops the release where `mcp_contract` is true. `python3 scripts/mcp_smoke.py --app-dir APP --command PROGRAM run mcp` checks any command line by hand.
 
 ### `platforms`: what the app offers per platform
 

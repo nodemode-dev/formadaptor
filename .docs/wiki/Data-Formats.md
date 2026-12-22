@@ -23,7 +23,7 @@ Published on the `spec` branch of this repository (raw at raw.githubusercontent.
 
 ## The agent manifest
 
-Each app writes `agents/manifest.json` with its own `agents sync`. Required keys, and no others: `format`, `version`, `app` (the registry name, exactly), `mcp` (or `null`: `tools`, `read_only`, `approval_gated`, `transports`), `skills` (name and sub-skills each), `dock` (`present`, `positions`, `tabs`), `extensions` (`host_api` or `null`). Optional: `mcp.dispatch` (tools that reach many commands, with `reaches`) and `platforms` (`android`, `desktop`, `providers`, `assistant`, `menus`). The spec carries counts, not the lists. Check one with `python3 -I scripts/manifest.py check agents/manifest.json --app <registry name>`.
+Each app writes `agents/manifest.json` with its own `agents sync`. Required keys, and no others: `format`, `version`, `app` (the registry name, exactly), `mcp` (or `null`: `tools`, `read_only`, `approval_gated`, `transports`), `skills` (name and sub-skills each), `dock` (`present`, `positions`, `tabs`), `extensions` (`host_api` or `null`). Optional: `mcp.dispatch` (tools that reach many commands, with `reaches`), `mcp.launch` (the program an installed copy runs to serve its tools, with `["run", "mcp"]`; the rules are "The MCP launch contract" in `docs/SPEC.md`) and `platforms` (`android`, `desktop`, `providers`, `assistant`, `menus`). The spec carries counts, not the lists. Check one with `python3 -I scripts/manifest.py check agents/manifest.json --app <registry name>`.
 
 ## targets.json
 
