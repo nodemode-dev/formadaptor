@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registry
 import spec
 from github_api import ApiError, GitHub, output, summary
 
@@ -170,8 +171,9 @@ def fetch_apps(target, checkout, family_doc):
     return fetched
 
 
-def body_of(target, family_doc, previous_doc, paths):
+def body_of(target, family_doc, previous_doc, paths, leaving=None):
     lines = [
+        *([leaving, ""] if leaving else []),
         f"The family spec changed and `{' '.join(target['command'])}` in this repository, run with `--family family.json`, writes:",
         "",
         *[f"- `{p}`" + (" (the copy of the spec it was generated from)" if p == target.get("spec_copy") else "") for p in listed_paths(target, paths)],
@@ -214,7 +216,16 @@ def plan(target, checkout, family, previous=None):
         return None
     if code != 1:
         raise ProposeError(f"{target['name']}: the generator's --check exited {code}, not 0 or 1")
-    shown_before = public_apps(kept_spec(checkout, target))
+    kept_doc = kept_spec(checkout, target)
+    shown_before = public_apps(kept_doc)
+    present = {a.get("id") for a in family_doc.get("apps", [])}
+    gone = sorted(str(a.get("id")) for a in shown_before or [] if a.get("id") not in present)
+    registered = {row["catalog"] for row in registry.load_ids().values()}
+    held = [app_id for app_id in gone if app_id in registered]
+    if held:
+        raise ProposeError(f"{target['name']}: held back; {', '.join(held)} would be removed, although the registry still has each one and this spec does not list it. "
+                           f"Publish a newer spec, or if an app is meant to leave, take it out of {target['spec_copy']} by hand")
+    leaving = f"{target['name']}: this removes {', '.join(gone)}, which the registry no longer has" if gone else None
     code = run_generator(target, checkout, family, check=False)
     if code != 0:
         raise ProposeError(f"{target['name']}: the generator exited {code}")
@@ -232,8 +243,8 @@ def plan(target, checkout, family, previous=None):
     if not kept.is_file() or kept.read_bytes() != Path(family).read_bytes():
         raise ProposeError(f"{target['name']}: the generator changed {', '.join(p for p in paths if p != copy)} but did not leave {copy} a copy of the spec it was given")
     digest = change_hash(checkout, paths)
-    previous_doc = spec.load(previous)
-    warning = None
+    previous_doc = kept_doc if shown_before is not None else spec.load(previous)
+    warning = leaving
     if shown_before is not None and shown_before == public_apps(family_doc):
         warning = (f"{target['name']}: {', '.join(p for p in paths if p != copy)} differs although this spec and the one it was generated from hold the same public app data; "
                    "its generator is recording something that is not app data (docs/TARGETS.md)")
@@ -245,7 +256,7 @@ def plan(target, checkout, family, previous=None):
         "change_hash": digest,
         "files": paths,
         "title": spec.title(previous_doc, family_doc),
-        "body": body_of(target, family_doc, previous_doc, paths),
+        "body": body_of(target, family_doc, previous_doc, paths, leaving),
     }
 
 
