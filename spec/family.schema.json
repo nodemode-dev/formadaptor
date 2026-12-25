@@ -67,7 +67,7 @@
           "additionalProperties": false,
           "required": ["available", "apk", "min_sdk", "form_factors"],
           "properties": {
-            "available": {"type": "boolean", "description": "The registry has an android extra and the release tag has android/build.gradle.kts."},
+            "available": {"type": "boolean", "description": "The registry has an android extra and the release has an APK."},
             "apk": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+-android-arm64\\.apk$"},
             "package": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$", "description": "The Android application id: registry catalog.identifier. Optional; from spec 0.5.0."},
             "min_sdk": {"type": "integer", "minimum": 34},
