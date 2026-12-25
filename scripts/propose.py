@@ -205,6 +205,12 @@ def kept_spec(checkout, target):
         return None
 
 
+def registry_number(doc):
+    source = doc.get("source") if isinstance(doc, dict) else None
+    version = source.get("registry_version") if isinstance(source, dict) else None
+    return tuple(int(n) for n in re.findall(r"\d+", str(version or "")))
+
+
 def plan(target, checkout, family, previous=None):
     if git(checkout, "status", "--porcelain").strip():
         raise ProposeError(f"{target['name']}: the checkout is not clean before the generator runs")
@@ -222,10 +228,10 @@ def plan(target, checkout, family, previous=None):
     gone = sorted(str(a.get("id")) for a in shown_before or [] if a.get("id") not in present)
     registered = {row["catalog"] for row in registry.load_ids().values()}
     held = [app_id for app_id in gone if app_id in registered]
-    if held:
-        raise ProposeError(f"{target['name']}: held back; {', '.join(held)} would be removed, although the registry still has each one and this spec does not list it. "
-                           f"Publish a newer spec, or if an app is meant to leave, take it out of {target['spec_copy']} by hand")
-    leaving = f"{target['name']}: this removes {', '.join(gone)}, which the registry no longer has" if gone else None
+    if held and registry_number(family_doc) <= registry_number(kept_doc):
+        raise ProposeError(f"{target['name']}: held back; {', '.join(held)} would be removed, although spec/ids.json still has each one and this spec, "
+                           f"from no newer a registry than {target['spec_copy']}, does not list it. Publish a newer spec")
+    leaving = f"{target['name']}: this removes {', '.join(gone)}, which the family spec no longer lists" if gone else None
     code = run_generator(target, checkout, family, check=False)
     if code != 0:
         raise ProposeError(f"{target['name']}: the generator exited {code}")
