@@ -35,4 +35,6 @@ python3 -I scripts/registry.py ids --compiler ../formcompiler --check
 - Conventional Commits, as the history: `feat(spec): ...`, `fix(propose): ...`. Leave `VERSION` and the CHANGELOG version alone; a maintainer bumps them.
 - Every third-party action pinned to a full commit SHA with its version as a trailing comment; no `${{ }}` inside `run:`.
 
+So that GitHub credits the work to you, read the organization's [contributing page](https://github.com/nodemode-dev/.github/blob/main/CONTRIBUTING.md) before you commit.
+
 By contributing you agree that your contribution is licensed under GPL-3.0-only.
