@@ -186,7 +186,7 @@ def body_of(target, family_doc, previous_doc, paths, leaving=None):
     lines += [
         f"Family spec `{family_doc['content_sha256'][:10]}`, registry {family_doc['source']['registry_version']}, from https://github.com/{spec.SELF}/blob/{spec.SPEC_BRANCH}/{spec.SPEC_FILE}.",
         "",
-        "Opened by formadaptor. It never pushes to main; merge this when the checks pass, or close it and the next change opens a new one.",
+        "Opened by formadaptor. It never pushes to main; merge this when the checks pass, or close it; a closed proposal is not opened again, and the next change opens a new one.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -274,6 +274,22 @@ def already_open(target, branch):
     return next((p.get("number") for p in pulls if (p.get("head") or {}).get("ref") == branch), None)
 
 
+def declined(gh, target, branch):
+    repo = target["repository"]
+    try:
+        pulls = gh.paged(f"/repos/{repo}/pulls?state=closed&base={BASE}&head={repo.split('/')[0]}:{branch}")
+        for pull in pulls:
+            if pull.get("merged_at") or (pull.get("head") or {}).get("ref") != branch:
+                continue
+            comments = gh.paged(f"/repos/{repo}/issues/{pull['number']}/comments")
+            if not any(str(c.get("body") or "").startswith("Superseded by #") for c in comments):
+                return pull["number"]
+    except ApiError as error:
+        if error.status != 404:
+            raise
+    return None
+
+
 def push(checkout, target, proposal, token):
     env = dict(os.environ, GIT_AUTHOR_NAME=IDENTITY[0], GIT_AUTHOR_EMAIL=IDENTITY[1], GIT_COMMITTER_NAME=IDENTITY[0], GIT_COMMITTER_EMAIL=IDENTITY[1])
     git(checkout, "checkout", "-q", "-b", proposal["branch"])
@@ -293,6 +309,9 @@ def propose(gh, checkout, target, proposal, token):
     older = open_bot_pulls(gh, target)
     if any(p["head"]["ref"] == proposal["branch"] for p in older):
         return None, []
+    refused = declined(gh, target, proposal["branch"])
+    if refused is not None:
+        return None, [refused]
     push(checkout, target, proposal, token)
     pull = gh.request("POST", f"/repos/{target['repository']}/pulls", {
         "title": proposal["title"], "head": proposal["branch"], "base": BASE, "body": proposal["body"], "maintainer_can_modify": True,
@@ -540,7 +559,7 @@ def apply_command(target, args):
         summary(f"Warning: {CONTROL.sub(' ', proposal['warning'])[:1000]}. The proposal is not held back.\n")
     pull, closed = propose(GitHub(token=token), checkout, target, proposal, token)
     if pull is None:
-        summary(f"{target['name']}: {proposal['branch']} is already open, nothing new to propose\n")
+        summary(f"{target['name']}: " + (f"this change was declined in #{closed[0]}, nothing opened\n" if closed else f"{proposal['branch']} is already open, nothing new to propose\n"))
         output("proposed", "false")
         return 0
     summary(f"{target['name']}: opened {pull.get('html_url', '#' + str(pull['number']))} from {proposal['branch']}"
@@ -627,7 +646,7 @@ def main():
             raise ProposeError("FORMADAPTOR_TARGET_TOKEN is not set")
         pull, closed = propose(GitHub(token=token), Path(args.checkout), target, proposal, token)
         if pull is None:
-            summary(f"{target['name']}: {proposal['branch']} is already open, nothing new to propose\n")
+            summary(f"{target['name']}: " + (f"this change was declined in #{closed[0]}, nothing opened\n" if closed else f"{proposal['branch']} is already open, nothing new to propose\n"))
             output("proposed", "false")
             return 0
         summary(f"{target['name']}: opened {pull.get('html_url', '#' + str(pull['number']))} from {proposal['branch']}"
