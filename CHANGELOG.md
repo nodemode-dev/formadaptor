@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.6.1 · 2026-12-25
+
+- A proposal's title and change list now compare the spec with the target's own copy, so an app that would leave is named. The run stops instead when `spec/ids.json` still has that app and the spec's registry is no newer than the copy's.
+- `family.json` lists the apps the registry holds switched off in `disabled`, so one switched off without a new registry version leaves a target at the next run instead of stopping it.
+- A GitHub rate limit, or a refused manifest or `form-app.json` request, stops the build instead of marking an app private or without agents.
+- An app has an Android build only when its release holds the APK.
+- A proposal closed without a merge is not opened again.
+- FormPortal's site path is `formportal`.
+- A manifest with a small fault (a field too many, a missing section, another letter case in the app name) still gives its counts and platform facts, less the faulty part, and one warning names every problem. A wrong type, another format or version, or another app's manifest is still refused. A count the manifest does not give is left out, and `spec/family.schema.json` no longer requires it.
+- The setup pages match what has run.
+- 82 tests in 5 files.
+
 ## v0.6.0 · 2026-12-21
 
 - `docs/SPEC.md` publishes the MCP launch contract: one command, `<program> run mcp`, starts any Form app's MCP server, with the seven points every app keeps. The wording is the same as in formcompiler's `docs/REGISTRY.md`.
