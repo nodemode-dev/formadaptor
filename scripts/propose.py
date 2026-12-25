@@ -227,10 +227,11 @@ def plan(target, checkout, family, previous=None):
     present = {a.get("id") for a in family_doc.get("apps", [])}
     gone = sorted(str(a.get("id")) for a in shown_before or [] if a.get("id") not in present)
     registered = {row["catalog"] for row in registry.load_ids().values()}
-    held = [app_id for app_id in gone if app_id in registered]
+    switched_off = set(family_doc.get("disabled") or []) if registry_number(family_doc) == registry_number(kept_doc) else set()
+    held = [app_id for app_id in gone if app_id in registered and app_id not in switched_off]
     if held and registry_number(family_doc) <= registry_number(kept_doc):
         raise ProposeError(f"{target['name']}: held back; {', '.join(held)} would be removed, although spec/ids.json still has each one and this spec, "
-                           f"from no newer a registry than {target['spec_copy']}, does not list it. Publish a newer spec")
+                           f"from no newer a registry than {target['spec_copy']}, neither lists it nor says it is switched off. Publish a newer spec")
     leaving = f"{target['name']}: this removes {', '.join(gone)}, which the family spec no longer lists" if gone else None
     code = run_generator(target, checkout, family, check=False)
     if code != 0:

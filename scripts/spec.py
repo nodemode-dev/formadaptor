@@ -93,6 +93,9 @@ def build(compiler, gh, generated=None, ids_path=registry.IDS):
         "content_sha256": "",
         "apps": apps,
     }
+    disabled = sorted(e["catalog"]["id"] for e in entries if not e["enabled"])
+    if disabled:
+        doc["disabled"] = disabled
     doc["content_sha256"] = content_hash(doc)
     return doc
 
