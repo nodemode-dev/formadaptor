@@ -53,8 +53,8 @@ From 0.5.0 every public app carries the fields below, and `agents` gains `deskto
 
 | Field | Meaning | Comes from, then the default |
 | --- | --- | --- |
-| `android.available` | The release has an Android build. | True only when the registry entry has an extra named `android` (`extras[].name`) and the repository has `android/build.gradle.kts` at `release.tag`. False with no release. |
-| `android.apk` | The APK's file name. | `<registry app>-<release.version>-android-arm64.apk` when available, else `null`. |
+| `android.available` | The release has an Android build. | True only when the registry entry has an extra named `android` (`extras[].name`) and the release has a file ending in `-android-arm64.apk`. False with no release. |
+| `android.apk` | The APK's file name. | The name of that file when available, else `null`. |
 | `android.package` | The Android application id, which formMCP uses to find the app's engine on a device. | Registry `catalog.identifier` (the APK's `applicationId`), written whether or not the release has an Android build; `null` when the registry has none. |
 | `android.min_sdk` | Lowest Android API level. | Platforms `android.min_sdk`, else 34. |
 | `android.form_factors` | Layouts the app has on Android, of `desktop`, `tablet`, `phone`. | Platforms `android.form_factors`, else all three; empty when not available. |
@@ -71,7 +71,7 @@ From 0.5.0 every public app carries the fields below, and `agents` gains `deskto
 | `menus` | Where the menus are: `macos` `global` or `none`; `linux` and `windows` `titlebar`, `native` or `none`; whether Linux offers "Use the desktop's titlebar". | Platforms `menus`, else the example. |
 | `formslot.bundled_on_android` | FormSlot ships inside the APK. | Platforms `android.formslot` when Android is available, else false. |
 
-The repository tree is read only for an app whose registry entry has the `android` extra, one request per such app at its release tag.
+The release's file list comes with the release itself, so this takes no further request.
 
 ### What `state` is, and what else the spec carries
 

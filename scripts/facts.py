@@ -2,10 +2,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from github_api import ORG, ApiError
 from manifest import MIN_SDK, PRESETS
 
-ANDROID_MARKER = "android/build.gradle.kts"
 FORM_FACTORS = ["desktop", "tablet", "phone"]
 DESKTOP_AGENTS = ["claude-code", "codex", "opencode", "grok-build", "cursor", "antigravity", "ollama"]
 ANDROID_AGENTS = ["providers", "ollama"]
@@ -14,15 +12,6 @@ MENUS = {"macos": "global", "linux": "titlebar", "windows": "titlebar", "linux_d
 
 def android_extra(entry):
     return any(isinstance(x, dict) and x.get("name") == "android" and x.get("android") is not False for x in entry.get("extras") or [])
-
-
-def android_tree(gh, repo, tag):
-    try:
-        return gh.file_at(f"{ORG}/{repo}", ANDROID_MARKER, tag) is not None
-    except ApiError as error:
-        if error.status == 0 or error.status >= 500:
-            raise
-        return False
 
 
 def mcp_command(declared, launch, launcher):
@@ -46,7 +35,8 @@ def obj(value, key):
     return found if isinstance(found, dict) else {}
 
 
-def of(entry, launcher, release, form_app, doc, on_android):
+def of(entry, launcher, form_app, doc, apk):
+    on_android = apk is not None
     registry_agents = entry.get("agents") or {}
     app_agents = obj(form_app, "agents")
     app_mcp = obj(app_agents, "mcp")
@@ -59,7 +49,7 @@ def of(entry, launcher, release, form_app, doc, on_android):
     return {
         "android": {
             "available": on_android,
-            "apk": f"{entry['app']}-{release['version']}-android-arm64.apk" if on_android else None,
+            "apk": apk,
             "package": entry["catalog"].get("identifier") or None,
             "min_sdk": android["min_sdk"] if android else MIN_SDK,
             "form_factors": [f for f in FORM_FACTORS if f in android["form_factors"]] if android else (list(FORM_FACTORS) if on_android else []),
