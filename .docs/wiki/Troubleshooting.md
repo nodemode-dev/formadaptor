@@ -6,17 +6,17 @@ Real failure modes from the CHANGELOG, `scripts/HASHOUT_LOG.md`, `BUILD_NOTES.md
 
 The spec build warns when an app's manifest at its release tag fails `scripts/manifest.py`'s check. The app still appears in `family.json`, without its `manifest` counts. The fix is always in the app's repository (its `agents sync` writer), followed by a release of that app, because the build reads the manifest at the release tag. Check a manifest locally with `python3 -I scripts/manifest.py check <app>/agents/manifest.json --app <registry name>`.
 
-The latest build the owner reported warned for eight apps:
+A warning names every problem found. The check on each app's main branch refused these nine apps at 0.6.0:
 
 | Warning | What the check found | Fix in the app |
 | --- | --- | --- |
-| formCAD v0.68.0: app is 'formcad', the registry name is 'formCAD' | `app` must equal the registry name exactly, case included | write `"app": "formCAD"` |
-| formcraft v0.14.1, formmorpheus v0.87.0: manifest.extensions is missing | every top-level key is required; `extensions` may be `null` but must be there | write `"extensions": null` (or the host API) |
-| formNET v0.13.0: manifest.skills_mirror is not a manifest field | no top-level key outside the seven (plus `platforms`) is allowed | drop `skills_mirror` |
-| formpromo v2.14.1: manifest.clients is not a manifest field | the same | drop `clients` |
-| formsocial v0.9.1: manifest.app_version is not a manifest field | the same | drop `app_version` |
-| formslot v0.20.0: mcp.own_store is not a manifest field | `mcp` takes only `tools`, `read_only`, `approval_gated`, `transports` and optional `dispatch` and `launch` | drop `own_store` |
-| formsurface v0.72.1: mcp.gate is not a manifest field | the same | drop `gate`, list gated tools in `approval_gated` |
+| formCAD: app is 'formcad', the registry name is 'formCAD'; `mcp.all_tools`, `mcp.confined` and `dock.name` are not manifest fields; `mcp.approval_gated` is missing | `app` must equal the registry name exactly, case included; `mcp` and `dock` take only their own fields | write `"app": "formCAD"`, drop the three fields, add `approval_gated` |
+| formcraft, formmorpheus: manifest.extensions is missing | every top-level key is required; `extensions` may be `null` but must be there | write `"extensions": null` (or the host API) |
+| formNET: `skills_mirror` and `skills_root` are not manifest fields; `dock` and `extensions` are missing | no top-level key outside the seven (plus `platforms`) is allowed | drop the two fields, add `dock` and `extensions` |
+| formpromo: manifest.clients is not a manifest field; `dock` and `extensions` are missing | the same | drop `clients`, add `dock` and `extensions` |
+| formsocial, formREC: manifest.app_version is not a manifest field | the same | drop `app_version` |
+| formslot: `mcp.own_store`, `mcp.protocols` and `mcp.titles` are not manifest fields | `mcp` takes only `tools`, `read_only`, `approval_gated`, `transports` and optional `dispatch` and `launch` | drop the three fields |
+| formsurface: mcp.gate is not a manifest field | the same | drop `gate`, list gated tools in `approval_gated` |
 
 ## Other failures
 

@@ -44,7 +44,9 @@ def form_app(gh, release, app, version):
         return None
     try:
         data = json.loads(gh.asset(asset["browser_download_url"]))
-    except (ApiError, ValueError):
+    except (ApiError, ValueError) as error:
+        if getattr(error, "status", None) in (403, 429):
+            raise
         print(f"::warning::{app} {version}: form-app.json could not be read; its skills are left out")
         return None
     if not isinstance(data, dict):

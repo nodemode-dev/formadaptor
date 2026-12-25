@@ -214,7 +214,7 @@ def read_doc(gh, repo, tag, app):
     try:
         text = gh.file_at(f"{ORG}/{repo}", PATH, tag)
     except ApiError as error:
-        if error.status == 0 or error.status >= 500:
+        if error.status in (0, 403, 429) or error.status >= 500:
             raise
         print(f"::warning::{app} {tag}: {PATH} could not be read ({error.status}); its counts are left out")
         return None
@@ -227,7 +227,7 @@ def read_doc(gh, repo, tag, app):
         return None
     found = problems_of(doc, app)
     if found:
-        print(f"::warning::{app} {tag}: {PATH} does not follow the schema ({found[0]}); its counts are left out")
+        print(f"::warning::{app} {tag}: {PATH} does not follow the schema ({'; '.join(found)}); its counts are left out")
         return None
     return doc
 
