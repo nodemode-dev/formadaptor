@@ -31,7 +31,7 @@
     {"app": "formmorpheus", "repo": "formmorpheus", "catalog": "formmorpheus", "site": "formmorpheus"},
     {"app": "formpath", "repo": "formpath", "catalog": "formpath", "site": "formpath"},
     {"app": "formpdf", "repo": "formpdf", "catalog": "formpdf", "site": "formpdf"},
-    {"app": "formportal", "repo": "formportal", "catalog": "formai", "site": "formai"},
+    {"app": "formportal", "repo": "formportal", "catalog": "formai", "site": "formportal"},
     {"app": "formpromo", "repo": "formpromo", "catalog": "formpromo", "site": "formpromo"},
     {"app": "formpublisher", "repo": "formpublisher", "catalog": "formpublisher", "site": "formpublisher"},
     {"app": "formrec", "repo": "formREC", "catalog": "formrec", "site": "formrec"},
