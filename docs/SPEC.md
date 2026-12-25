@@ -10,6 +10,7 @@ Published at `https://github.com/nodemode-dev/formadaptor/blob/spec/family.json`
 | `generated` | When it was built. Not part of the content; never copy it. |
 | `source` | `{"repository": "nodemode-dev/formcompiler", "registry_version": "<formcompiler VERSION>"}`. A consumer must not copy `registry_version` into a file it generates: the version moves with every compiler release, also one that changes nothing the consumer shows, and each copy would then drift for no visible reason. |
 | `content_sha256` | SHA-256 of the document without `generated` and `content_sha256`, keys sorted, no whitespace. |
+| `disabled` | From 0.6.1: the catalogue ids the registry holds switched off (`enabled: false`), sorted; left out when there is none. It lets a target's run remove such an app although the registry version did not move. |
 | `apps` | Every enabled registry entry, sorted by `id`. |
 
 An app whose repository is private is `{"id": "<catalogue id>", "public": false}` and nothing else. A public app has the fields below. "Registry" is formcompiler's `apps/<registry name>.json` at `main`; every other source is named. formadaptor copies each value as it finds it and decides none of them.
@@ -29,7 +30,7 @@ An app whose repository is private is `{"id": "<catalogue id>", "public": false}
 | `release` | The newest published, non-draft, stable (`vX.Y.Z`), non-yanked release, or `null` when there is none. | GitHub: `GET /repos/nodemode-dev/<repo>/releases`, less the versions in formcompiler's `yanked.json`. |
 | `release.version`, `release.tag`, `release.published`, `release.url` | `X.Y.Z`, the tag, when it was published, its page. | The release's `tag_name`, `published_at` (else `created_at`) and `html_url`. |
 | `release.skills` | Skill folder names, sorted; left out when the release has no readable `form-app.json`. | The release asset `form-app.json`, `agents.skills.skills[].folder` (else `.name`), only when its `app` and `version` match. |
-| `manifest` | Counts (below); left out when the file is missing or does not follow the schema. | `agents/manifest.json` in the app's repository at `release.tag` (`GET /repos/nodemode-dev/<repo>/contents/agents/manifest.json?ref=<tag>`). |
+| `manifest` | Counts (below); left out when the file is missing or refused (see "How the build reads a manifest"). | `agents/manifest.json` in the app's repository at `release.tag` (`GET /repos/nodemode-dev/<repo>/contents/agents/manifest.json?ref=<tag>`). |
 | `android`, `mcp`, `skills`, `providers`, `assistant`, `menus`, `formslot` | What the app offers per platform, from 0.5.0. | "Platform fields" below. |
 
 ### Platform fields
@@ -150,4 +151,11 @@ From 0.5.0 a manifest may carry one more optional top-level key, `platforms`, wr
 
 ### What the spec takes from the manifest
 
-The spec carries counts, not the lists: `mcp.tools`, `mcp.read_only`, `mcp.approval_gated` (numbers) and `mcp.transports`, and `mcp.dispatch` as the same list of `tool` and `reaches`, present only when the manifest has it; `skills.count`, `skills.sub_skills` (total) and `skills.names`; `dock.present`, `dock.positions` and `dock.tabs` (number); `extensions.host_api`. `platforms` is not counted: its values become the app's platform fields, and `mcp.transports` also gives `mcp.transport`. A manifest that does not follow the schema gives neither counts nor platform fields, so the app gets the defaults.
+The spec carries counts, not the lists: `mcp.tools`, `mcp.read_only`, `mcp.approval_gated` (numbers) and `mcp.transports`, and `mcp.dispatch` as the same list of `tool` and `reaches`, present only when the manifest has it; `skills.count`, `skills.sub_skills` (total) and `skills.names`; `dock.present`, `dock.positions` and `dock.tabs` (number); `extensions.host_api`. `platforms` is not counted: its values become the app's platform fields, and `mcp.transports` also gives `mcp.transport`.
+
+### How the build reads a manifest
+
+The rules above are what an app writes, and `manifest.py check` holds a file to all of them. The spec build takes what is good and names every problem in one warning:
+
+- A field the manifest has no place for, a missing section or field, the registry name in another letter case, and a value outside the allowed ones (a name in `read_only` that is not in `tools`, an unknown dock position) cost only that part. Its count is left out of `manifest`, or the platform field gets its default. Without `mcp.tools` there is no `manifest.mcp` at all.
+- A wrong type, another `format` or `version`, or the manifest of another app refuses the whole file: no counts, and the platform fields get their defaults.
