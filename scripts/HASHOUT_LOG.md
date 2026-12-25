@@ -3,14 +3,21 @@
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
 Current build version: v0.6.1
-Last updated: 2026-12-25 · removals named and held, rate limits, the APK from the release, declined proposals (v0.6.1); 2026-12-21 · the MCP launch contract, and mcp.launch in the manifest schema (v0.6.0); 2026-12-20 · mcp.launch in an app's manifest (v0.5.2); 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Last updated: 2026-12-25 · removals named and held, switched-off apps, faulty manifests, rate limits, the APK from the release, declined proposals (v0.6.1); 2026-12-21 · the MCP launch contract, and mcp.launch in the manifest schema (v0.6.0); 2026-12-20 · mcp.launch in an app's manifest (v0.5.2); 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
 
 ### propose.py · what leaves a target
 - refers-to: scripts/propose.py :: plan, registry_number, body_of; docs/TARGETS.md
 - kind: fix
 - logged: v0.6.1 · 2026-12-25
 
-The title and change list compare the spec with the target's own copy, not with the last published spec. A public app in that copy that the new spec does not list holds the run when `spec/ids.json` still has it and the spec's registry version is no newer than the copy's. `ids.json` also lists disabled apps, so without the version test disabling an app would fail every run. An app disabled without a new registry version is still held until the next one.
+The title and change list compare the spec with the target's own copy, not with the last published spec. A public app in that copy that the new spec does not list holds the run when `spec/ids.json` still has it and the spec's registry version is no newer than the copy's. `ids.json` also lists disabled apps, so without the version test disabling an app would fail every run. The spec lists the registry's switched-off ids in `disabled`, so an app switched off without a new registry version leaves too: a listed id is not held when the spec's registry version equals the copy's, and an older spec is still held.
+
+### manifest.py · what the build takes from a faulty manifest
+- refers-to: scripts/manifest.py :: reading, Problems, read_doc, counts; scripts/facts.py :: of; spec/family.schema.json; docs/SPEC.md "How the build reads a manifest"
+- kind: fix
+- logged: v0.6.1 · 2026-12-25
+
+One field too many used to drop an app's counts and platform facts. The build now drops only the faulty part and names every problem; a wrong type, another `format` or `version`, or another app's manifest still refuses the file, because it is then not the file the reader knows. `manifest.py check` stays strict. A part the manifest does not give is left out of the counts, never written as 0, so the schema no longer requires those keys. Replaced: `names`, `exact`, `dispatch_problems`, `launch_problems` and `platforms_problems` by versions that also remove the faulty part.
 
 ### facts.py · Android comes from the release's files
 - refers-to: scripts/facts.py :: of; scripts/spec.py :: public_app; scripts/releases.py :: latest; docs/SPEC.md "Platform fields"
