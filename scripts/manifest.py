@@ -1,4 +1,5 @@
 import argparse
+import copy
 import json
 import re
 import sys
@@ -25,37 +26,76 @@ MENU_SYSTEMS = ("macos", "linux", "windows")
 MIN_SDK = 34
 
 
+class Problems(list):
+    """Every problem found. `refused` is set by a wrong type or another app's manifest; the rest leaves the good parts usable."""
+
+    refused = False
+
+    def refuse(self, message):
+        self.append(message)
+        self.refused = True
+
+
+def take(obj, key, check, *args):
+    if key not in obj:
+        return
+    value = check(obj[key], *args)
+    if value is None:
+        del obj[key]
+    else:
+        obj[key] = value
+
+
+def listing(value, message, problems):
+    if isinstance(value, list) and all(isinstance(v, str) for v in value):
+        return True
+    problems.refuse(message)
+    return False
+
+
 def names(value, where, problems):
-    if not isinstance(value, list) or not all(isinstance(v, str) and NAME.match(v) for v in value):
+    if not listing(value, f"{where} must be a list of names", problems):
+        return None
+    good = [v for v in value if NAME.match(v)]
+    if len(good) != len(value):
         problems.append(f"{where} must be a list of names")
-        return []
-    if len(set(value)) != len(value):
+    if len(set(good)) != len(good):
         problems.append(f"{where} lists a name twice")
-    return value
+    return list(dict.fromkeys(good))
 
 
 def exact(value, keys, where, problems, optional=frozenset()):
     if not isinstance(value, dict):
-        problems.append(f"{where} must be an object")
+        problems.refuse(f"{where} must be an object")
         return False
     for k in sorted(set(value) - keys - optional):
         problems.append(f"{where}.{k} is not a manifest field")
+        del value[k]
     for k in sorted(keys - set(value)):
         problems.append(f"{where}.{k} is missing")
-    return keys <= set(value)
+    return True
 
 
-def dispatch_problems(dispatch, tools, problems):
-    if not isinstance(dispatch, list) or not dispatch:
+def block(value, keys, where, problems, optional=frozenset()):
+    return value if exact(value, keys, where, problems, optional) else None
+
+
+def dispatch_rows(dispatch, tools, problems):
+    if not isinstance(dispatch, list):
+        problems.refuse("mcp.dispatch must be a non-empty list, or left out")
+        return None
+    if not dispatch:
         problems.append("mcp.dispatch must be a non-empty list, or left out")
-        return
-    seen = set()
+    seen, rows = set(), []
     for i, row in enumerate(dispatch):
         where = f"mcp.dispatch[{i}]"
-        if not exact(row, {"tool", "reaches"}, where, problems):
+        if not exact(row, {"tool", "reaches"}, where, problems) or not {"tool", "reaches"} <= set(row):
             continue
         tool, reaches = row["tool"], row["reaches"]
-        if not isinstance(tool, str) or not NAME.match(tool):
+        good = False
+        if not isinstance(tool, str):
+            problems.refuse(f"{where}.tool must be a name")
+        elif not NAME.match(tool):
             problems.append(f"{where}.tool must be a name")
         elif tool not in tools:
             problems.append(f"{where}.tool names {tool!r}, which is not in mcp.tools")
@@ -63,146 +103,234 @@ def dispatch_problems(dispatch, tools, problems):
             problems.append(f"{where}.tool {tool!r} is listed twice")
         else:
             seen.add(tool)
-        if not isinstance(reaches, int) or isinstance(reaches, bool) or reaches < 1:
+            good = True
+        if not isinstance(reaches, int) or isinstance(reaches, bool):
+            problems.refuse(f"{where}.reaches must be a whole number of at least 1")
+        elif reaches < 1:
             problems.append(f"{where}.reaches must be a whole number of at least 1")
+        elif good:
+            rows.append(row)
+    return rows or None
 
 
-def launch_problems(launch, problems):
+def launch_block(launch, problems):
     """mcp.launch: how an installed copy starts its stdio MCP server, the same rules as formcompiler's agents.mcp_launch."""
     if not exact(launch, set(), "mcp.launch", problems, {"binary", "command", "args"}):
-        return
+        return None
     binary, command = launch.get("binary"), launch.get("command")
     if (binary is None) == (command is None):
         problems.append("mcp.launch names exactly one of binary or command")
-    if binary is not None and not (isinstance(binary, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._-]{0,127}", binary)):
+    for key, value in (("binary", binary), ("command", command)):
+        if value is not None and not isinstance(value, str):
+            problems.refuse(f"mcp.launch.{key} must be a string")
+    if isinstance(binary, str) and not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._-]{0,127}", binary):
         problems.append("mcp.launch.binary must be a plain program name, for example formcut-engine, that FormPortal finds inside the installed app")
-    if command is not None and (not isinstance(command, str) or not command.strip() or command.startswith("/") or ".." in Path(command).parts):
+    if isinstance(command, str) and (not command.strip() or command.startswith("/") or ".." in Path(command).parts):
         problems.append("mcp.launch.command must be a path inside the installed app, relative to form-app.json")
-    if not isinstance(launch.get("args", []), list) or not all(isinstance(a, str) for a in launch.get("args", [])):
-        problems.append("mcp.launch.args must be a list of strings")
+    take(launch, "args", lambda args: args if listing(args, "mcp.launch.args must be a list of strings", problems) else None)
+    return launch
 
 
 def choice(value, allowed, where, problems):
-    if value not in allowed:
-        problems.append(f"{where} must be one of {', '.join(allowed)}")
+    message = f"{where} must be one of {', '.join(allowed)}"
+    if not isinstance(value, str):
+        problems.refuse(message)
+    elif value not in allowed:
+        problems.append(message)
+    else:
+        return value
+    return None
 
 
-def picks(value, allowed, where, problems):
-    if not isinstance(value, list) or not all(v in allowed for v in value) or len(set(value)) != len(value):
-        problems.append(f"{where} must list {', '.join(allowed)}, each at most once")
+def picks(value, allowed, where, problems, message=None):
+    message = message or f"{where} must list {', '.join(allowed)}, each at most once"
+    if not listing(value, message, problems):
+        return None
+    good = list(dict.fromkeys(v for v in value if v in allowed))
+    if len(good) != len(value):
+        problems.append(message)
+    return good
 
 
 def flag(value, where, problems):
-    if not isinstance(value, bool):
-        problems.append(f"{where} must be true or false")
+    if isinstance(value, bool):
+        return value
+    problems.refuse(f"{where} must be true or false")
+    return None
 
 
-def platforms_problems(platforms, problems):
+def min_sdk(value, problems):
+    message = f"platforms.android.min_sdk must be a whole number of at least {MIN_SDK}"
+    if not isinstance(value, int) or isinstance(value, bool):
+        problems.refuse(message)
+    elif value < MIN_SDK:
+        problems.append(message)
+    else:
+        return value
+    return None
+
+
+def android_block(value, problems):
+    if not exact(value, {"form_factors", "min_sdk", "mcp", "skills", "agents", "formslot"}, "platforms.android", problems):
+        return None
+    take(value, "form_factors", picks, FORM_FACTORS, "platforms.android.form_factors", problems)
+    take(value, "min_sdk", min_sdk, problems)
+    take(value, "mcp", choice, MCP_ANDROID, "platforms.android.mcp", problems)
+    take(value, "skills", choice, SKILLS_ANDROID, "platforms.android.skills", problems)
+    take(value, "agents", picks, ANDROID_AGENTS, "platforms.android.agents", problems)
+    take(value, "formslot", flag, "platforms.android.formslot", problems)
+    return value
+
+
+def platforms_block(platforms, problems):
     if not exact(platforms, set(), "platforms", problems, {"android", "desktop", "providers", "assistant", "menus"}):
-        return
-    if "android" in platforms and exact(platforms["android"], {"form_factors", "min_sdk", "mcp", "skills", "agents", "formslot"}, "platforms.android", problems):
-        android = platforms["android"]
-        picks(android["form_factors"], FORM_FACTORS, "platforms.android.form_factors", problems)
-        if not isinstance(android["min_sdk"], int) or isinstance(android["min_sdk"], bool) or android["min_sdk"] < MIN_SDK:
-            problems.append(f"platforms.android.min_sdk must be a whole number of at least {MIN_SDK}")
-        choice(android["mcp"], MCP_ANDROID, "platforms.android.mcp", problems)
-        choice(android["skills"], SKILLS_ANDROID, "platforms.android.skills", problems)
-        picks(android["agents"], ANDROID_AGENTS, "platforms.android.agents", problems)
-        flag(android["formslot"], "platforms.android.formslot", problems)
-    if "desktop" in platforms and exact(platforms["desktop"], {"agents"}, "platforms.desktop", problems):
-        picks(platforms["desktop"]["agents"], DESKTOP_AGENTS, "platforms.desktop.agents", problems)
-    if "providers" in platforms and exact(platforms["providers"], {"presets", "custom"}, "platforms.providers", problems):
-        picks(platforms["providers"]["presets"], PRESETS, "platforms.providers.presets", problems)
-        flag(platforms["providers"]["custom"], "platforms.providers.custom", problems)
-    if "assistant" in platforms and exact(platforms["assistant"], {"available", "default_enabled"}, "platforms.assistant", problems):
-        flag(platforms["assistant"]["available"], "platforms.assistant.available", problems)
-        flag(platforms["assistant"]["default_enabled"], "platforms.assistant.default_enabled", problems)
-    if "menus" in platforms and exact(platforms["menus"], {*MENU_SYSTEMS, "linux_desktop_titlebar_setting"}, "platforms.menus", problems):
-        menus = platforms["menus"]
-        choice(menus["macos"], ("global", "none"), "platforms.menus.macos", problems)
-        choice(menus["linux"], ("titlebar", "native", "none"), "platforms.menus.linux", problems)
-        choice(menus["windows"], ("titlebar", "native", "none"), "platforms.menus.windows", problems)
-        flag(menus["linux_desktop_titlebar_setting"], "platforms.menus.linux_desktop_titlebar_setting", problems)
+        return None
+    take(platforms, "android", android_block, problems)
+    take(platforms, "desktop", block, {"agents"}, "platforms.desktop", problems)
+    take(platforms.get("desktop", {}), "agents", picks, DESKTOP_AGENTS, "platforms.desktop.agents", problems)
+    take(platforms, "providers", block, {"presets", "custom"}, "platforms.providers", problems)
+    take(platforms.get("providers", {}), "presets", picks, PRESETS, "platforms.providers.presets", problems)
+    take(platforms.get("providers", {}), "custom", flag, "platforms.providers.custom", problems)
+    take(platforms, "assistant", block, {"available", "default_enabled"}, "platforms.assistant", problems)
+    for key in ("available", "default_enabled"):
+        take(platforms.get("assistant", {}), key, flag, f"platforms.assistant.{key}", problems)
+    take(platforms, "menus", block, {*MENU_SYSTEMS, "linux_desktop_titlebar_setting"}, "platforms.menus", problems)
+    menus = platforms.get("menus", {})
+    take(menus, "macos", choice, ("global", "none"), "platforms.menus.macos", problems)
+    take(menus, "linux", choice, ("titlebar", "native", "none"), "platforms.menus.linux", problems)
+    take(menus, "windows", choice, ("titlebar", "native", "none"), "platforms.menus.windows", problems)
+    take(menus, "linux_desktop_titlebar_setting", flag, "platforms.menus.linux_desktop_titlebar_setting", problems)
+    return platforms
+
+
+def mcp_block(mcp, problems):
+    if mcp is None or not exact(mcp, {"tools", "read_only", "approval_gated", "transports"}, "mcp", problems, {"dispatch", "launch"}):
+        return mcp
+    take(mcp, "tools", names, "mcp.tools", problems)
+    tools = set(mcp.get("tools", []))
+    take(mcp, "dispatch", dispatch_rows, tools, problems)
+    take(mcp, "launch", launch_block, problems)
+    for key in ("read_only", "approval_gated"):
+        take(mcp, key, names, f"mcp.{key}", problems)
+        for name in mcp.get(key, []):
+            if name not in tools:
+                problems.append(f"mcp.{key} names {name!r}, which is not in mcp.tools")
+        if key in mcp:
+            mcp[key] = [n for n in mcp[key] if n in tools]
+    take(mcp, "transports", picks, ("http", "stdio"), "mcp.transports", problems, "mcp.transports must list one or both of stdio and http")
+    if mcp.get("transports") == []:
+        problems.append("mcp.transports must list one or both of stdio and http")
+        del mcp["transports"]
+    return mcp
+
+
+def skill_rows(skills, problems):
+    if not isinstance(skills, list):
+        problems.refuse("skills must be a list")
+        return None
+    seen, rows = set(), []
+    for i, skill in enumerate(skills):
+        if not exact(skill, {"name", "sub_skills"}, f"skills[{i}]", problems):
+            continue
+        name = skill.get("name")
+        take(skill, "sub_skills", names, f"skills[{i}].sub_skills", problems)
+        if "name" not in skill:
+            continue
+        if not isinstance(name, str):
+            problems.refuse(f"skills[{i}].name must be a name")
+        elif not NAME.match(name):
+            problems.append(f"skills[{i}].name must be a name")
+        elif name in seen:
+            problems.append(f"skills[{i}].name {name!r} is listed twice")
+        else:
+            seen.add(name)
+            rows.append(skill)
+    return rows
+
+
+def dock_block(dock, problems):
+    if not exact(dock, {"present", "positions", "tabs"}, "dock", problems):
+        return None
+    take(dock, "present", flag, "dock.present", problems)
+    take(dock, "positions", picks, POSITIONS, "dock.positions", problems, "dock.positions must list left, right, bottom or floating, each once")
+    take(dock, "tabs", names, "dock.tabs", problems)
+    return dock
+
+
+def host_api(value, problems):
+    message = "extensions.host_api must be a version such as 1 or 1.2"
+    if not isinstance(value, str):
+        problems.refuse(message)
+    elif not HOST_API.match(value):
+        problems.append(message)
+    else:
+        return value
+    return None
+
+
+def reading(doc, app=None):
+    """What a manifest gives and every problem in it: (the good parts, or None when it is refused, problems)."""
+    problems = Problems()
+    doc = copy.deepcopy(doc)
+    if not exact(doc, TOP, "manifest", problems, {"platforms"}):
+        return None, list(problems)
+    take(doc, "platforms", platforms_block, problems)
+    if "format" in doc and doc["format"] != FORMAT:
+        problems.refuse(f"format must be {FORMAT!r}")
+    if "version" in doc and (doc["version"] != VERSION or isinstance(doc["version"], bool)):
+        problems.refuse(f"version must be {VERSION}")
+    if app is not None and "app" in doc and doc["app"] != app:
+        message = f"app is {doc['app']!r}, the registry name is {app!r}"
+        if isinstance(doc["app"], str) and doc["app"].lower() == app.lower():
+            problems.append(message)
+        else:
+            problems.refuse(message)
+    if "mcp" in doc:
+        doc["mcp"] = mcp_block(doc["mcp"], problems)
+    take(doc, "skills", skill_rows, problems)
+    take(doc, "dock", dock_block, problems)
+    if doc.get("extensions") is not None:
+        take(doc, "extensions", block, {"host_api"}, "extensions", problems)
+        take(doc.get("extensions", {}), "host_api", host_api, problems)
+        if doc.get("extensions") == {}:
+            del doc["extensions"]
+    return None if problems.refused else doc, list(problems)
 
 
 def problems_of(doc, app=None):
-    problems = []
-    if not exact(doc, TOP, "manifest", problems, {"platforms"}):
-        return problems
-    if "platforms" in doc:
-        platforms_problems(doc["platforms"], problems)
-    if doc["format"] != FORMAT:
-        problems.append(f"format must be {FORMAT!r}")
-    if doc["version"] != VERSION or isinstance(doc["version"], bool):
-        problems.append(f"version must be {VERSION}")
-    if app is not None and doc["app"] != app:
-        problems.append(f"app is {doc['app']!r}, the registry name is {app!r}")
-    mcp = doc["mcp"]
-    if mcp is not None and exact(mcp, {"tools", "read_only", "approval_gated", "transports"}, "mcp", problems, {"dispatch", "launch"}):
-        tools = set(names(mcp["tools"], "mcp.tools", problems))
-        if "dispatch" in mcp:
-            dispatch_problems(mcp["dispatch"], tools, problems)
-        if "launch" in mcp:
-            launch_problems(mcp["launch"], problems)
-        for key in ("read_only", "approval_gated"):
-            for name in names(mcp[key], f"mcp.{key}", problems):
-                if name not in tools:
-                    problems.append(f"mcp.{key} names {name!r}, which is not in mcp.tools")
-        transports = mcp["transports"]
-        if not isinstance(transports, list) or not transports or not set(transports) <= TRANSPORTS or len(set(transports)) != len(transports):
-            problems.append("mcp.transports must list one or both of stdio and http")
-    skills = doc["skills"]
-    if not isinstance(skills, list):
-        problems.append("skills must be a list")
-    else:
-        seen = set()
-        for i, skill in enumerate(skills):
-            if exact(skill, {"name", "sub_skills"}, f"skills[{i}]", problems):
-                if not isinstance(skill["name"], str) or not NAME.match(skill["name"]):
-                    problems.append(f"skills[{i}].name must be a name")
-                elif skill["name"] in seen:
-                    problems.append(f"skills[{i}].name {skill['name']!r} is listed twice")
-                seen.add(skill["name"])
-                names(skill["sub_skills"], f"skills[{i}].sub_skills", problems)
-    dock = doc["dock"]
-    if exact(dock, {"present", "positions", "tabs"}, "dock", problems):
-        if not isinstance(dock["present"], bool):
-            problems.append("dock.present must be true or false")
-        positions = dock["positions"]
-        if not isinstance(positions, list) or not set(positions) <= POSITIONS or len(set(positions)) != len(positions):
-            problems.append("dock.positions must list left, right, bottom or floating, each once")
-        names(dock["tabs"], "dock.tabs", problems)
-    extensions = doc["extensions"]
-    if extensions is not None and exact(extensions, {"host_api"}, "extensions", problems):
-        if not isinstance(extensions["host_api"], str) or not HOST_API.match(extensions["host_api"]):
-            problems.append("extensions.host_api must be a version such as 1 or 1.2")
-    return problems
+    return reading(doc, app)[1]
 
 
 def mcp_counts(mcp):
-    found = {
-        "tools": len(mcp["tools"]),
-        "read_only": len(mcp["read_only"]),
-        "approval_gated": len(mcp["approval_gated"]),
-        "transports": sorted(mcp["transports"]),
-    }
+    found = {"tools": len(mcp["tools"])}
+    for key in ("read_only", "approval_gated"):
+        if key in mcp:
+            found[key] = len(mcp[key])
+    if "transports" in mcp:
+        found["transports"] = sorted(mcp["transports"])
     if "dispatch" in mcp:
         found["dispatch"] = [{"tool": row["tool"], "reaches": row["reaches"]} for row in mcp["dispatch"]]
     return found
 
 
 def counts(doc):
-    mcp = doc["mcp"]
-    return {
-        "mcp": None if mcp is None else mcp_counts(mcp),
-        "skills": {
+    found = {}
+    if "mcp" in doc and (doc["mcp"] is None or "tools" in doc["mcp"]):
+        found["mcp"] = None if doc["mcp"] is None else mcp_counts(doc["mcp"])
+    if "skills" in doc:
+        found["skills"] = {
             "count": len(doc["skills"]),
-            "sub_skills": sum(len(s["sub_skills"]) for s in doc["skills"]),
+            "sub_skills": sum(len(s.get("sub_skills", [])) for s in doc["skills"]),
             "names": [s["name"] for s in doc["skills"]],
-        },
-        "dock": {"present": doc["dock"]["present"], "positions": list(doc["dock"]["positions"]), "tabs": len(doc["dock"]["tabs"])},
-        "extensions": None if doc["extensions"] is None else {"host_api": doc["extensions"]["host_api"]},
-    }
+        }
+    if "dock" in doc:
+        dock = doc["dock"]
+        found["dock"] = {k: dock[k] for k in ("present", "positions") if k in dock}
+        if "tabs" in dock:
+            found["dock"]["tabs"] = len(dock["tabs"])
+    if "extensions" in doc:
+        found["extensions"] = None if doc["extensions"] is None else {"host_api": doc["extensions"]["host_api"]}
+    return found
 
 
 def read(gh, repo, tag, app):
@@ -214,7 +342,7 @@ def read_doc(gh, repo, tag, app):
     try:
         text = gh.file_at(f"{ORG}/{repo}", PATH, tag)
     except ApiError as error:
-        if error.status == 0 or error.status >= 500:
+        if error.status in (0, 403, 429) or error.status >= 500:
             raise
         print(f"::warning::{app} {tag}: {PATH} could not be read ({error.status}); its counts are left out")
         return None
@@ -225,11 +353,11 @@ def read_doc(gh, repo, tag, app):
     except ValueError:
         print(f"::warning::{app} {tag}: {PATH} is not JSON; its counts are left out")
         return None
-    found = problems_of(doc, app)
+    good, found = reading(doc, app)
     if found:
-        print(f"::warning::{app} {tag}: {PATH} does not follow the schema ({found[0]}); its counts are left out")
-        return None
-    return doc
+        kept = "its counts are left out" if good is None else "what is right in it is used"
+        print(f"::warning::{app} {tag}: {PATH} does not follow the schema ({'; '.join(found)}); {kept}")
+    return good
 
 
 def main():
@@ -242,13 +370,14 @@ def main():
         doc = json.loads(Path(args.file).read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         sys.exit(f"manifest: {args.file}: {error}")
-    found = problems_of(doc, args.app)
+    good, found = reading(doc, args.app)
+    refused = good is None or (args.command == "check" and found)
     for problem in found:
-        print(f"::error::{args.file}: {problem}")
-    if found:
+        print(f"::{'error' if refused else 'warning'}::{args.file}: {problem}", file=sys.stdout if refused else sys.stderr)
+    if refused:
         return 1
     if args.command == "counts":
-        print(json.dumps(counts(doc), indent=2))
+        print(json.dumps(counts(good), indent=2))
     else:
         print(f"manifest: {args.file} follows {FORMAT} version {VERSION}")
     return 0

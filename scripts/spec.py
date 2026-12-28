@@ -42,6 +42,7 @@ def public_app(gh, entry, row, yanked):
     repo = row["repo"]
     form_app = {}
     launcher = (entry.get("build") or {}).get("cli") or entry["app"]
+    assets = []
     app = {
         "id": catalog["id"],
         "public": True,
@@ -56,16 +57,15 @@ def public_app(gh, entry, row, yanked):
         "state": catalog["state"],
         "launcher": launcher,
         "agents": {"mcp": bool(agents.get("mcp")), "skills": agents.get("skills") or ""},
-        "release": releases.latest(gh, repo, entry["app"], yanked, form_app),
+        "release": releases.latest(gh, repo, entry["app"], yanked, form_app, assets),
     }
     doc = None
-    on_android = False
+    apk = next((n for n in assets if n.endswith("-android-arm64.apk")), None) if facts.android_extra(entry) else None
     if app["release"]:
         doc = manifest.read_doc(gh, repo, app["release"]["tag"], entry["app"])
         if doc is not None:
             app["manifest"] = manifest.counts(doc)
-        on_android = facts.android_extra(entry) and facts.android_tree(gh, repo, app["release"]["tag"])
-    found = facts.of(entry, launcher, app["release"], form_app, doc, on_android)
+    found = facts.of(entry, launcher, form_app, doc, apk)
     app["agents"].update(found.pop("dock"), mcp=found["mcp"]["available"])
     app.update(found)
     return app
@@ -93,6 +93,9 @@ def build(compiler, gh, generated=None, ids_path=registry.IDS):
         "content_sha256": "",
         "apps": apps,
     }
+    disabled = sorted(e["catalog"]["id"] for e in entries if not e["enabled"])
+    if disabled:
+        doc["disabled"] = disabled
     doc["content_sha256"] = content_hash(doc)
     return doc
 
@@ -126,6 +129,8 @@ def changes(old, new):
         if not was["public"]:
             found.append(f"{name} is public")
             continue
+        if (was.get("android") or {}).get("available") and not (app.get("android") or {}).get("available"):
+            found.append(f"{name} has no Android build")
         new_version = (app.get("release") or {}).get("version")
         if new_version != (was.get("release") or {}).get("version"):
             found.append(f"{name} {new_version}" if new_version else f"{name} has no release")

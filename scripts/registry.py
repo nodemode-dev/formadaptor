@@ -44,8 +44,9 @@ def repo_of(entry):
     return REPOSITORY.match(entry["repository"]).group(1)
 
 
-def ids(entries):
-    rows = [{"app": e["app"], "repo": repo_of(e), "catalog": e["catalog"]["id"], "site": e["catalog"]["id"]} for e in entries]
+def ids(entries, path=IDS):
+    kept = load_ids(path) if Path(path).is_file() else {}
+    rows = [{"app": e["app"], "repo": repo_of(e), "catalog": e["catalog"]["id"], "site": kept.get(e["app"], {}).get("site", e["catalog"]["id"])} for e in entries]
     return {"format": "formadaptor-ids", "format_version": 1, "apps": sorted(rows, key=lambda r: r["app"])}
 
 
@@ -55,7 +56,7 @@ def load_ids(path=IDS):
 
 
 def id_problems(entries, path=IDS):
-    want = {row["app"]: row for row in ids(entries)["apps"]}
+    want = {row["app"]: row for row in ids(entries, path)["apps"]}
     have = load_ids(path)
     problems = []
     for app in sorted(set(want) | set(have)):

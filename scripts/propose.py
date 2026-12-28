@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registry
 import spec
 from github_api import ApiError, GitHub, output, summary
 
@@ -170,8 +171,9 @@ def fetch_apps(target, checkout, family_doc):
     return fetched
 
 
-def body_of(target, family_doc, previous_doc, paths):
+def body_of(target, family_doc, previous_doc, paths, leaving=None):
     lines = [
+        *([leaving, ""] if leaving else []),
         f"The family spec changed and `{' '.join(target['command'])}` in this repository, run with `--family family.json`, writes:",
         "",
         *[f"- `{p}`" + (" (the copy of the spec it was generated from)" if p == target.get("spec_copy") else "") for p in listed_paths(target, paths)],
@@ -184,7 +186,7 @@ def body_of(target, family_doc, previous_doc, paths):
     lines += [
         f"Family spec `{family_doc['content_sha256'][:10]}`, registry {family_doc['source']['registry_version']}, from https://github.com/{spec.SELF}/blob/{spec.SPEC_BRANCH}/{spec.SPEC_FILE}.",
         "",
-        "Opened by formadaptor. It never pushes to main; merge this when the checks pass, or close it and the next change opens a new one.",
+        "Opened by formadaptor. It never pushes to main; merge this when the checks pass, or close it; a closed proposal is not opened again, and the next change opens a new one.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -203,6 +205,12 @@ def kept_spec(checkout, target):
         return None
 
 
+def registry_number(doc):
+    source = doc.get("source") if isinstance(doc, dict) else None
+    version = source.get("registry_version") if isinstance(source, dict) else None
+    return tuple(int(n) for n in re.findall(r"\d+", str(version or "")))
+
+
 def plan(target, checkout, family, previous=None):
     if git(checkout, "status", "--porcelain").strip():
         raise ProposeError(f"{target['name']}: the checkout is not clean before the generator runs")
@@ -214,7 +222,17 @@ def plan(target, checkout, family, previous=None):
         return None
     if code != 1:
         raise ProposeError(f"{target['name']}: the generator's --check exited {code}, not 0 or 1")
-    shown_before = public_apps(kept_spec(checkout, target))
+    kept_doc = kept_spec(checkout, target)
+    shown_before = public_apps(kept_doc)
+    present = {a.get("id") for a in family_doc.get("apps", [])}
+    gone = sorted(str(a.get("id")) for a in shown_before or [] if a.get("id") not in present)
+    registered = {row["catalog"] for row in registry.load_ids().values()}
+    switched_off = set(family_doc.get("disabled") or []) if registry_number(family_doc) == registry_number(kept_doc) else set()
+    held = [app_id for app_id in gone if app_id in registered and app_id not in switched_off]
+    if held and registry_number(family_doc) <= registry_number(kept_doc):
+        raise ProposeError(f"{target['name']}: held back; {', '.join(held)} would be removed, although spec/ids.json still has each one and this spec, "
+                           f"from no newer a registry than {target['spec_copy']}, neither lists it nor says it is switched off. Publish a newer spec")
+    leaving = f"{target['name']}: this removes {', '.join(gone)}, which the family spec no longer lists" if gone else None
     code = run_generator(target, checkout, family, check=False)
     if code != 0:
         raise ProposeError(f"{target['name']}: the generator exited {code}")
@@ -232,8 +250,8 @@ def plan(target, checkout, family, previous=None):
     if not kept.is_file() or kept.read_bytes() != Path(family).read_bytes():
         raise ProposeError(f"{target['name']}: the generator changed {', '.join(p for p in paths if p != copy)} but did not leave {copy} a copy of the spec it was given")
     digest = change_hash(checkout, paths)
-    previous_doc = spec.load(previous)
-    warning = None
+    previous_doc = kept_doc if shown_before is not None else spec.load(previous)
+    warning = leaving
     if shown_before is not None and shown_before == public_apps(family_doc):
         warning = (f"{target['name']}: {', '.join(p for p in paths if p != copy)} differs although this spec and the one it was generated from hold the same public app data; "
                    "its generator is recording something that is not app data (docs/TARGETS.md)")
@@ -245,7 +263,7 @@ def plan(target, checkout, family, previous=None):
         "change_hash": digest,
         "files": paths,
         "title": spec.title(previous_doc, family_doc),
-        "body": body_of(target, family_doc, previous_doc, paths),
+        "body": body_of(target, family_doc, previous_doc, paths, leaving),
     }
 
 
@@ -261,6 +279,22 @@ def already_open(target, branch):
     except (ApiError, ValueError, KeyError, TypeError):
         return None
     return next((p.get("number") for p in pulls if (p.get("head") or {}).get("ref") == branch), None)
+
+
+def declined(gh, target, branch):
+    repo = target["repository"]
+    try:
+        pulls = gh.paged(f"/repos/{repo}/pulls?state=closed&base={BASE}&head={repo.split('/')[0]}:{branch}")
+        for pull in pulls:
+            if pull.get("merged_at") or (pull.get("head") or {}).get("ref") != branch:
+                continue
+            comments = gh.paged(f"/repos/{repo}/issues/{pull['number']}/comments")
+            if not any(str(c.get("body") or "").startswith("Superseded by #") for c in comments):
+                return pull["number"]
+    except ApiError as error:
+        if error.status != 404:
+            raise
+    return None
 
 
 def push(checkout, target, proposal, token):
@@ -282,6 +316,9 @@ def propose(gh, checkout, target, proposal, token):
     older = open_bot_pulls(gh, target)
     if any(p["head"]["ref"] == proposal["branch"] for p in older):
         return None, []
+    refused = declined(gh, target, proposal["branch"])
+    if refused is not None:
+        return None, [refused]
     push(checkout, target, proposal, token)
     pull = gh.request("POST", f"/repos/{target['repository']}/pulls", {
         "title": proposal["title"], "head": proposal["branch"], "base": BASE, "body": proposal["body"], "maintainer_can_modify": True,
@@ -529,7 +566,7 @@ def apply_command(target, args):
         summary(f"Warning: {CONTROL.sub(' ', proposal['warning'])[:1000]}. The proposal is not held back.\n")
     pull, closed = propose(GitHub(token=token), checkout, target, proposal, token)
     if pull is None:
-        summary(f"{target['name']}: {proposal['branch']} is already open, nothing new to propose\n")
+        summary(f"{target['name']}: " + (f"this change was declined in #{closed[0]}, nothing opened\n" if closed else f"{proposal['branch']} is already open, nothing new to propose\n"))
         output("proposed", "false")
         return 0
     summary(f"{target['name']}: opened {pull.get('html_url', '#' + str(pull['number']))} from {proposal['branch']}"
@@ -616,7 +653,7 @@ def main():
             raise ProposeError("FORMADAPTOR_TARGET_TOKEN is not set")
         pull, closed = propose(GitHub(token=token), Path(args.checkout), target, proposal, token)
         if pull is None:
-            summary(f"{target['name']}: {proposal['branch']} is already open, nothing new to propose\n")
+            summary(f"{target['name']}: " + (f"this change was declined in #{closed[0]}, nothing opened\n" if closed else f"{proposal['branch']} is already open, nothing new to propose\n"))
             output("proposed", "false")
             return 0
         summary(f"{target['name']}: opened {pull.get('html_url', '#' + str(pull['number']))} from {proposal['branch']}"

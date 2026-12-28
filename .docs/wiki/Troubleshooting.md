@@ -2,21 +2,27 @@
 
 Real failure modes from the CHANGELOG, `scripts/HASHOUT_LOG.md`, `BUILD_NOTES.md` and the scripts' own messages, each with its fix.
 
-## "agents/manifest.json does not follow the schema; its counts are left out"
+## "agents/manifest.json does not follow the schema"
 
-The spec build warns when an app's manifest at its release tag fails `scripts/manifest.py`'s check. The app still appears in `family.json`, without its `manifest` counts. The fix is always in the app's repository (its `agents sync` writer), followed by a release of that app, because the build reads the manifest at the release tag. Check a manifest locally with `python3 -I scripts/manifest.py check <app>/agents/manifest.json --app <registry name>`.
+The spec build warns when an app's manifest at its release tag fails `scripts/manifest.py`'s check, and names every problem in one line. The warning ends in one of two ways:
 
-The latest build the owner reported warned for eight apps:
+- "what is right in it is used": the counts and platform facts are in `family.json`, less the parts the warning names.
+- "its counts are left out": a wrong type, another `format` or `version`, or another app's manifest. The app still appears in `family.json`, without its `manifest` counts and with default platform facts.
 
-| Warning | What the check found | Fix in the app |
-| --- | --- | --- |
-| formCAD v0.68.0: app is 'formcad', the registry name is 'formCAD' | `app` must equal the registry name exactly, case included | write `"app": "formCAD"` |
-| formcraft v0.14.1, formmorpheus v0.87.0: manifest.extensions is missing | every top-level key is required; `extensions` may be `null` but must be there | write `"extensions": null` (or the host API) |
-| formNET v0.13.0: manifest.skills_mirror is not a manifest field | no top-level key outside the seven (plus `platforms`) is allowed | drop `skills_mirror` |
-| formpromo v2.14.1: manifest.clients is not a manifest field | the same | drop `clients` |
-| formsocial v0.9.1: manifest.app_version is not a manifest field | the same | drop `app_version` |
-| formslot v0.20.0: mcp.own_store is not a manifest field | `mcp` takes only `tools`, `read_only`, `approval_gated`, `transports` and optional `dispatch` and `launch` | drop `own_store` |
-| formsurface v0.72.1: mcp.gate is not a manifest field | the same | drop `gate`, list gated tools in `approval_gated` |
+To clear a warning, change the app's `agents sync` writer and release the app, because the build reads the manifest at the release tag. Check a manifest locally with `python3 -I scripts/manifest.py check <app>/agents/manifest.json --app <registry name>`.
+
+Nine apps' main branches draw the first kind of warning at 0.6.1:
+
+| App | What the check finds | What the spec lacks until the app writes it | Fix in the app |
+| --- | --- | --- | --- |
+| formCAD | app is 'formcad', the registry name is 'formCAD'; `mcp.all_tools`, `mcp.confined` and `dock.name` are not manifest fields; `mcp.approval_gated` is missing; 27 names in `mcp.read_only` are not in `mcp.tools` | the approval count; `read_only` counts only listed tools | write `"app": "formCAD"`, drop the three fields, add `approval_gated`, list in `read_only` only names from `tools` |
+| formcraft | `extensions` is missing; `mcp.window_tools` is not a manifest field; `mcp.approval_gated` names `command_run`, which is not in `mcp.tools` | the extension host fact | write `"extensions": null` (or the host API), drop `window_tools`, list or drop `command_run` |
+| formmorpheus | `extensions` and `dock.positions` are missing; `mcp.asks_first`, `mcp.commands`, `mcp.versions` and `dock.contract` are not manifest fields | the extension host fact and the dock positions | add the two, drop the four |
+| formNET | `skills_root`, `skills_mirror`, `mcp.command`, `mcp.count`, `mcp.legacy_protocols`, `mcp.protocol`, `mcp.writes_confined`, and `folder`, `description` and `files` on a skill are not manifest fields; `dock` and `extensions` are missing | the dock counts and the extension host fact | drop the fields, add `dock` and `extensions` |
+| formpromo | `clients` is not a manifest field; `dock` and `extensions` are missing | the same | drop `clients`, add `dock` and `extensions` |
+| formsocial, formREC (registry name `formrec`) | `app_version` is not a manifest field | nothing | drop `app_version` |
+| formslot | `mcp.own_store`, `mcp.protocols` and `mcp.titles` are not manifest fields | nothing | drop the three fields |
+| formsurface | `mcp.gate` is not a manifest field | nothing | drop `gate` |
 
 ## Other failures
 

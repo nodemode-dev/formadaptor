@@ -11,7 +11,8 @@ STOP = (429, 500, 502, 503, 504)
 
 def public(gh, repo):
     status, headers, payload = gh.call("GET", f"/repos/{ORG}/{repo}")
-    if status in STOP or (status == 403 and headers.get("x-ratelimit-remaining") == "0"):
+    limited = headers.get("x-ratelimit-remaining") == "0" or "retry-after" in headers or b"rate limit" in payload.lower()
+    if status in STOP or (status == 403 and limited):
         raise ApiError(status, f"GET /repos/{ORG}/{repo}: GitHub did not answer, so no visibility is known")
     if status != 200:
         return False

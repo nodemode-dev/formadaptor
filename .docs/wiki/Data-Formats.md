@@ -16,10 +16,10 @@ formadaptor reads two files of its own (`spec/ids.json`, `targets.json`), reads 
 
 Published on the `spec` branch of this repository (raw at raw.githubusercontent.com, `nodemode-dev/formadaptor/spec/family.json`) only when its content changed.
 
-- **Top level:** `format`, `format_version`, `generated` (build time, never copy it), `source` (`repository` and `registry_version`, never copy the version), `content_sha256` (of the document without `generated` and itself), `apps` sorted by `id`.
+- **Top level:** `format`, `format_version`, `generated` (build time, never copy it), `source` (`repository` and `registry_version`, never copy the version), `content_sha256` (of the document without `generated` and itself), `disabled` (from 0.6.1, the ids the registry holds switched off; left out when there is none), `apps` sorted by `id`.
 - **A private app:** `{"id": "<catalogue id>", "public": false}` and nothing else.
-- **A public app:** `id`, `public`, `app` (registry name), `repo`, `repository`, `site`, `name`, `kind`, `summary`, `licence`, `state` (the registry's `catalog.state`, copied), `launcher`, `agents` (`mcp`, `skills`, `desktop`, `android`), `release` (version, tag, published, url, skills; or `null`), `manifest` (counts, left out when the manifest is missing or does not follow the schema).
-- **Platform fields (v0.5.0, optional):** `android` (`available`, `apk`, `package` from v0.5.1, `min_sdk`, `form_factors`), `mcp` (`available`, `command`, `transport`, `android`), `skills`, `providers`, `assistant`, `menus`, `formslot`. Each comes from the registry's `android` extra, `android/build.gradle.kts` at the release tag, the release's `form-app.json` or the manifest's `platforms` block, with the suite's default where those say nothing.
+- **A public app:** `id`, `public`, `app` (registry name), `repo`, `repository`, `site`, `name`, `kind`, `summary`, `licence`, `state` (the registry's `catalog.state`, copied), `launcher`, `agents` (`mcp`, `skills`, `desktop`, `android`), `release` (version, tag, published, url, skills; or `null`), `manifest` (counts, left out when the manifest is missing or refused; a part it does not give is left out too).
+- **Platform fields (v0.5.0, optional):** `android` (`available`, `apk`, `package` from v0.5.1, `min_sdk`, `form_factors`), `mcp` (`available`, `command`, `transport`, `android`), `skills`, `providers`, `assistant`, `menus`, `formslot`. Each comes from the registry's `android` extra, the release's APK file, the release's `form-app.json` or the manifest's `platforms` block, with the suite's default where those say nothing.
 
 ## The agent manifest
 

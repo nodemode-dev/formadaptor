@@ -1,6 +1,6 @@
 # Owner setup
 
-Nothing here has run on GitHub yet. In order:
+The first setup has run: proposals have been merged in formMCP, formskills, form.ext and formai-templates. The steps those needed are kept here as a reference for setting up again or adding a target. Still open: the profile target (step 6). In order:
 
 1. Create the empty public repository `nodemode-dev/formadaptor`. Push `main` once, then push `feat/first-build-0.1.0` and open its pull request. Merge with a merge commit (no squash) so each commit and its signature stay.
 2. Settings, Actions, General: allow GitHub Actions; Workflow permissions "Read repository contents" (the workflows widen it per job). Do not allow Actions to create or approve pull requests here; formadaptor opens none; formcompiler's `adaptor.yml` opens them in the targets.

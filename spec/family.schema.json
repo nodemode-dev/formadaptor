@@ -20,6 +20,7 @@
       }
     },
     "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the file without generated and content_sha256, keys sorted, no spaces."},
+    "disabled": {"type": "array", "uniqueItems": true, "items": {"type": "string"}, "description": "Catalogue ids of the apps the registry holds switched off, sorted. Left out when there is none. Optional; from spec 0.6.1."},
     "apps": {
       "type": "array",
       "description": "Every enabled registry entry, sorted by id.",
@@ -67,7 +68,7 @@
           "additionalProperties": false,
           "required": ["available", "apk", "min_sdk", "form_factors"],
           "properties": {
-            "available": {"type": "boolean", "description": "The registry has an android extra and the release tag has android/build.gradle.kts."},
+            "available": {"type": "boolean", "description": "The registry has an android extra and the release has an APK."},
             "apk": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+-android-arm64\\.apk$"},
             "package": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$", "description": "The Android application id: registry catalog.identifier. Optional; from spec 0.5.0."},
             "min_sdk": {"type": "integer", "minimum": 34},
@@ -149,9 +150,8 @@
         },
         "manifest": {
           "type": "object",
-          "description": "Counts from agents/manifest.json at the release tag. Left out when the app has no such file.",
+          "description": "Counts from agents/manifest.json at the release tag. Left out when the app has no such file or it is refused; a part the manifest does not give is left out too.",
           "additionalProperties": false,
-          "required": ["mcp", "skills", "dock", "extensions"],
           "properties": {
             "mcp": {
               "oneOf": [
@@ -159,7 +159,7 @@
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["tools", "read_only", "approval_gated", "transports"],
+                  "required": ["tools"],
                   "properties": {
                     "tools": {"type": "integer", "minimum": 0},
                     "read_only": {"type": "integer", "minimum": 0},
@@ -192,7 +192,6 @@
             "dock": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["present", "positions", "tabs"],
               "properties": {
                 "present": {"type": "boolean"},
                 "positions": {"type": "array", "items": {"type": "string"}},

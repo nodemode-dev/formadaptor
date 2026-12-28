@@ -11,7 +11,7 @@ Every script is standard-library Python 3, run as `python3 -I` from the reposito
 | `scripts/registry.py` | `ids`, `list` | reads formcompiler's registry; `ids --check` fails when `spec/ids.json` is not in step |
 | `scripts/manifest.py` | `check`, `counts` | checks an app's `agents/manifest.json` against the schema (`--app` the registry name), or prints its counts |
 | `scripts/advisory.py` | (options only) | reports where an app's `main` offers agents something its newest release does not |
-| `scripts/facts.py` | (module) | the platform fields: the registry's `android` extra, the Android tree at the tag, the MCP command and transport |
+| `scripts/facts.py` | (module) | the platform fields: the registry's `android` extra, the release's APK, the MCP command and transport |
 | `scripts/releases.py` | (module) | the newest stable, non-yanked release and its `form-app.json` |
 | `scripts/visibility.py` | (module) | whether a repository is public |
 | `scripts/github_api.py` | (module) | the GitHub client |

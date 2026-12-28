@@ -44,7 +44,9 @@ def form_app(gh, release, app, version):
         return None
     try:
         data = json.loads(gh.asset(asset["browser_download_url"]))
-    except (ApiError, ValueError):
+    except (ApiError, ValueError) as error:
+        if getattr(error, "status", None) in (403, 429):
+            raise
         print(f"::warning::{app} {version}: form-app.json could not be read; its skills are left out")
         return None
     if not isinstance(data, dict):
@@ -61,7 +63,7 @@ def skills_of(data):
     return sorted(str(s.get("folder") or s.get("name")) for s in skills if isinstance(s, dict))
 
 
-def latest(gh, repo, app, yanked=frozenset(), found_form_app=None):
+def latest(gh, repo, app, yanked=frozenset(), found_form_app=None, found_assets=None):
     try:
         release_list = gh.paged(f"/repos/{ORG}/{repo}/releases")
     except ApiError as error:
@@ -72,6 +74,8 @@ def latest(gh, repo, app, yanked=frozenset(), found_form_app=None):
     if not found:
         return None
     version, release = found
+    if found_assets is not None:
+        found_assets.extend(str(a.get("name") or "") for a in release.get("assets") or [])
     block = {
         "version": version,
         "tag": release["tag_name"],
