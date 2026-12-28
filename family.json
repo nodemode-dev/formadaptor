@@ -1,12 +1,12 @@
 {
   "format": "formai-family",
   "format_version": 1,
-  "generated": "2026-12-17T00:48:55Z",
+  "generated": "2026-12-28T23:43:13Z",
   "source": {
     "repository": "nodemode-dev/formcompiler",
-    "registry_version": "0.35.2"
+    "registry_version": "0.38.2"
   },
-  "content_sha256": "25bb95f225c45bfdbd38d5f66f96b61f894a320b83f7905382ef1ad795f59f04",
+  "content_sha256": "5efb22bfe144ed45742d69f21b2b2415295d0423503748c029b4d4f7e2bc2071",
   "apps": [
     {
       "id": "formai",
@@ -14,7 +14,7 @@
       "app": "formportal",
       "repo": "formportal",
       "repository": "nodemode-dev/formportal",
-      "site": "formai",
+      "site": "formportal",
       "name": "FormPortal",
       "kind": "portal",
       "summary": "One place to install, open and update every FormAI app.",
@@ -39,10 +39,10 @@
         ]
       },
       "release": {
-        "version": "0.85.0",
-        "tag": "v0.85.0",
-        "published": "2026-12-16T18:11:09Z",
-        "url": "https://github.com/nodemode-dev/formportal/releases/tag/v0.85.0",
+        "version": "0.89.3",
+        "tag": "v0.89.3",
+        "published": "2026-12-25T21:06:20Z",
+        "url": "https://github.com/nodemode-dev/formportal/releases/tag/v0.89.3",
         "skills": [
           "formportal-harness",
           "formportal-skillset"
@@ -74,7 +74,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formportal-0.85.0-android-arm64.apk",
+        "apk": "formportal-0.89.3-android-arm64.apk",
         "package": "studio.formai.portal",
         "min_sdk": 34,
         "form_factors": [
@@ -155,10 +155,10 @@
         ]
       },
       "release": {
-        "version": "0.13.0",
-        "tag": "v0.13.0",
-        "published": "2026-12-16T18:11:19Z",
-        "url": "https://github.com/nodemode-dev/formanything/releases/tag/v0.13.0",
+        "version": "0.15.0",
+        "tag": "v0.15.0",
+        "published": "2026-12-26T06:08:07Z",
+        "url": "https://github.com/nodemode-dev/formanything/releases/tag/v0.15.0",
         "skills": [
           "form-app-author",
           "formanything-driving",
@@ -167,8 +167,8 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 60,
-          "read_only": 35,
+          "tools": 62,
+          "read_only": 37,
           "approval_gated": 18,
           "transports": [
             "http",
@@ -196,7 +196,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formanything-0.13.0-android-arm64.apk",
+        "apk": "formanything-0.15.0-android-arm64.apk",
         "package": "ai.nodemode.formanything",
         "min_sdk": 34,
         "form_factors": [
@@ -208,7 +208,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formanything",
+          "formanything-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -277,10 +277,10 @@
         ]
       },
       "release": {
-        "version": "0.44.0",
-        "tag": "v0.44.0",
-        "published": "2026-12-16T18:10:41Z",
-        "url": "https://github.com/nodemode-dev/formAT/releases/tag/v0.44.0",
+        "version": "0.48.1",
+        "tag": "v0.48.1",
+        "published": "2026-12-24T09:14:00Z",
+        "url": "https://github.com/nodemode-dev/formAT/releases/tag/v0.48.1",
         "skills": [
           "format-driving",
           "format-harness"
@@ -288,9 +288,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 153,
-          "read_only": 53,
-          "approval_gated": 153,
+          "tools": 157,
+          "read_only": 55,
+          "approval_gated": 157,
           "transports": [
             "http",
             "stdio"
@@ -313,7 +313,7 @@
       },
       "android": {
         "available": true,
-        "apk": "format-0.44.0-android-arm64.apk",
+        "apk": "format-0.48.1-android-arm64.apk",
         "package": "ai.nodemode.format",
         "min_sdk": 34,
         "form_factors": [
@@ -325,7 +325,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "format",
+          "format-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -394,10 +395,10 @@
         ]
       },
       "release": {
-        "version": "0.17.1",
-        "tag": "v0.17.1",
-        "published": "2026-12-16T18:11:14Z",
-        "url": "https://github.com/nodemode-dev/formavatar/releases/tag/v0.17.1",
+        "version": "0.28.1",
+        "tag": "v0.28.1",
+        "published": "2026-12-24T09:13:56Z",
+        "url": "https://github.com/nodemode-dev/formavatar/releases/tag/v0.28.1",
         "skills": [
           "formavatar-driving",
           "formavatar-harness",
@@ -406,9 +407,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 140,
-          "read_only": 45,
-          "approval_gated": 95,
+          "tools": 238,
+          "read_only": 49,
+          "approval_gated": 189,
           "transports": [
             "http",
             "stdio"
@@ -435,7 +436,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formavatar-0.17.1-android-arm64.apk",
+        "apk": "formavatar-0.28.1-android-arm64.apk",
         "package": "ai.nodemode.formavatar",
         "min_sdk": 34,
         "form_factors": [
@@ -447,7 +448,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formavatar",
+          "formavatar-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -520,10 +521,10 @@
         ]
       },
       "release": {
-        "version": "0.26.0",
-        "tag": "v0.26.0",
-        "published": "2026-12-16T18:19:31Z",
-        "url": "https://github.com/nodemode-dev/formblocks/releases/tag/v0.26.0",
+        "version": "0.39.0",
+        "tag": "v0.39.0",
+        "published": "2026-12-28T03:43:28Z",
+        "url": "https://github.com/nodemode-dev/formblocks/releases/tag/v0.39.0",
         "skills": [
           "formblocks-driving",
           "formblocks-harness",
@@ -532,9 +533,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 191,
-          "read_only": 54,
-          "approval_gated": 88,
+          "tools": 244,
+          "read_only": 70,
+          "approval_gated": 125,
           "transports": [
             "http",
             "stdio"
@@ -542,7 +543,7 @@
         },
         "skills": {
           "count": 3,
-          "sub_skills": 55,
+          "sub_skills": 66,
           "names": [
             "formblocks-driving",
             "formblocks-harness",
@@ -561,7 +562,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formblocks-0.26.0-android-arm64.apk",
+        "apk": "formblocks-0.39.0-android-arm64.apk",
         "package": "ai.nodemode.formblocks",
         "min_sdk": 34,
         "form_factors": [
@@ -573,7 +574,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formblocks",
+          "formblocks-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -642,18 +643,45 @@
         ]
       },
       "release": {
-        "version": "0.68.0",
-        "tag": "v0.68.0",
-        "published": "2026-12-16T18:10:58Z",
-        "url": "https://github.com/nodemode-dev/formCAD/releases/tag/v0.68.0",
+        "version": "1.4.0",
+        "tag": "v1.4.0",
+        "published": "2026-12-28T09:17:26Z",
+        "url": "https://github.com/nodemode-dev/formCAD/releases/tag/v1.4.0",
         "skills": [
           "formcad-driving",
           "formcad-harness"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 16,
+          "read_only": 8,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 25,
+          "names": [
+            "formcad-driving",
+            "formcad-harness"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 8
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formCAD-0.68.0-android-arm64.apk",
+        "apk": "formCAD-1.4.0-android-arm64.apk",
         "package": "ai.nodemode.formcad",
         "min_sdk": 34,
         "form_factors": [
@@ -665,7 +693,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formCAD",
+          "formcad-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -734,10 +762,10 @@
         ]
       },
       "release": {
-        "version": "0.52.0",
-        "tag": "v0.52.0",
-        "published": "2026-12-16T18:10:45Z",
-        "url": "https://github.com/nodemode-dev/formcel/releases/tag/v0.52.0",
+        "version": "0.53.1",
+        "tag": "v0.53.1",
+        "published": "2026-12-24T09:14:12Z",
+        "url": "https://github.com/nodemode-dev/formcel/releases/tag/v0.53.1",
         "skills": [
           "formcel-driving",
           "formcel-harness"
@@ -773,7 +801,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formcel-0.52.0-android-arm64.apk",
+        "apk": "formcel-0.53.1-android-arm64.apk",
         "package": "ai.nodemode.formcel",
         "min_sdk": 34,
         "form_factors": [
@@ -785,7 +813,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formcel",
+          "formcel-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -854,10 +883,10 @@
         ]
       },
       "release": {
-        "version": "0.17.0",
-        "tag": "v0.17.0",
-        "published": "2026-12-16T22:33:03Z",
-        "url": "https://github.com/nodemode-dev/formchem/releases/tag/v0.17.0",
+        "version": "0.19.0",
+        "tag": "v0.19.0",
+        "published": "2026-12-26T06:08:09Z",
+        "url": "https://github.com/nodemode-dev/formchem/releases/tag/v0.19.0",
         "skills": [
           "formchem-harness",
           "formchem-skillset"
@@ -895,7 +924,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formchem-0.17.0-android-arm64.apk",
+        "apk": "formchem-0.19.0-android-arm64.apk",
         "package": "ai.nodemode.formchem",
         "min_sdk": 34,
         "form_factors": [
@@ -907,7 +936,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formchem",
+          "formchem-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -976,18 +1006,46 @@
         ]
       },
       "release": {
-        "version": "0.19.1",
-        "tag": "v0.19.1",
-        "published": "2026-12-16T21:27:21Z",
-        "url": "https://github.com/nodemode-dev/formcite/releases/tag/v0.19.1",
+        "version": "0.20.1",
+        "tag": "v0.20.1",
+        "published": "2026-12-24T09:13:45Z",
+        "url": "https://github.com/nodemode-dev/formcite/releases/tag/v0.20.1",
         "skills": [
           "formcite",
           "formcite-harness"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 28,
+          "read_only": 28,
+          "approval_gated": 0,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 1,
+          "names": [
+            "formcite",
+            "formcite-harness"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 8
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formcite-0.19.1-android-arm64.apk",
+        "apk": "formcite-0.20.1-android-arm64.apk",
         "package": "ai.nodemode.formcite",
         "min_sdk": 34,
         "form_factors": [
@@ -999,7 +1057,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formcite",
+          "formcite-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -1068,18 +1127,45 @@
         ]
       },
       "release": {
-        "version": "0.14.1",
-        "tag": "v0.14.1",
-        "published": "2026-12-16T21:26:04Z",
-        "url": "https://github.com/nodemode-dev/formcraft/releases/tag/v0.14.1",
+        "version": "0.21.0",
+        "tag": "v0.21.0",
+        "published": "2026-12-26T06:08:06Z",
+        "url": "https://github.com/nodemode-dev/formcraft/releases/tag/v0.21.0",
         "skills": [
           "formcraft-driving",
           "formcraft-harness"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 52,
+          "read_only": 26,
+          "approval_gated": 13,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 9,
+          "names": [
+            "formcraft-driving",
+            "formcraft-harness"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "right",
+            "bottom"
+          ],
+          "tabs": 10
+        }
+      },
       "android": {
         "available": true,
-        "apk": "formcraft-0.14.1-android-arm64.apk",
+        "apk": "formcraft-0.21.0-android-arm64.apk",
         "package": "ai.nodemode.formcraft",
         "min_sdk": 34,
         "form_factors": [
@@ -1091,7 +1177,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formcraft",
+          "formcraft-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -1160,10 +1246,10 @@
         ]
       },
       "release": {
-        "version": "2.37.1",
-        "tag": "v2.37.1",
-        "published": "2026-12-16T21:26:09Z",
-        "url": "https://github.com/nodemode-dev/formcut/releases/tag/v2.37.1",
+        "version": "2.38.1",
+        "tag": "v2.38.1",
+        "published": "2026-12-24T09:13:42Z",
+        "url": "https://github.com/nodemode-dev/formcut/releases/tag/v2.38.1",
         "skills": [
           "formcut-mcp",
           "formcut-skillset"
@@ -1200,7 +1286,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formcut-2.37.1-android-arm64.apk",
+        "apk": "formcut-2.38.1-android-arm64.apk",
         "package": "app.formcut.desktop",
         "min_sdk": 34,
         "form_factors": [
@@ -1212,8 +1298,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formcut",
-          "mcp"
+          "formcut-engine",
+          "--mcp"
         ],
         "transport": "stdio",
         "android": "none"
@@ -1281,10 +1367,10 @@
         ]
       },
       "release": {
-        "version": "1.35.1",
-        "tag": "v1.35.1",
-        "published": "2026-12-16T18:11:13Z",
-        "url": "https://github.com/nodemode-dev/formDAM/releases/tag/v1.35.1",
+        "version": "1.36.2",
+        "tag": "v1.36.2",
+        "published": "2026-12-28T00:45:47Z",
+        "url": "https://github.com/nodemode-dev/formDAM/releases/tag/v1.36.2",
         "skills": [
           "formdam-automation",
           "formdam-skillset"
@@ -1292,7 +1378,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formDAM-1.35.1-android-arm64.apk",
+        "apk": "formdam-1.36.2-android-arm64.apk",
         "package": "ai.nodemode.dam",
         "min_sdk": 34,
         "form_factors": [
@@ -1304,6 +1390,129 @@
       "mcp": {
         "available": false,
         "command": [],
+        "transport": "stdio",
+        "android": "none"
+      },
+      "skills": {
+        "path": ".claude/skills",
+        "android": "none"
+      },
+      "providers": {
+        "presets": [
+          "opencode-zen",
+          "opencode-go",
+          "anthropic",
+          "openai",
+          "xai",
+          "google",
+          "openrouter",
+          "ollama",
+          "lmstudio"
+        ],
+        "custom": true
+      },
+      "assistant": {
+        "available": true,
+        "default_enabled": false
+      },
+      "menus": {
+        "macos": "global",
+        "linux": "titlebar",
+        "windows": "titlebar",
+        "linux_desktop_titlebar_setting": true
+      },
+      "formslot": {
+        "bundled_on_android": false
+      }
+    },
+    {
+      "id": "formdeck",
+      "public": true,
+      "app": "formdeck",
+      "repo": "formdeck",
+      "repository": "nodemode-dev/formdeck",
+      "site": "formdeck",
+      "name": "FormDeck",
+      "kind": "slides",
+      "summary": "Presentations: build slides, present and export.",
+      "licence": "Apache-2.0",
+      "state": "live",
+      "launcher": "formdeck",
+      "agents": {
+        "mcp": true,
+        "skills": ".claude/skills",
+        "desktop": [
+          "claude-code",
+          "codex",
+          "opencode",
+          "grok-build",
+          "cursor",
+          "antigravity",
+          "ollama"
+        ],
+        "android": [
+          "providers",
+          "ollama"
+        ]
+      },
+      "release": {
+        "version": "0.52.1",
+        "tag": "v0.52.1",
+        "published": "2026-12-24T09:13:51Z",
+        "url": "https://github.com/nodemode-dev/formdeck/releases/tag/v0.52.1",
+        "skills": [
+          "formdeck-harness",
+          "formdeck-skillset"
+        ]
+      },
+      "manifest": {
+        "mcp": {
+          "tools": 34,
+          "read_only": 9,
+          "approval_gated": 20,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 21,
+          "names": [
+            "formdeck-harness",
+            "formdeck-skillset"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "right",
+            "bottom"
+          ],
+          "tabs": 7
+        },
+        "extensions": {
+          "host_api": "1"
+        }
+      },
+      "android": {
+        "available": true,
+        "apk": "formdeck-0.52.1-android-arm64.apk",
+        "package": "ai.nodemode.formdeck",
+        "min_sdk": 34,
+        "form_factors": [
+          "desktop",
+          "tablet",
+          "phone"
+        ]
+      },
+      "mcp": {
+        "available": true,
+        "command": [
+          "formdeck-engine",
+          "run",
+          "mcp"
+        ],
         "transport": "stdio",
         "android": "none"
       },
@@ -1370,10 +1579,10 @@
         ]
       },
       "release": {
-        "version": "0.10.0",
-        "tag": "v0.10.0",
-        "published": "2026-12-16T18:11:25Z",
-        "url": "https://github.com/nodemode-dev/formdepth/releases/tag/v0.10.0",
+        "version": "0.11.1",
+        "tag": "v0.11.1",
+        "published": "2026-12-24T09:13:39Z",
+        "url": "https://github.com/nodemode-dev/formdepth/releases/tag/v0.11.1",
         "skills": [
           "formdepth-blender",
           "formdepth-driving",
@@ -1411,7 +1620,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formdepth-0.10.0-android-arm64.apk",
+        "apk": "formdepth-0.11.1-android-arm64.apk",
         "package": "ai.nodemode.formdepth",
         "min_sdk": 34,
         "form_factors": [
@@ -1423,7 +1632,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formdepth",
+          "formdepth-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -1492,10 +1701,10 @@
         ]
       },
       "release": {
-        "version": "0.98.0",
-        "tag": "v0.98.0",
-        "published": "2026-12-16T18:11:02Z",
-        "url": "https://github.com/nodemode-dev/formdesign/releases/tag/v0.98.0",
+        "version": "0.99.1",
+        "tag": "v0.99.1",
+        "published": "2026-12-24T09:14:07Z",
+        "url": "https://github.com/nodemode-dev/formdesign/releases/tag/v0.99.1",
         "skills": [
           "formdesign-harness",
           "formdesign-skillset",
@@ -1533,7 +1742,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formdesign-0.98.0-android-arm64.apk",
+        "apk": "formdesign-0.99.1-android-arm64.apk",
         "package": "ai.nodemode.formdesign",
         "min_sdk": 34,
         "form_factors": [
@@ -1614,10 +1823,10 @@
         ]
       },
       "release": {
-        "version": "0.17.1",
-        "tag": "v0.17.1",
-        "published": "2026-12-16T18:10:49Z",
-        "url": "https://github.com/nodemode-dev/formencoder/releases/tag/v0.17.1",
+        "version": "0.19.1",
+        "tag": "v0.19.1",
+        "published": "2026-12-26T06:49:04Z",
+        "url": "https://github.com/nodemode-dev/formencoder/releases/tag/v0.19.1",
         "skills": [
           "formencoder-harness",
           "formencoder-skillset"
@@ -1657,7 +1866,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formencoder-0.17.1-android-arm64.apk",
+        "apk": "formencoder-0.19.1-android-arm64.apk",
         "package": "dev.formai.formencoder",
         "min_sdk": 34,
         "form_factors": [
@@ -1738,10 +1947,10 @@
         ]
       },
       "release": {
-        "version": "0.15.1",
-        "tag": "v0.15.1",
-        "published": "2026-12-16T21:26:13Z",
-        "url": "https://github.com/nodemode-dev/form.ext/releases/tag/v0.15.1",
+        "version": "0.16.1",
+        "tag": "v0.16.1",
+        "published": "2026-12-24T09:13:41Z",
+        "url": "https://github.com/nodemode-dev/form.ext/releases/tag/v0.16.1",
         "skills": [
           "formext-formcut-mcp",
           "formext-formdeck-harness",
@@ -1788,7 +1997,7 @@
       },
       "android": {
         "available": true,
-        "apk": "form.ext-0.15.1-android-arm64.apk",
+        "apk": "form.ext-0.16.1-android-arm64.apk",
         "package": "ai.nodemode.formext",
         "min_sdk": 34,
         "form_factors": [
@@ -1800,7 +2009,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formext",
+          "formext-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -1869,10 +2078,10 @@
         ]
       },
       "release": {
-        "version": "0.48.0",
-        "tag": "v0.48.0",
-        "published": "2026-12-16T18:10:43Z",
-        "url": "https://github.com/nodemode-dev/formfabric/releases/tag/v0.48.0",
+        "version": "0.67.2",
+        "tag": "v0.67.2",
+        "published": "2026-12-24T20:08:24Z",
+        "url": "https://github.com/nodemode-dev/formfabric/releases/tag/v0.67.2",
         "skills": [
           "formfabric-assist",
           "formfabric-harness",
@@ -1881,9 +2090,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 268,
-          "read_only": 56,
-          "approval_gated": 212,
+          "tools": 328,
+          "read_only": 70,
+          "approval_gated": 258,
           "transports": [
             "http",
             "stdio"
@@ -1910,7 +2119,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formfabric-0.48.0-android-arm64.apk",
+        "apk": "formfabric-0.67.2-android-arm64.apk",
         "package": "ai.nodemode.formfabric",
         "min_sdk": 34,
         "form_factors": [
@@ -1991,17 +2200,17 @@
         ]
       },
       "release": {
-        "version": "0.19.0",
-        "tag": "v0.19.0",
-        "published": "2026-12-16T18:11:26Z",
-        "url": "https://github.com/nodemode-dev/formledger/releases/tag/v0.19.0",
+        "version": "0.20.1",
+        "tag": "v0.20.1",
+        "published": "2026-12-24T09:13:50Z",
+        "url": "https://github.com/nodemode-dev/formledger/releases/tag/v0.20.1",
         "skills": [
           "formledger-harness"
         ]
       },
       "android": {
         "available": true,
-        "apk": "formledger-0.19.0-android-arm64.apk",
+        "apk": "formledger-0.20.1-android-arm64.apk",
         "package": "ai.nodemode.formledger",
         "min_sdk": 34,
         "form_factors": [
@@ -2079,10 +2288,10 @@
         ]
       },
       "release": {
-        "version": "0.15.0",
-        "tag": "v0.15.0",
-        "published": "2026-12-16T18:11:16Z",
-        "url": "https://github.com/nodemode-dev/formlingo/releases/tag/v0.15.0",
+        "version": "0.17.0",
+        "tag": "v0.17.0",
+        "published": "2026-12-26T06:08:03Z",
+        "url": "https://github.com/nodemode-dev/formlingo/releases/tag/v0.17.0",
         "skills": [
           "formlingo-driving",
           "formlingo-harness"
@@ -2118,7 +2327,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formlingo-0.15.0-android-arm64.apk",
+        "apk": "formlingo-0.17.0-android-arm64.apk",
         "package": "ai.nodemode.formlingo",
         "min_sdk": 34,
         "form_factors": [
@@ -2130,7 +2339,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formlingo",
+          "formlingo-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -2199,10 +2408,10 @@
         ]
       },
       "release": {
-        "version": "0.61.1",
-        "tag": "v0.61.1",
-        "published": "2026-12-16T18:11:17Z",
-        "url": "https://github.com/nodemode-dev/formlit/releases/tag/v0.61.1",
+        "version": "0.64.1",
+        "tag": "v0.64.1",
+        "published": "2026-12-24T09:14:08Z",
+        "url": "https://github.com/nodemode-dev/formlit/releases/tag/v0.64.1",
         "skills": [
           "formlit-driving",
           "formlit-harness"
@@ -2240,7 +2449,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formlit-0.61.1-android-arm64.apk",
+        "apk": "formlit-0.64.1-android-arm64.apk",
         "package": "ai.nodemode.formlit",
         "min_sdk": 34,
         "form_factors": [
@@ -2252,7 +2461,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formlit",
+          "formlit-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -2321,10 +2531,10 @@
         ]
       },
       "release": {
-        "version": "0.19.0",
-        "tag": "v0.19.0",
-        "published": "2026-12-16T18:19:30Z",
-        "url": "https://github.com/nodemode-dev/formmark/releases/tag/v0.19.0",
+        "version": "0.24.0",
+        "tag": "v0.24.0",
+        "published": "2026-12-25T03:56:44Z",
+        "url": "https://github.com/nodemode-dev/formmark/releases/tag/v0.24.0",
         "skills": [
           "formmark-driving",
           "formmark-harness",
@@ -2334,9 +2544,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 271,
-          "read_only": 95,
-          "approval_gated": 176,
+          "tools": 292,
+          "read_only": 100,
+          "approval_gated": 192,
           "transports": [
             "http",
             "stdio"
@@ -2364,7 +2574,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formmark-0.19.0-android-arm64.apk",
+        "apk": "formmark-0.24.0-android-arm64.apk",
         "package": "ai.nodemode.formmark",
         "min_sdk": 34,
         "form_factors": [
@@ -2376,7 +2586,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formmark",
+          "formmark-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -2445,17 +2655,41 @@
         ]
       },
       "release": {
-        "version": "0.17.0",
-        "tag": "v0.17.0",
-        "published": "2026-12-16T18:10:46Z",
-        "url": "https://github.com/nodemode-dev/formMCP/releases/tag/v0.17.0",
+        "version": "0.18.1",
+        "tag": "v0.18.1",
+        "published": "2026-12-24T09:14:04Z",
+        "url": "https://github.com/nodemode-dev/formMCP/releases/tag/v0.18.1",
         "skills": [
           "formmcp-harness"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 11,
+          "read_only": 9,
+          "approval_gated": 0,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 1,
+          "sub_skills": 0,
+          "names": [
+            "formmcp-harness"
+          ]
+        },
+        "dock": {
+          "present": false,
+          "positions": [],
+          "tabs": 0
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formMCP-0.17.0-android-arm64.apk",
+        "apk": "formmcp-0.18.1-android-arm64.apk",
         "package": "ai.nodemode.formmcp",
         "min_sdk": 34,
         "form_factors": [
@@ -2536,10 +2770,10 @@
         ]
       },
       "release": {
-        "version": "0.68.0",
-        "tag": "v0.68.0",
-        "published": "2026-12-16T21:26:12Z",
-        "url": "https://github.com/nodemode-dev/form.md/releases/tag/v0.68.0",
+        "version": "0.71.1",
+        "tag": "v0.71.1",
+        "published": "2026-12-24T09:13:55Z",
+        "url": "https://github.com/nodemode-dev/form.md/releases/tag/v0.71.1",
         "skills": [
           "contextual-compression",
           "formmd-app"
@@ -2547,7 +2781,7 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 36,
+          "tools": 38,
           "read_only": 16,
           "approval_gated": 0,
           "transports": [
@@ -2577,7 +2811,7 @@
       },
       "android": {
         "available": true,
-        "apk": "form.md-0.68.0-android-arm64.apk",
+        "apk": "form.md-0.71.1-android-arm64.apk",
         "package": "ai.nodemode.formmd",
         "min_sdk": 34,
         "form_factors": [
@@ -2589,7 +2823,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "form-md",
+          "form-md-server",
           "mcp"
         ],
         "transport": "stdio",
@@ -2658,17 +2892,39 @@
         ]
       },
       "release": {
-        "version": "0.87.0",
-        "tag": "v0.87.0",
-        "published": "2026-12-16T18:11:12Z",
-        "url": "https://github.com/nodemode-dev/formmorpheus/releases/tag/v0.87.0",
+        "version": "1.9.0",
+        "tag": "v1.9.0",
+        "published": "2026-12-28T01:33:00Z",
+        "url": "https://github.com/nodemode-dev/formmorpheus/releases/tag/v1.9.0",
         "skills": [
           "formmorpheus"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 21,
+          "read_only": 11,
+          "approval_gated": 10,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 1,
+          "sub_skills": 11,
+          "names": [
+            "formmorpheus"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "tabs": 6
+        }
+      },
       "android": {
         "available": true,
-        "apk": "formmorpheus-0.87.0-android-arm64.apk",
+        "apk": "formmorpheus-1.9.0-android-arm64.apk",
         "package": "ai.nodemode.formmorpheus",
         "min_sdk": 34,
         "form_factors": [
@@ -2749,17 +3005,34 @@
         ]
       },
       "release": {
-        "version": "0.13.0",
-        "tag": "v0.13.0",
-        "published": "2026-12-16T18:11:11Z",
-        "url": "https://github.com/nodemode-dev/formNET/releases/tag/v0.13.0",
+        "version": "0.14.1",
+        "tag": "v0.14.1",
+        "published": "2026-12-24T09:14:20Z",
+        "url": "https://github.com/nodemode-dev/formNET/releases/tag/v0.14.1",
         "skills": [
           "formnet-inspector"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 10,
+          "read_only": 6,
+          "approval_gated": 3,
+          "transports": [
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 1,
+          "sub_skills": 10,
+          "names": [
+            "formnet-inspector"
+          ]
+        }
+      },
       "android": {
         "available": true,
-        "apk": "formNET-0.13.0-android-arm64.apk",
+        "apk": "formNET-0.14.1-android-arm64.apk",
         "package": "ai.nodemode.formnet",
         "min_sdk": 34,
         "form_factors": [
@@ -2771,7 +3044,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formnet",
+          "formnet-server",
           "mcp"
         ],
         "transport": "stdio",
@@ -2840,10 +3113,10 @@
         ]
       },
       "release": {
-        "version": "0.73.0",
-        "tag": "v0.73.0",
-        "published": "2026-12-16T18:11:03Z",
-        "url": "https://github.com/nodemode-dev/formpath/releases/tag/v0.73.0",
+        "version": "0.78.1",
+        "tag": "v0.78.1",
+        "published": "2026-12-26T06:49:02Z",
+        "url": "https://github.com/nodemode-dev/formpath/releases/tag/v0.78.1",
         "skills": [
           "formpath-harness",
           "formpath-skillset"
@@ -2879,7 +3152,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formpath-0.73.0-android-arm64.apk",
+        "apk": "formpath-0.78.1-android-arm64.apk",
         "package": "ai.nodemode.formpath",
         "min_sdk": 34,
         "form_factors": [
@@ -2960,10 +3233,10 @@
         ]
       },
       "release": {
-        "version": "0.73.0",
-        "tag": "v0.73.0",
-        "published": "2026-12-16T22:33:01Z",
-        "url": "https://github.com/nodemode-dev/formPDF/releases/tag/v0.73.0",
+        "version": "0.74.1",
+        "tag": "v0.74.1",
+        "published": "2026-12-24T09:14:18Z",
+        "url": "https://github.com/nodemode-dev/formPDF/releases/tag/v0.74.1",
         "skills": [
           "formpdf-harness",
           "formpdf-skillset"
@@ -3001,7 +3274,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formpdf-0.73.0-android-arm64.apk",
+        "apk": "formpdf-0.74.1-android-arm64.apk",
         "package": "ai.nodemode.formpdf",
         "min_sdk": 34,
         "form_factors": [
@@ -3013,7 +3286,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formpdf",
+          "formpdf-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -3082,10 +3356,10 @@
         ]
       },
       "release": {
-        "version": "2.14.1",
-        "tag": "v2.14.1",
-        "published": "2026-12-16T18:11:05Z",
-        "url": "https://github.com/nodemode-dev/formpromo/releases/tag/v2.14.1",
+        "version": "2.17.0",
+        "tag": "v2.17.0",
+        "published": "2026-12-28T09:17:25Z",
+        "url": "https://github.com/nodemode-dev/formpromo/releases/tag/v2.17.0",
         "skills": [
           "form-motiongraphic",
           "formpromo-harness",
@@ -3094,9 +3368,31 @@
           "ui-ux-icons-skills"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 37,
+          "read_only": 11,
+          "approval_gated": 4,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 5,
+          "sub_skills": 59,
+          "names": [
+            "formpromo-harness",
+            "formpromo-skillset",
+            "intro-ai-skillset",
+            "ui-ux-icons-skills",
+            "form-motiongraphic"
+          ]
+        }
+      },
       "android": {
         "available": true,
-        "apk": "formpromo-2.14.1-android-arm64.apk",
+        "apk": "formpromo-2.17.0-android-arm64.apk",
         "package": "ai.nodemode.formpromo",
         "min_sdk": 34,
         "form_factors": [
@@ -3108,7 +3404,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formpromo",
+          "formpromo-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -3177,18 +3473,45 @@
         ]
       },
       "release": {
-        "version": "0.14.1",
-        "tag": "v0.14.1",
-        "published": "2026-12-16T21:26:00Z",
-        "url": "https://github.com/nodemode-dev/formpublisher/releases/tag/v0.14.1",
+        "version": "0.15.1",
+        "tag": "v0.15.1",
+        "published": "2026-12-24T09:13:46Z",
+        "url": "https://github.com/nodemode-dev/formpublisher/releases/tag/v0.15.1",
         "skills": [
           "formpublisher-harness",
           "formpublisher-skillset"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 30,
+          "read_only": 17,
+          "approval_gated": 0,
+          "transports": [
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 0,
+          "names": [
+            "formpublisher-harness",
+            "formpublisher-skillset"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 8
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formpublisher-0.14.1-android-arm64.apk",
+        "apk": "formpublisher-0.15.1-android-arm64.apk",
         "package": "ai.nodemode.formpublisher",
         "min_sdk": 34,
         "form_factors": [
@@ -3269,18 +3592,46 @@
         ]
       },
       "release": {
-        "version": "0.15.1",
-        "tag": "v0.15.1",
-        "published": "2026-12-16T22:33:02Z",
-        "url": "https://github.com/nodemode-dev/formREC/releases/tag/v0.15.1",
+        "version": "0.16.1",
+        "tag": "v0.16.1",
+        "published": "2026-12-24T09:13:52Z",
+        "url": "https://github.com/nodemode-dev/formREC/releases/tag/v0.16.1",
         "skills": [
           "formrec-harness",
           "formrec-skillset"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 129,
+          "read_only": 44,
+          "approval_gated": 85,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 14,
+          "names": [
+            "formrec-harness",
+            "formrec-skillset"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 9
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formrec-0.15.1-android-arm64.apk",
+        "apk": "formrec-0.16.1-android-arm64.apk",
         "package": "ai.nodemode.formrec",
         "min_sdk": 34,
         "form_factors": [
@@ -3292,7 +3643,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formrec",
+          "formrec-desktop",
           "mcp"
         ],
         "transport": "stdio",
@@ -3361,10 +3712,10 @@
         ]
       },
       "release": {
-        "version": "0.49.0",
-        "tag": "v0.49.0",
-        "published": "2026-12-16T18:11:07Z",
-        "url": "https://github.com/nodemode-dev/formref/releases/tag/v0.49.0",
+        "version": "0.51.0",
+        "tag": "v0.51.0",
+        "published": "2026-12-26T06:08:05Z",
+        "url": "https://github.com/nodemode-dev/formref/releases/tag/v0.51.0",
         "skills": [
           "formref-harness"
         ]
@@ -3398,7 +3749,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formref-0.49.0-android-arm64.apk",
+        "apk": "formref-0.51.0-android-arm64.apk",
         "package": "ai.nodemode.formref",
         "min_sdk": 34,
         "form_factors": [
@@ -3410,7 +3761,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formref",
+          "formref-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -3484,10 +3835,10 @@
         ]
       },
       "release": {
-        "version": "0.17.1",
-        "tag": "v0.17.1",
-        "published": "2026-12-16T21:26:06Z",
-        "url": "https://github.com/nodemode-dev/formrig/releases/tag/v0.17.1",
+        "version": "0.23.1",
+        "tag": "v0.23.1",
+        "published": "2026-12-24T09:14:16Z",
+        "url": "https://github.com/nodemode-dev/formrig/releases/tag/v0.23.1",
         "skills": [
           "formrig-harness",
           "formrig-rigging"
@@ -3495,8 +3846,8 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 179,
-          "read_only": 47,
+          "tools": 191,
+          "read_only": 53,
           "approval_gated": 0,
           "transports": [
             "stdio"
@@ -3522,7 +3873,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formrig-0.17.1-android-arm64.apk",
+        "apk": "formrig-0.23.1-android-arm64.apk",
         "package": "ai.nodemode.formrig",
         "min_sdk": 34,
         "form_factors": [
@@ -3534,7 +3885,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formrig",
+          "formrig-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -3603,10 +3954,10 @@
         ]
       },
       "release": {
-        "version": "1.42.0",
-        "tag": "v1.42.0",
-        "published": "2026-12-16T18:10:52Z",
-        "url": "https://github.com/nodemode-dev/formsculpt/releases/tag/v1.42.0",
+        "version": "1.58.1",
+        "tag": "v1.58.1",
+        "published": "2026-12-24T20:08:26Z",
+        "url": "https://github.com/nodemode-dev/formsculpt/releases/tag/v1.58.1",
         "skills": [
           "formsculpt-harness",
           "formsculpt-modeling"
@@ -3614,9 +3965,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 185,
-          "read_only": 28,
-          "approval_gated": 157,
+          "tools": 251,
+          "read_only": 41,
+          "approval_gated": 210,
           "transports": [
             "http",
             "stdio"
@@ -3641,7 +3992,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formsculpt-1.42.0-android-arm64.apk",
+        "apk": "formsculpt-1.58.1-android-arm64.apk",
         "package": "ai.nodemode.formsculpt",
         "min_sdk": 34,
         "form_factors": [
@@ -3653,7 +4004,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formsculpt",
+          "formsculpt-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -3722,10 +4074,10 @@
         ]
       },
       "release": {
-        "version": "0.24.0",
-        "tag": "v0.24.0",
-        "published": "2026-12-16T18:10:59Z",
-        "url": "https://github.com/nodemode-dev/formshot/releases/tag/v0.24.0",
+        "version": "0.34.1",
+        "tag": "v0.34.1",
+        "published": "2026-12-24T09:14:03Z",
+        "url": "https://github.com/nodemode-dev/formshot/releases/tag/v0.34.1",
         "skills": [
           "formshot-harness",
           "formshot-rendering"
@@ -3733,9 +4085,9 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 280,
-          "read_only": 68,
-          "approval_gated": 212,
+          "tools": 293,
+          "read_only": 70,
+          "approval_gated": 223,
           "transports": [
             "http",
             "stdio"
@@ -3760,7 +4112,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formshot-0.24.0-android-arm64.apk",
+        "apk": "formshot-0.34.1-android-arm64.apk",
         "package": "ai.nodemode.formshot",
         "min_sdk": 34,
         "form_factors": [
@@ -3772,8 +4124,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formshot",
-          "mcp"
+          "formshot-engine-backend",
+          "--mcp"
         ],
         "transport": "stdio",
         "android": "none"
@@ -3841,17 +4193,17 @@
         ]
       },
       "release": {
-        "version": "0.16.0",
-        "tag": "v0.16.0",
-        "published": "2026-12-16T18:11:23Z",
-        "url": "https://github.com/nodemode-dev/formskills/releases/tag/v0.16.0",
+        "version": "0.17.1",
+        "tag": "v0.17.1",
+        "published": "2026-12-24T09:13:57Z",
+        "url": "https://github.com/nodemode-dev/formskills/releases/tag/v0.17.1",
         "skills": [
           "formskills-packs"
         ]
       },
       "android": {
         "available": true,
-        "apk": "formskills-0.16.0-android-arm64.apk",
+        "apk": "formskills-0.17.1-android-arm64.apk",
         "package": "ai.nodemode.formskills",
         "min_sdk": 34,
         "form_factors": [
@@ -3863,128 +4215,6 @@
       "mcp": {
         "available": false,
         "command": [],
-        "transport": "stdio",
-        "android": "none"
-      },
-      "skills": {
-        "path": ".claude/skills",
-        "android": "none"
-      },
-      "providers": {
-        "presets": [
-          "opencode-zen",
-          "opencode-go",
-          "anthropic",
-          "openai",
-          "xai",
-          "google",
-          "openrouter",
-          "ollama",
-          "lmstudio"
-        ],
-        "custom": true
-      },
-      "assistant": {
-        "available": true,
-        "default_enabled": false
-      },
-      "menus": {
-        "macos": "global",
-        "linux": "titlebar",
-        "windows": "titlebar",
-        "linux_desktop_titlebar_setting": true
-      },
-      "formslot": {
-        "bundled_on_android": false
-      }
-    },
-    {
-      "id": "formslide",
-      "public": true,
-      "app": "formdeck",
-      "repo": "formdeck",
-      "repository": "nodemode-dev/formdeck",
-      "site": "formslide",
-      "name": "FormDeck",
-      "kind": "slides",
-      "summary": "Presentations: build slides, present and export.",
-      "licence": "Apache-2.0",
-      "state": "live",
-      "launcher": "formdeck",
-      "agents": {
-        "mcp": true,
-        "skills": ".claude/skills",
-        "desktop": [
-          "claude-code",
-          "codex",
-          "opencode",
-          "grok-build",
-          "cursor",
-          "antigravity",
-          "ollama"
-        ],
-        "android": [
-          "providers",
-          "ollama"
-        ]
-      },
-      "release": {
-        "version": "0.51.0",
-        "tag": "v0.51.0",
-        "published": "2026-12-16T21:26:11Z",
-        "url": "https://github.com/nodemode-dev/formdeck/releases/tag/v0.51.0",
-        "skills": [
-          "formdeck-harness",
-          "formdeck-skillset"
-        ]
-      },
-      "manifest": {
-        "mcp": {
-          "tools": 34,
-          "read_only": 9,
-          "approval_gated": 20,
-          "transports": [
-            "http",
-            "stdio"
-          ]
-        },
-        "skills": {
-          "count": 2,
-          "sub_skills": 21,
-          "names": [
-            "formdeck-harness",
-            "formdeck-skillset"
-          ]
-        },
-        "dock": {
-          "present": true,
-          "positions": [
-            "right",
-            "bottom"
-          ],
-          "tabs": 7
-        },
-        "extensions": {
-          "host_api": "1"
-        }
-      },
-      "android": {
-        "available": true,
-        "apk": "formdeck-0.51.0-android-arm64.apk",
-        "package": "ai.nodemode.formdeck",
-        "min_sdk": 34,
-        "form_factors": [
-          "desktop",
-          "tablet",
-          "phone"
-        ]
-      },
-      "mcp": {
-        "available": true,
-        "command": [
-          "formdeck",
-          "mcp"
-        ],
         "transport": "stdio",
         "android": "none"
       },
@@ -4048,14 +4278,40 @@
         "android": []
       },
       "release": {
-        "version": "0.20.0",
-        "tag": "v0.20.0",
-        "published": "2026-12-16T18:11:18Z",
-        "url": "https://github.com/nodemode-dev/formslot/releases/tag/v0.20.0",
+        "version": "0.22.0",
+        "tag": "v0.22.0",
+        "published": "2026-12-24T09:14:11Z",
+        "url": "https://github.com/nodemode-dev/formslot/releases/tag/v0.22.0",
         "skills": [
           "formslot-curation",
           "formslot-lookup"
         ]
+      },
+      "manifest": {
+        "mcp": {
+          "tools": 13,
+          "read_only": 11,
+          "approval_gated": 0,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 3,
+          "sub_skills": 0,
+          "names": [
+            "formslot-curation",
+            "formslot-dev",
+            "formslot-lookup"
+          ]
+        },
+        "dock": {
+          "present": false,
+          "positions": [],
+          "tabs": 0
+        },
+        "extensions": null
       },
       "android": {
         "available": false,
@@ -4136,17 +4392,44 @@
         ]
       },
       "release": {
-        "version": "0.9.1",
-        "tag": "v0.9.1",
-        "published": "2026-12-16T22:33:05Z",
-        "url": "https://github.com/nodemode-dev/formsocial/releases/tag/v0.9.1",
+        "version": "0.10.1",
+        "tag": "v0.10.1",
+        "published": "2026-12-24T09:13:58Z",
+        "url": "https://github.com/nodemode-dev/formsocial/releases/tag/v0.10.1",
         "skills": [
           "formsocial-harness"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 69,
+          "read_only": 34,
+          "approval_gated": 0,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 1,
+          "sub_skills": 12,
+          "names": [
+            "formsocial-harness"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 10
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formsocial-0.9.1-android-arm64.apk",
+        "apk": "formsocial-0.10.1-android-arm64.apk",
         "package": "ai.nodemode.formsocial",
         "min_sdk": 34,
         "form_factors": [
@@ -4158,7 +4441,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formsocial",
+          "formsocial-server",
           "mcp"
         ],
         "transport": "stdio",
@@ -4227,18 +4510,45 @@
         ]
       },
       "release": {
-        "version": "0.29.1",
-        "tag": "v0.29.1",
-        "published": "2026-12-16T21:26:08Z",
-        "url": "https://github.com/nodemode-dev/formsubstrate/releases/tag/v0.29.1",
+        "version": "0.31.0",
+        "tag": "v0.31.0",
+        "published": "2026-12-26T06:08:10Z",
+        "url": "https://github.com/nodemode-dev/formsubstrate/releases/tag/v0.31.0",
         "skills": [
           "formsubstrate-harness",
           "formsubstrate-use"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 14,
+          "read_only": 13,
+          "approval_gated": 0,
+          "transports": [
+            "http",
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 15,
+          "names": [
+            "formsubstrate-harness",
+            "formsubstrate-use"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom"
+          ],
+          "tabs": 8
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formsubstrate-0.29.1-android-arm64.apk",
+        "apk": "formsubstrate-0.31.0-android-arm64.apk",
         "package": "ai.nodemode.formsubstrate",
         "min_sdk": 34,
         "form_factors": [
@@ -4319,18 +4629,45 @@
         ]
       },
       "release": {
-        "version": "0.72.1",
-        "tag": "v0.72.1",
-        "published": "2026-12-16T22:33:06Z",
-        "url": "https://github.com/nodemode-dev/formsurface/releases/tag/v0.72.1",
+        "version": "0.73.1",
+        "tag": "v0.73.1",
+        "published": "2026-12-24T09:14:21Z",
+        "url": "https://github.com/nodemode-dev/formsurface/releases/tag/v0.73.1",
         "skills": [
           "formsurface-harness",
           "formsurface-painting"
         ]
       },
+      "manifest": {
+        "mcp": {
+          "tools": 68,
+          "read_only": 6,
+          "approval_gated": 62,
+          "transports": [
+            "stdio"
+          ]
+        },
+        "skills": {
+          "count": 2,
+          "sub_skills": 5,
+          "names": [
+            "formsurface-harness",
+            "formsurface-painting"
+          ]
+        },
+        "dock": {
+          "present": true,
+          "positions": [
+            "bottom",
+            "right"
+          ],
+          "tabs": 10
+        },
+        "extensions": null
+      },
       "android": {
         "available": true,
-        "apk": "formsurface-0.72.1-android-arm64.apk",
+        "apk": "formsurface-0.73.1-android-arm64.apk",
         "package": "ai.nodemode.formsurface",
         "min_sdk": 34,
         "form_factors": [
@@ -4411,10 +4748,10 @@
         ]
       },
       "release": {
-        "version": "0.17.2",
-        "tag": "v0.17.2",
-        "published": "2026-12-16T21:26:03Z",
-        "url": "https://github.com/nodemode-dev/formtools/releases/tag/v0.17.2",
+        "version": "0.18.1",
+        "tag": "v0.18.1",
+        "published": "2026-12-24T09:14:15Z",
+        "url": "https://github.com/nodemode-dev/formtools/releases/tag/v0.18.1",
         "skills": [
           "formtools-driving",
           "formtools-harness"
@@ -4450,7 +4787,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formtools-0.17.2-android-arm64.apk",
+        "apk": "formtools-0.18.1-android-arm64.apk",
         "package": "ai.nodemode.formtools",
         "min_sdk": 34,
         "form_factors": [
@@ -4462,7 +4799,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formtools",
+          "formtools-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -4531,17 +4869,17 @@
         ]
       },
       "release": {
-        "version": "0.21.0",
-        "tag": "v0.21.0",
-        "published": "2026-12-16T18:11:06Z",
-        "url": "https://github.com/nodemode-dev/formtray/releases/tag/v0.21.0",
+        "version": "0.22.1",
+        "tag": "v0.22.1",
+        "published": "2026-12-24T09:14:14Z",
+        "url": "https://github.com/nodemode-dev/formtray/releases/tag/v0.22.1",
         "skills": [
           "formtray-harness"
         ]
       },
       "android": {
         "available": true,
-        "apk": "formtray-0.21.0-android-arm64.apk",
+        "apk": "formtray-0.22.1-android-arm64.apk",
         "package": "ai.nodemode.formtray",
         "min_sdk": 34,
         "form_factors": [
@@ -4619,10 +4957,10 @@
         ]
       },
       "release": {
-        "version": "0.41.0",
-        "tag": "v0.41.0",
-        "published": "2026-12-16T18:10:42Z",
-        "url": "https://github.com/nodemode-dev/formtxt/releases/tag/v0.41.0",
+        "version": "0.42.1",
+        "tag": "v0.42.1",
+        "published": "2026-12-24T09:14:06Z",
+        "url": "https://github.com/nodemode-dev/formtxt/releases/tag/v0.42.1",
         "skills": [
           "formtxt-driving",
           "formtxt-harness"
@@ -4658,7 +4996,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formtxt-0.41.0-android-arm64.apk",
+        "apk": "formtxt-0.42.1-android-arm64.apk",
         "package": "ai.nodemode.formtxt",
         "min_sdk": 34,
         "form_factors": [
@@ -4670,7 +5008,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formtxt",
+          "formtxt-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -4739,10 +5078,10 @@
         ]
       },
       "release": {
-        "version": "0.82.1",
-        "tag": "v0.82.1",
-        "published": "2026-12-16T18:10:57Z",
-        "url": "https://github.com/nodemode-dev/formVFX/releases/tag/v0.82.1",
+        "version": "0.83.2",
+        "tag": "v0.83.2",
+        "published": "2026-12-24T09:14:01Z",
+        "url": "https://github.com/nodemode-dev/formVFX/releases/tag/v0.83.2",
         "skills": [
           "formvfx-harness",
           "formvfx-recipes",
@@ -4782,7 +5121,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formvfx-0.82.1-android-arm64.apk",
+        "apk": "formvfx-0.83.2-android-arm64.apk",
         "package": "ai.nodemode.formvfx",
         "min_sdk": 34,
         "form_factors": [
@@ -4863,10 +5202,10 @@
         ]
       },
       "release": {
-        "version": "2.16.0",
-        "tag": "v2.16.0",
-        "published": "2026-12-16T18:10:55Z",
-        "url": "https://github.com/nodemode-dev/formvis/releases/tag/v2.16.0",
+        "version": "2.17.2",
+        "tag": "v2.17.2",
+        "published": "2026-12-28T00:45:49Z",
+        "url": "https://github.com/nodemode-dev/formvis/releases/tag/v2.17.2",
         "skills": [
           "formvis-colour-science",
           "formvis-driving",
@@ -4908,7 +5247,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formvis-2.16.0-android-arm64.apk",
+        "apk": "formvis-2.17.2-android-arm64.apk",
         "package": "ai.nodemode.formvis",
         "min_sdk": 34,
         "form_factors": [
@@ -4920,7 +5259,7 @@
       "mcp": {
         "available": true,
         "command": [
-          "formvis",
+          "formvis-engine",
           "mcp"
         ],
         "transport": "stdio",
@@ -4989,10 +5328,10 @@
         ]
       },
       "release": {
-        "version": "2.48.0",
-        "tag": "v2.48.0",
-        "published": "2026-12-16T21:26:05Z",
-        "url": "https://github.com/nodemode-dev/formwav/releases/tag/v2.48.0",
+        "version": "2.49.1",
+        "tag": "v2.49.1",
+        "published": "2026-12-24T09:13:53Z",
+        "url": "https://github.com/nodemode-dev/formwav/releases/tag/v2.49.1",
         "skills": [
           "formwav-harness"
         ]
@@ -5028,7 +5367,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formwav-2.48.0-android-arm64.apk",
+        "apk": "formwav-2.49.1-android-arm64.apk",
         "package": "ai.nodemode.formwav",
         "min_sdk": 34,
         "form_factors": [
@@ -5040,8 +5379,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formwav",
-          "mcp"
+          "formwav-engine",
+          "--mcp-stdio"
         ],
         "transport": "stdio",
         "android": "none"
@@ -5109,10 +5448,10 @@
         ]
       },
       "release": {
-        "version": "0.45.0",
-        "tag": "v0.45.0",
-        "published": "2026-12-16T18:11:00Z",
-        "url": "https://github.com/nodemode-dev/formweb/releases/tag/v0.45.0",
+        "version": "0.49.1",
+        "tag": "v0.49.1",
+        "published": "2026-12-24T09:14:05Z",
+        "url": "https://github.com/nodemode-dev/formweb/releases/tag/v0.49.1",
         "skills": [
           "formweb-editing",
           "formweb-harness",
@@ -5121,7 +5460,7 @@
       },
       "manifest": {
         "mcp": {
-          "tools": 104,
+          "tools": 106,
           "read_only": 37,
           "approval_gated": 1,
           "transports": [
@@ -5150,7 +5489,7 @@
       },
       "android": {
         "available": true,
-        "apk": "formweb-0.45.0-android-arm64.apk",
+        "apk": "formweb-0.49.1-android-arm64.apk",
         "package": "ai.nodemode.formweb",
         "min_sdk": 34,
         "form_factors": [
@@ -5162,7 +5501,8 @@
       "mcp": {
         "available": true,
         "command": [
-          "formweb",
+          "formweb-engine",
+          "run",
           "mcp"
         ],
         "transport": "stdio",
@@ -5200,5 +5540,8 @@
         "bundled_on_android": false
       }
     }
+  ],
+  "disabled": [
+    "formdirector"
   ]
 }
