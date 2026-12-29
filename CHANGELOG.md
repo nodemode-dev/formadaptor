@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.0 · 2026-12-29
+
+- Each app's README gets a FormBench section with a picture of the app's current scores and a link to the full comparison. The website keeps the picture up to date, so the section is added once and needs no change when scores move.
+- The section arrives as one pull request per app, eight apps a run. Nothing outside the section's two markers changes, a README without a safe place for it is skipped with the reason, and a pull request you close is not opened again.
+- Nothing is proposed until the website serves the scores and both pictures, light and dark, for that app.
+- `scripts/fscores.zsh` does the same from your own computer: it shows where each app stands, opens the pull requests in your name, and merges those whose checks passed and that add nothing but the section.
+- `propose.py matrix --target` takes one target, `readme` for the next READMEs, or `readme-<app>` for one app. Without it, nothing changes.
+- 127 tests in 6 files.
+
 ## v0.6.1 · 2026-12-25
 
 - A proposal's title and change list now compare the spec with the target's own copy, so an app that would leave is named. The run stops instead when `spec/ids.json` still has that app and the spec's registry is no newer than the copy's.
