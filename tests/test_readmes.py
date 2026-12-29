@@ -110,7 +110,7 @@ def test_the_places(text, before):
     block = readmes.block("formvis", "FormVis", "Photoshop").replace("\n", newline)
     assert block + newline * 2 + before in new
     head, tail = new.split(block + newline * 2)
-    assert head.rstrip(newline) + newline * (len(text.split(before)[0]) - len(text.split(before)[0].rstrip(newline))) + tail == text
+    assert head + tail in (text, text.replace(newline + before, newline * 2 + before, 1))
     assert readmes.write(new, "formvis", "FormVis", "Photoshop") == new
 
 

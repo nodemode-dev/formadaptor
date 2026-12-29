@@ -14,7 +14,8 @@ formadaptor keeps every repository that lists the Form apps in step with one fam
 | Platform fields (v0.5.0) and `android.package` (v0.5.1) | In use; optional in the schema |
 | Advisory check (`scripts/advisory.py`) | Reports only; never fails a run |
 | Agent manifests of the apps | In the latest spec build the owner reported, eight apps' manifests at their release tags did not follow the schema, so their counts were left out (see [[Troubleshooting]]) |
-| Tests | 82 tests in 5 files; actionlint in CI |
+| FormBench section in the apps' READMEs (`scripts/readmes.py`) | Enabled; starts once formai.tools serves the scores |
+| Tests | 127 tests in 6 files; actionlint in CI |
 | Spec build against GitHub itself | Not run in the build sandbox (BUILD_NOTES); runs in the `spec` workflow |
 
 ## Where to go
