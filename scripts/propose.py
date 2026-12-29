@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import readmes
 import registry
 import spec
 from github_api import ApiError, GitHub, output, summary
@@ -33,6 +34,11 @@ IDENTITY = ("nodemode-ai", "mackin@nodemode.ai")
 GENERATOR_TIMEOUT = 600
 FETCH_TIMEOUT = 600
 LISTED = 50
+README = "README.md"
+README_NAMES = "readme"
+README_TARGET = "readme-"
+README_AT_ONCE = 20
+README_FAULTS = 3
 
 
 class ProposeError(Exception):
@@ -50,6 +56,8 @@ def load_targets(path=TARGETS):
         problems = []
         if not NAME.match(name) or name in seen:
             problems.append("name must be a unique short name")
+        if name == README_NAMES or name.startswith(README_TARGET):
+            problems.append("readme names are kept for the apps' READMEs")
         if not REPOSITORY.match(target.get("repository", "")):
             problems.append("repository must be nodemode-dev/<repo>")
         if not isinstance(target.get("enabled"), bool):
@@ -70,6 +78,35 @@ def load_targets(path=TARGETS):
             raise ProposeError(f"target {name or '?'}: {'; '.join(problems)}")
         seen.add(name)
     return targets
+
+
+def load_readmes(path=TARGETS):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    settings = data.get("readmes") if isinstance(data, dict) else None
+    if settings is None:
+        return [], 0
+    problems = []
+    if not isinstance(settings, dict):
+        raise ProposeError("readmes must be an object")
+    if not isinstance(settings.get("enabled"), bool):
+        problems.append("enabled must be true or false")
+    at_once = settings.get("at_once")
+    if not isinstance(at_once, int) or isinstance(at_once, bool) or not 1 <= at_once <= README_AT_ONCE:
+        problems.append(f"at_once must be a number from 1 to {README_AT_ONCE}")
+    prefix = settings.get("branch_prefix")
+    others = [t["branch_prefix"] for t in load_targets(path)]
+    if not (isinstance(prefix, str) and PREFIX.match(prefix)):
+        problems.append("branch_prefix must look like bot/<name>-")
+    elif any(prefix.startswith(other) or other.startswith(prefix) for other in others):
+        problems.append("branch_prefix must not begin with a target's, or a target's with it: each closes its own older proposals")
+    if problems:
+        raise ProposeError(f"readmes: {'; '.join(problems)}")
+    return [{"name": f"{README_TARGET}{row['site']}", "repository": f"nodemode-dev/{row['repo']}", "enabled": settings["enabled"],
+             "readme": row["site"], "files": [README], "branch_prefix": prefix} for row in readmes.rows()], at_once
+
+
+def every_target(path=TARGETS):
+    return load_targets(path) + load_readmes(path)[0]
 
 
 def find(targets, name):
@@ -267,6 +304,124 @@ def plan(target, checkout, family, previous=None):
     }
 
 
+def plan_readme(target, checkout, get=readmes.fetch):
+    if git(checkout, "status", "--porcelain").strip():
+        raise ProposeError(f"{target['name']}: the checkout is not clean before the README is read")
+    app = target["readme"]
+    name, against = readmes.facts(readmes.scores(get), app)
+    path = Path(checkout) / README
+    text = readmes.read_text(path)
+    new = readmes.write(text, app, name, against)
+    if new == text:
+        return None
+    missing = readmes.pictures(app, get)
+    if missing:
+        raise ProposeError(f"{target['name']}: {missing}, so nothing is proposed")
+    path.write_bytes(new.encode("utf-8"))
+    paths = changed_files(checkout)
+    if paths != [README]:
+        raise ProposeError(f"{target['name']}: more than {README} changed: {', '.join(paths)}")
+    digest = readmes.digest(app, name, against)
+    title, body = readmes.pull_text(app, name, against)
+    return {
+        "warning": None, "target": target["name"], "repository": target["repository"], "branch": f"{target['branch_prefix']}{digest[:10]}",
+        "change_hash": digest, "files": paths, "title": title, "body": body, "readme": {"name": name, "against": against},
+    }
+
+
+def planned_for(target, checkout, family, previous=None):
+    if "readme" in target:
+        return plan_readme(target, checkout)
+    if not family:
+        raise ProposeError(f"{target['name']}: --family is needed")
+    return plan(target, checkout, family, previous)
+
+
+def in_step(target):
+    return f"{target['name']}: " + ("README.md already has the FormBench section" if "readme" in target else "in step with the family spec") + ", nothing to propose\n"
+
+
+def note(text, warn=False):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(text + "\n\n")
+    print(f"::warning::{text}" if warn else text, file=sys.stderr)
+
+
+def earlier(gh, target, branch):
+    repo = target["repository"]
+    pulls = [p for p in gh.paged(f"/repos/{repo}/pulls?state=all&base={BASE}&head={repo.split('/')[0]}:{branch}") if (p.get("head") or {}).get("ref") == branch]
+    for pull in pulls:
+        if pull.get("state") == "open":
+            return f"#{pull['number']} is open and waits for a merge"
+    for pull in pulls:
+        if pull.get("merged_at"):
+            return f"#{pull['number']} was merged and the section was taken out afterwards, so it is not proposed again"
+    refused = declined(gh, target, branch) if pulls else None
+    return f"#{refused} was closed without a merge, so it is not proposed again" if refused else None
+
+
+def next_readmes(gh, targets, at_once, get=readmes.fetch):
+    try:
+        known = readmes.scores(get)
+    except readmes.ReadmeError as error:
+        note(f"READMEs: {error}; none is looked at")
+        return []
+    picked, done, faults = [], 0, 0
+    for target in targets:
+        if len(picked) == at_once:
+            note(f"READMEs: {at_once} at a time; the next run goes on from here")
+            break
+        app = target["readme"]
+        if app not in known:
+            if len(targets) == 1:
+                note(f"{target['name']}: scores.json has no such app")
+            continue
+        try:
+            name, against = readmes.facts(known, app)
+            text = gh.file_at(target["repository"], README, BASE)
+            if text is None:
+                note(f"{target['name']}: no README.md can be read on {BASE}, skipped")
+                continue
+            if readmes.write(text, app, name, against) == text:
+                done += 1
+                continue
+            reason = earlier(gh, target, f"{target['branch_prefix']}{readmes.digest(app, name, against)[:10]}") or readmes.pictures(app, get)
+        except ApiError as error:
+            note(f"{target['name']}: GitHub did not answer as expected ({error.status}), skipped")
+            faults += 1
+            if faults == README_FAULTS:
+                note(f"READMEs: {faults} faults, the rest waits for the next run")
+                break
+            continue
+        except ValueError as error:
+            note(str(error)[:300], warn=True)
+            continue
+        if reason:
+            note(f"{target['name']}: {reason}")
+            continue
+        picked.append(target)
+    note(f"READMEs: {done} in step, {len(picked)} to propose now")
+    return picked
+
+
+def chosen(wanted, path=TARGETS, gh=None, get=readmes.fetch):
+    targets = [t for t in load_targets(path) if t["enabled"]]
+    if wanted is None:
+        return targets
+    apps, at_once = load_readmes(path)
+    if wanted and wanted != README_NAMES:
+        find([*load_targets(path), *apps], wanted)
+    if wanted == README_NAMES:
+        targets = []
+    elif wanted:
+        targets = [t for t in targets if t["name"] == wanted]
+        apps = [t for t in apps if t["name"] == wanted]
+    apps = [t for t in apps if t["enabled"]]
+    return targets + (next_readmes(gh or GitHub(), apps, at_once, get) if apps else [])
+
+
 def open_bot_pulls(gh, target):
     pulls = gh.paged(f"/repos/{target['repository']}/pulls?state=open&base={BASE}")
     return [p for p in pulls if (p.get("head") or {}).get("ref", "").startswith(target["branch_prefix"])
@@ -371,6 +526,7 @@ def write_plan(target, checkout, proposal, base, out):
         "format": PLAN_FORMAT, "format_version": 1, "target": target["name"], "repository": target["repository"], "base": base,
         "branch": proposal["branch"], "change_hash": proposal["change_hash"], "paths": proposal["files"],
         "title": proposal["title"], "body": proposal["body"], "warning": proposal["warning"], "files": entries,
+        **({"readme": proposal["readme"]} if "readme" in proposal else {}),
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "proposal.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -448,10 +604,18 @@ def checked_plan(target, plandir):
             found.add(rel)
     if found != set(copied):
         raise ProposeError(f"{name}: the plan lists {', '.join(sorted(set(copied) - found))[:300]!r} but does not hold them")
+    if "readme" in target:
+        facts = doc.get("readme")
+        if not isinstance(facts, dict) or set(facts) != {"name", "against"}:
+            raise ProposeError(f"{name}: the plan does not say what the README's section compares")
+        if digest != readmes.digest(target["readme"], facts["name"], facts["against"]):
+            raise ProposeError(f"{name}: the plan's change hash is not the one of its README section")
+        title, body = readmes.pull_text(target["readme"], facts["name"], facts["against"])
     return {
         "base": base,
         "plandir": plandir,
         "deleted": sorted(deleted),
+        "readme": doc.get("readme"),
         "proposal": {"warning": warning, "target": name, "repository": target["repository"], "branch": branch, "change_hash": digest,
                      "files": paths, "title": title[:TITLE_LIMIT], "body": body[:BODY_LIMIT]},
     }
@@ -484,6 +648,16 @@ def apply_plan(target, checkout, checked):
                 raise ProposeError(f"{target['name']}: {path!r} is not a plain file in the checkout")
             full.parent.mkdir(parents=True, exist_ok=True)
             full.write_bytes((checked["plandir"] / "files" / path).read_bytes())
+
+
+def readme_applied(target, checkout, checked):
+    app, facts = target["readme"], checked["readme"]
+    expected = readmes.write(readmes.read_text(Path(checkout) / README), app, facts["name"], facts["against"])
+    if checked["deleted"] or (checked["plandir"] / "files" / README).read_bytes() != expected.encode("utf-8"):
+        raise ProposeError(f"{target['name']}: the plan changes more of {README} than its FormBench section")
+    apply_plan(target, checkout, checked)
+    if changed_files(checkout) != [README]:
+        raise ProposeError(f"{target['name']}: the plan does not change exactly {README}")
 
 
 def changed_plans(plans, targets):
@@ -521,9 +695,9 @@ def plan_command(target, args):
         return 0
     checkout = Path(args.checkout)
     base = head(checkout)
-    proposal = plan(target, checkout, args.family, args.previous)
+    proposal = planned_for(target, checkout, args.family, args.previous)
     if proposal is None:
-        summary(f"{target['name']}: in step with the family spec, nothing to propose\n")
+        summary(in_step(target))
         output("changed", "false")
         return 0
     if head(checkout) != base:
@@ -559,9 +733,12 @@ def apply_command(target, args):
         return 0
     if git(checkout, "status", "--porcelain").strip():
         raise ProposeError(f"{target['name']}: the checkout is not clean before the plan is applied")
-    apply_plan(target, checkout, checked)
-    if changed_files(checkout) != proposal["files"] or change_hash(checkout, proposal["files"]) != proposal["change_hash"]:
-        raise ProposeError(f"{target['name']}: the applied files do not give the plan's change hash")
+    if "readme" in target:
+        readme_applied(target, checkout, checked)
+    else:
+        apply_plan(target, checkout, checked)
+        if changed_files(checkout) != proposal["files"] or change_hash(checkout, proposal["files"]) != proposal["change_hash"]:
+            raise ProposeError(f"{target['name']}: the applied files do not give the plan's change hash")
     if proposal["warning"]:
         summary(f"Warning: {CONTROL.sub(' ', proposal['warning'])[:1000]}. The proposal is not held back.\n")
     pull, closed = propose(GitHub(token=token), checkout, target, proposal, token)
@@ -578,11 +755,12 @@ def apply_command(target, args):
 def main():
     parser = argparse.ArgumentParser(description="run a target's generator against the family spec and propose the difference")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("matrix", help="the enabled targets, as a JSON list for a workflow matrix")
+    listed = sub.add_parser("matrix", help="the enabled targets, as a JSON list for a workflow matrix")
+    listed.add_argument("--target", help="with an empty text also the next READMEs; or one target, readme for the next READMEs only, readme-<app> for one")
     run = sub.add_parser("run")
     run.add_argument("--target", required=True)
     run.add_argument("--checkout", required=True, help="a clean checkout of the target repository at main")
-    run.add_argument("--family", required=True)
+    run.add_argument("--family", help="needed for every target but a README")
     run.add_argument("--previous", help="the spec before this one, for the title")
     run.add_argument("--dry-run", action="store_true", help="say what would be proposed; push and open nothing")
     run.add_argument("--targets", default=str(TARGETS))
@@ -594,7 +772,7 @@ def main():
     planned = sub.add_parser("plan", help="run the target's generator and write what it would propose into a plan folder; no token")
     planned.add_argument("--target", required=True)
     planned.add_argument("--checkout", required=True, help="a clean checkout of the target repository at main")
-    planned.add_argument("--family", required=True)
+    planned.add_argument("--family", help="needed for every target but a README")
     planned.add_argument("--previous", help="the spec before this one, for the title")
     planned.add_argument("--out", required=True, help="a new folder for proposal.json and files/")
     planned.add_argument("--targets", default=str(TARGETS))
@@ -609,11 +787,11 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "matrix":
-            rows = [{"name": t["name"], "repository": t["repository"], "repo": t["repository"].split("/", 1)[1]} for t in load_targets() if t["enabled"]]
+            rows = [{"name": t["name"], "repository": t["repository"], "repo": t["repository"].split("/", 1)[1]} for t in chosen(args.target)]
             print(json.dumps(rows, separators=(",", ":")))
             return 0
         if args.command == "checkouts":
-            target = find(load_targets(args.targets), args.target)
+            target = find(every_target(args.targets), args.target)
             if not target["enabled"] or "app_checkouts" not in target:
                 print(f"{target['name']}: needs no app checkouts")
                 return 0
@@ -624,9 +802,9 @@ def main():
             print(f"{target['name']}: {len(fetched)} public apps at their released tags in {target['app_checkouts']}")
             return 0
         if args.command == "changed":
-            print(json.dumps(changed_plans(args.plans, load_targets(args.targets)), separators=(",", ":")))
+            print(json.dumps(changed_plans(args.plans, every_target(args.targets)), separators=(",", ":")))
             return 0
-        target = find(load_targets(args.targets), args.target)
+        target = find(every_target(args.targets), args.target)
         if args.command == "plan":
             return plan_command(target, args)
         if args.command == "apply":
@@ -635,9 +813,9 @@ def main():
             print(f"{target['name']}: disabled in targets.json, nothing to do")
             output("proposed", "false")
             return 0
-        proposal = plan(target, Path(args.checkout), args.family, args.previous)
+        proposal = planned_for(target, Path(args.checkout), args.family, args.previous)
         if proposal is None:
-            summary(f"{target['name']}: in step with the family spec, nothing to propose\n")
+            summary(in_step(target))
             output("proposed", "false")
             return 0
         if proposal["warning"]:
