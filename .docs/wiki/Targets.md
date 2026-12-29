@@ -25,11 +25,15 @@ These paths are in the target repositories, as `targets.json` declares them, so 
 
 formadaptor enforces this: a generator that changes only its copy proposes nothing (with a warning); one that changes its output but leaves the copy different fails the run naming the copy; one whose output changes although the public app data did not gets a warning that it records something that is not app data.
 
+## The apps' READMEs
+
+`targets.json` also has `readmes`. It makes every app of `spec/ids.json` a target named `readme-<id>` whose only file is README.md, and formadaptor writes that file's FormBench section itself (`scripts/readmes.py`), between two markers and nowhere else. A run takes `at_once` apps (8), only those whose two pictures the website serves, and asks once: an open, closed or merged pull request for the same section is not repeated. The section holds no number, so later runs find it in step. The rules are in `docs/TARGETS.md`, the owner's steps in `docs/OWNER_SETUP.md`.
+
 ## Other readers
 
 - **formcompiler** runs the proposals (`adaptor.yml`) and its `formai-build` list of repositories it does not build includes formadaptor, which is not an app.
 - **formMCP** reads `android.package` (v0.5.1) to find each app's engine on a device.
-- **formtray is not a target:** its bundled app list is the owner's dated release schedule, kept by hand. Do not add it back.
+- **formtray is not a generator target** (its README has the FormBench section like every app's): its bundled app list is the owner's dated release schedule, kept by hand. Do not add it back.
 - formportal, formai.studio and formcompiler's README are planned later targets, not in `targets.json` yet.
 
 ## Adding a target safely

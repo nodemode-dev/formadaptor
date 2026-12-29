@@ -1,6 +1,6 @@
 # Targets: the generator contract
 
-A target is a repository with a file that lists the Form apps. formadaptor never writes that file itself: the target's own generator does, from `family.json` (docs/SPEC.md). Each target is declared in `targets.json`.
+A target is a repository with a file that lists the Form apps. formadaptor never writes that file itself: the target's own generator does, from `family.json` (docs/SPEC.md). Each target is declared in `targets.json`. The FormBench section of the apps' READMEs is the one exception and has its own part below.
 
 ## The contract
 
@@ -36,6 +36,37 @@ formadaptor also watches the first rule. Before the generator writes, it reads t
 | `spec_copy` | The target's kept copy of the spec; must also be in `files`. |
 | `app_checkouts` | Optional: `../<folder>`, one new folder beside the target's checkout. Before the generator runs, formadaptor puts there a shallow clone of each app the spec lists as `"public": true` with a `release`, at `release.tag`, in a folder named for its `repo` (`../formai-templates-apps/form.ext`). Public repositories over https with no token, hooks off; nothing in them is run. A folder that already holds anything is refused. The generator still needs no network: it reads the clones. |
 | `branch_prefix` | `bot/formadaptor-`. The branch is the prefix plus the first 10 hex of the SHA-256 of the changed paths and their new bytes. |
+
+## The apps' READMEs
+
+Every app's README shows its FormBench scores in one section between two markers, `<!-- formbench:start -->` and `<!-- formbench:end -->`. The section holds two picture addresses and a link, and no number: the website draws the picture from the newest scores, so the section is written once. A generator in each of 47 repositories would be 47 copies of the same few lines, so this is the one thing formadaptor writes itself, with `scripts/readmes.py`, and it runs nothing from the app's repository.
+
+`targets.json` holds it as `readmes`, beside `targets`:
+
+| Field | Meaning |
+| --- | --- |
+| `enabled` | `false` switches all of it off. |
+| `at_once` | How many apps one run takes, 1 to 20. The next run goes on with the following ones. |
+| `branch_prefix` | `bot/formbench-readme-`. It must not begin with a target's prefix, or the other way round, because each closes its own older proposals. The branch is the prefix plus the first 10 hex of the SHA-256 of the section itself, so a change elsewhere in the README opens no second pull request. |
+
+Each app of `spec/ids.json` is then a target named `readme-<its id on formai.tools>` whose only file is `README.md`. A run takes an app when all of this is true:
+
+- `https://formai.tools/benchmarks/data/scores.json` lists it. The app's name and the product it is compared with come from there and must be plain text.
+- `score.svg` and `score-dark.svg` for it both answer 200 with a picture. An app the website does not show yet waits.
+- Its README on `main` does not hold the section as it should be.
+- The same section was not proposed before. An open pull request waits for you, a closed one is not opened again, and a section that was merged and later taken out stays out.
+
+Where the section goes: in place of an older one between the markers; else directly before `## Download`; else before `## Run it from source`; else at the end. Not one byte outside the markers changes, except the empty line that sets the section apart. A README is refused, with the reason in the run's summary, when the markers are not one pair, another section stands between them, it has a FormBench section without markers, one of the two headings stands twice or inside a details section, a code block, comment or details section is never closed, it has no heading, or it mixes two kinds of line ending.
+
+`propose.py apply` writes the section again into its own checkout and refuses a plan that is not exactly that.
+
+```sh
+python3 -I scripts/propose.py matrix --target readme
+python3 -I scripts/propose.py run --target readme-formcad --checkout ../formCAD --dry-run
+python3 -I scripts/readmes.py write --app formcad --file ../formCAD/README.md --scores scores.json --check
+```
+
+`matrix` without `--target` lists the generator targets only and asks nothing of the network; with an empty text it adds the next READMEs. To do it by hand in the owner's name: `scripts/fscores.zsh` ([OWNER_SETUP.md](OWNER_SETUP.md)).
 
 ## What each target must change
 
