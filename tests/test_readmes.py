@@ -39,12 +39,12 @@ CONTRACT = """<!-- formbench:start -->
   <a href="https://formai.tools/benchmarks/formcad/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://formai.tools/benchmarks/formcad/score-dark.svg">
-      <img src="https://formai.tools/benchmarks/formcad/score.svg" alt="FormCAD's current FormBench scores: Parity against SOLIDWORKS and Beyond" width="720">
+      <img src="https://formai.tools/benchmarks/formcad/score.svg" alt="FormCAD's current FormBench scores: Parity and Beyond" width="720">
     </picture>
   </a>
 </p>
 
-How FormCAD compares with SOLIDWORKS and its open rivals, check by check: [formai.tools/benchmarks/formcad](https://formai.tools/benchmarks/formcad/). The picture always shows the newest scores.
+How FormCAD compares with what it replaces and with its open rivals, check by check: [formai.tools/benchmarks/formcad](https://formai.tools/benchmarks/formcad/). The picture always shows the newest scores.
 <!-- formbench:end -->"""
 
 
@@ -83,10 +83,10 @@ def quiet(monkeypatch):
     monkeypatch.delenv("FORMADAPTOR_SITE_BASE", raising=False)
 
 
-def test_the_block_is_the_contracts_and_holds_no_number_from_the_scores():
+def test_the_block_is_the_contracts_and_holds_no_number_and_no_other_products_name():
     assert readmes.block("formcad", "FormCAD", "SOLIDWORKS") == CONTRACT
-    alone = readmes.block("formvis", "FormVis", None)
-    assert "Parity against its open rivals and Beyond" in alone and "How FormVis compares with its open rivals, check by check" in alone
+    assert readmes.block("formcad", "FormCAD", None) == CONTRACT
+    assert "Photoshop" not in "".join(readmes.pull_text("formvis", "FormVis", "Photoshop"))
 
 
 def test_the_block_goes_before_download_once_and_nothing_else_moves():
@@ -287,7 +287,7 @@ def test_a_plan_that_changes_more_than_the_section_is_refused(tmp_path, checkout
         propose.readme_applied(target, checkout, propose.checked_plan(target, out))
     assert git(checkout, "status", "--porcelain") == ""
     doc = json.loads((out / "proposal.json").read_text())
-    doc["readme"]["against"] = "Paint"
+    doc["readme"]["name"] = "Paint"
     (out / "proposal.json").write_text(json.dumps(doc))
     with pytest.raises(propose.ProposeError, match="is not the one of its README section"):
         propose.checked_plan(target, out)

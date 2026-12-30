@@ -22,6 +22,8 @@ The branch's hash is of the section, not of the README. With the file's hash eve
 
 Name and compared product come from `scores.json`, so they are the words on the page. They go into HTML and Markdown in 47 repositories: `label` lets only letters, digits, spaces and `.,+'()/-` through.
 
+The section names no other product. More than twenty apps allow other vendors' names in their README only for a file format, and FormMorpheus's CI fails on them (`setup/lint_text`). The picture and the page behind it say what an app is measured against. The compared product is still read and checked, because it is one of the plan's facts.
+
 The pictures are checked for their type and for `<svg`, not only for 200, because a site can answer 200 with its page for an address it does not know. The section always names formai.tools; `FORMADAPTOR_SITE_BASE` changes only where the checks look, for a rehearsal.
 
 `matrix` without `--target` keeps its old meaning and asks nothing of the network, for `self-check.yml` and for an older `adaptor.yml`. Faults with the READMEs go to stderr and the summary, because the matrix is stdout, and never fail the other targets.

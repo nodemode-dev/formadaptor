@@ -32,12 +32,12 @@ BLOCK = """{start}
   <a href="{site}/benchmarks/{app}/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="{site}/benchmarks/{app}/score-dark.svg">
-      <img src="{site}/benchmarks/{app}/score.svg" alt="{name}'s current FormBench scores: Parity against {against} and Beyond" width="720">
+      <img src="{site}/benchmarks/{app}/score.svg" alt="{name}'s current FormBench scores: Parity and Beyond" width="720">
     </picture>
   </a>
 </p>
 
-How {name} compares with {rivals}, check by check: [formai.tools/benchmarks/{app}]({site}/benchmarks/{app}/). The picture always shows the newest scores.
+How {name} compares with what it replaces and with its open rivals, check by check: [formai.tools/benchmarks/{app}]({site}/benchmarks/{app}/). The picture always shows the newest scores.
 {end}"""
 
 
@@ -57,8 +57,7 @@ def block(app, name, against):
         raise ReadmeError(f"{app}: the app's name {str(name)[:100]!r} is not plain text")
     if against is not None and not label(against):
         raise ReadmeError(f"{app}: the compared product {str(against)[:100]!r} is not plain text")
-    return BLOCK.format(start=START, end=END, title=TITLE, site=SITE, app=app, name=name, against=against or "its open rivals",
-                        rivals=f"{against} and its open rivals" if against else "its open rivals")
+    return BLOCK.format(start=START, end=END, title=TITLE, site=SITE, app=app, name=name)
 
 
 def digest(app, name, against):
@@ -201,7 +200,7 @@ def facts(known, app):
 def pull_text(app, name, against):
     title = "docs(readme): FormBench scores"
     body = "\n".join([
-        f"Adds a FormBench section to `README.md`: a picture of {name}'s current scores, parity against {against or 'its open rivals'} and Beyond, with a link to {SITE}/benchmarks/{app}/.",
+        f"Adds a FormBench section to `README.md`: a picture of {name}'s current scores, Parity and Beyond, with a link to {SITE}/benchmarks/{app}/.",
         "",
         f"The picture is made by the website from the newest scores and has a light and a dark version, so this section holds no number and does not need another change when the scores move. Only the lines between `{START}` and `{END}` are added.",
         "",
