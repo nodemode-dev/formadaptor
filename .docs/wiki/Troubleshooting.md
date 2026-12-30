@@ -35,6 +35,10 @@ Nine apps' main branches draw the first kind of warning at 0.6.1:
 | `apply` pushes nothing | the target's `main` moved since the plan | nothing to do; the next run proposes again |
 | no new pull request while one is open | `plan` writes no plan when its branch is already the head of an open pull request (v0.3.1) | merge or close the open one |
 | `app_checkouts` refused | the folder beside the target already holds something | start from a clean runner or remove the folder |
+| "scores.json answered 404; none is looked at", or "score.svg answered 404" for one app | the website does not serve the scores, or this app, yet | release the website; the next run goes on by itself |
+| a README is named with a warning and skipped | it has no safe place for the section; the warning says why | mend that README on its `main` (docs/TARGETS.md, "The apps' READMEs") |
+| an app's README pull request was closed by mistake | a closed one is not opened again | reopen it on GitHub |
+| `adaptor` stops with "unrecognized arguments: --target" | formcompiler was merged before formadaptor | merge formadaptor and run it again |
 | CI `lint` fails at `ids --check` | formcompiler's `main` has an entry `spec/ids.json` lacks | as above |
 | CI `lint` fails on markdown | an em dash or an emoji in a tracked file | replace it |
 

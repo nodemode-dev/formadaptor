@@ -48,5 +48,10 @@
       "app_checkouts": "../formai-templates-apps",
       "branch_prefix": "bot/formadaptor-"
     }
-  ]
+  ],
+  "readmes": {
+    "enabled": true,
+    "at_once": 8,
+    "branch_prefix": "bot/formbench-readme-"
+  }
 }

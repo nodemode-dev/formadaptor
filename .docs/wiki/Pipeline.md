@@ -11,7 +11,8 @@ formadaptor's work is split between two repositories so that the job holding a c
 | `scripts/spec.py` | `build`, `fetch`, `publish`, `title` |
 | `scripts/propose.py` | `matrix`, `run`, `checkouts`, `plan`, `changed`, `apply` |
 | `scripts/advisory.py` | reports where an app's `main` offers agents something its newest release does not |
-| `targets.json` | the targets and their generators |
+| `scripts/readmes.py` | the FormBench section of the apps' READMEs |
+| `targets.json` | the targets and their generators, and the settings for the READMEs |
 | formcompiler's adaptor workflow (in the formcompiler repository, not here) | the plan and apply jobs (in formcompiler, every 12 hours at minute 48, 15 minutes after `spec`) |
 
 ## The stages
@@ -23,6 +24,8 @@ formadaptor's work is split between two repositories so that the job holding a c
 5. **Publish.** Only when the content changed, the `publish` job puts `family.json` on the `spec` branch (`spec.py publish`), with `contents: write` for that job only.
 6. **Plan** (formcompiler's `adaptor.yml`, no secret). For each enabled target: fetch the spec and the previous one, check the target is reachable, clone public apps at their release tags when the target declares `app_checkouts` (`propose.py checkouts`), run the target's generator in a clean checkout of its `main` with a minimal environment, and write a plan (`propose.py plan`: `proposal.json` plus a byte copy of each changed file and its SHA-256). No plan is written when nothing changed, or when the branch is already the head of an open pull request.
 7. **Apply** (formcompiler's `adaptor.yml`, release App token for one target at a time). `propose.py changed` lists the targets with a plan; `propose.py apply` re-checks every planned file (paths against the target's declared files, SHA-256, no links, repository, branch, base commit and change hash), pushes a `bot/formadaptor-<hash>` branch and opens the pull request. It runs no target code. If the target's `main` moved since the plan, it pushes nothing and the next run proposes again.
+
+The apps' READMEs go through the same two stages as targets named `readme-<id>`. The first job (`propose.py matrix --target "$TARGET"`) picks the next few: it reads `scores.json` and the two pictures from formai.tools, and each README and its pull requests from GitHub, with the run's read-only token. A fault there costs only the READMEs of that run, never the other targets.
 
 ## Rules the pipeline keeps
 

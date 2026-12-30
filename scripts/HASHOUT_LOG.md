@@ -2,8 +2,44 @@
 
 Living log of all comment content, explainers, rationale, TODOs and removed code for the adaptor (the scripts and the workflows). The source files stay comment-free per dev-rules `sub-skills/hashout-log/SUB-SKILL.md`; everything they would have said lives here, indexed. Read this first, then edit code surgically.
 
-Current build version: v0.6.1
-Last updated: 2026-12-25 · removals named and held, switched-off apps, faulty manifests, rate limits, the APK from the release, declined proposals (v0.6.1); 2026-12-21 · the MCP launch contract, and mcp.launch in the manifest schema (v0.6.0); 2026-12-20 · mcp.launch in an app's manifest (v0.5.2); 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+Current build version: v0.7.0
+Last updated: 2026-12-29 · the FormBench section of the apps' READMEs, and fscores.zsh (v0.7.0); 2026-12-25 · removals named and held, switched-off apps, faulty manifests, rate limits, the APK from the release, declined proposals (v0.6.1); 2026-12-21 · the MCP launch contract, and mcp.launch in the manifest schema (v0.6.0); 2026-12-20 · mcp.launch in an app's manifest (v0.5.2); 2026-12-15 · android.package, the application id (v0.5.1); 2026-12-14 · FormAnything, FormLingo and FormMark paired in spec/ids.json; the platform fields of family.json and the manifest's platforms block (v0.5.0); 2026-12-09 · FormAvatar and FormSocial paired in spec/ids.json (v0.4.3); 2026-12-05 · FormChem and FormShot paired in spec/ids.json (v0.4.2); 2026-12-05 · FormDepth and FormBlocks paired in spec/ids.json (v0.4.1); 2026-12-02 · FormCite and FormLedger paired in spec/ids.json; the spec run every 12 hours as spec.yml (v0.4.0); 2026-11-25 · a proposal that is already open starts nothing, a branch already on the target is not pushed again, the token reaches git through its environment (v0.3.1); 2026-11-26 · plan, changed and apply; no secret in this repository (v0.3.0)
+
+### readmes.py, propose.py, targets.json · the FormBench section of the apps' READMEs
+- refers-to: scripts/readmes.py; scripts/propose.py :: load_readmes, every_target, plan_readme, earlier, next_readmes, chosen, readme_applied; targets.json :: readmes; docs/TARGETS.md "The apps' READMEs"
+- kind: feature
+- logged: v0.7.0 · 2026-12-29
+
+A target's generator lives in the target, which here would be 47 copies of one text. The rule exists so that the job with the token never runs a target's code; `readmes.py` is formadaptor's own code and nothing in the app's repository is run, so the rule's reason holds.
+
+`readmes` stands beside `targets`, not in it: `fadaptor --check` on the owner's computer reads `targets` and expects a `repository` in every row.
+
+The branch prefix is not `bot/formadaptor-something-`. `open_bot_pulls` takes every open pull request whose branch begins with a target's prefix as an older proposal and closes it, so in formMCP, formskills and form.ext the generator's proposal would have closed the README's. `load_readmes` refuses such a prefix.
+
+The branch's hash is of the section, not of the README. With the file's hash every other change to a README would close the open pull request and open a new one, and would ask again after a no.
+
+`earlier` also stops after a merged one. The same section merged and missing means somebody took it out.
+
+Name and compared product come from `scores.json`, so they are the words on the page. They go into HTML and Markdown in 47 repositories: `label` lets only letters, digits, spaces and `.,+'()/-` through.
+
+The section names no other product. More than twenty apps allow other vendors' names in their README only for a file format, and FormMorpheus's CI fails on them (`setup/lint_text`). The picture and the page behind it say what an app is measured against. The compared product is still read and checked, because it is one of the plan's facts.
+
+The pictures are checked for their type and for `<svg`, not only for 200, because a site can answer 200 with its page for an address it does not know. The section always names formai.tools; `FORMADAPTOR_SITE_BASE` changes only where the checks look, for a rehearsal.
+
+`matrix` without `--target` keeps its old meaning and asks nothing of the network, for `self-check.yml` and for an older `adaptor.yml`. Faults with the READMEs go to stderr and the summary, because the matrix is stdout, and never fail the other targets.
+
+`apply` writes the section into its own checkout and compares bytes, so a plan cannot carry another change of the README, and it takes title and text from `pull_text`, not from the plan.
+
+### fscores.zsh · the same by hand
+- refers-to: scripts/fscores.zsh; docs/OWNER_SETUP.md
+- kind: feature
+- logged: v0.7.0 · 2026-12-29
+
+For apps the release credential cannot reach, and for merging. It uses `readmes.py`, from the checkout it stands in or from formadaptor's `main`, so there is one text and one set of rules; the branch name is the workflow's, so neither route repeats the other. It works with `zsh fscores.zsh ...` and when sourced, as `fscores ...`. The clone holds README.md only (no blobs, sparse), because some apps are large.
+
+It holds and reads no address: git uses the name and address set on the computer, and `user.useConfigOnly` makes it stop instead of guessing one from the machine's name. `--merge` passes `--match-head-commit`, so what is merged is what was compared. The variables at the top can be set from outside, for a rehearsal.
+
+Rehearsed on Linux with zsh 5.9, a stand-in for `gh` and local repositories: check, open, open again, no git identity, checks failed, going and missing, a pull request with one line more, a closed one, merge. Not run: macOS, the real `gh`, GitHub.
 
 ### propose.py · what leaves a target
 - refers-to: scripts/propose.py :: plan, registry_number, body_of; docs/TARGETS.md

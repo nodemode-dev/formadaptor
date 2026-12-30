@@ -12,7 +12,7 @@ Tests live in `tests/`; `python3 -m pytest tests -q -p no:cacheprovider` runs th
 - No `${{ }}` expression inside a `run:` script: values reach the shell through `env:`.
 - Least permissions at the top of each workflow, widened per job; every job that publishes or proposes is guarded by `github.repository == 'nodemode-dev/formadaptor'` and `main`.
 - Nothing from a private repository appears in any output: a private app is an id with `public: false`.
-- formadaptor never pushes to `main` anywhere and never writes a target's file itself.
+- formadaptor never pushes to `main` anywhere and never writes a target's file itself. The one exception is the FormBench section of an app's `README.md` (`scripts/readmes.py`): only between its two markers, never with a number in it, and proposed once.
 - Every target declares its kept copy of the spec as `spec_copy`, also listed in its `files`; a proposal is only ever output and copy together, never the copy alone.
 - formadaptor copies each field of the spec from its source and decides none of them: `state` is the registry's `catalog.state`. Which apps count as live is the owner's decision.
 - A target whose generator does not yet write its kept copy stays `enabled: false` (today `profile`); a disabled target is a skip in both workflows, never a failure.

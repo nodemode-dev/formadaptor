@@ -1,8 +1,8 @@
 # formadaptor
 
-formadaptor keeps every repository that lists the Form apps in step with one family spec. It reads formcompiler's registry, asks GitHub which app repositories are public and which release each public app last published, and writes `family.json`, published on this repository's `spec` branch. formcompiler's `adaptor.yml` then runs each target repository's own generator against that file and opens a pull request in the target when its committed files differ. The targets are formMCP, formskills, form.ext and formai-templates (the organisation profile is listed and off). formadaptor holds no secret, never pushes to `main` anywhere, never writes a target's file itself and never runs app code. It is a set of standard-library Python scripts and two JSON schemas; there is no app, no user interface and no Android build.
+formadaptor keeps every repository that lists the Form apps in step with one family spec. It reads formcompiler's registry, asks GitHub which app repositories are public and which release each public app last published, and writes `family.json`, published on this repository's `spec` branch. formcompiler's `adaptor.yml` then runs each target repository's own generator against that file and opens a pull request in the target when its committed files differ. The targets are formMCP, formskills, form.ext and formai-templates (the organisation profile is listed and off). formadaptor holds no secret, never pushes to `main` anywhere, never writes a target's file itself (except the FormBench section of the apps' READMEs) and never runs app code. It is a set of standard-library Python scripts and two JSON schemas; there is no app, no user interface and no Android build.
 
-**Current version:** v0.6.1 (from `VERSION`) · **Stack:** Python 3 standard library (scripts run as `python3 -I`), JSON Schema draft 2020-12, GitHub Actions · **Platforms:** runs on GitHub Actions (ubuntu-24.04) and on any machine with Python 3 and a formcompiler checkout; no desktop, Android or web build
+**Current version:** v0.7.0 (from `VERSION`) · **Stack:** Python 3 standard library (scripts run as `python3 -I`), JSON Schema draft 2020-12, GitHub Actions · **Platforms:** runs on GitHub Actions (ubuntu-24.04) and on any machine with Python 3 and a formcompiler checkout; no desktop, Android or web build
 
 ## Status at a glance
 
@@ -14,7 +14,8 @@ formadaptor keeps every repository that lists the Form apps in step with one fam
 | Platform fields (v0.5.0) and `android.package` (v0.5.1) | In use; optional in the schema |
 | Advisory check (`scripts/advisory.py`) | Reports only; never fails a run |
 | Agent manifests of the apps | In the latest spec build the owner reported, eight apps' manifests at their release tags did not follow the schema, so their counts were left out (see [[Troubleshooting]]) |
-| Tests | 82 tests in 5 files; actionlint in CI |
+| FormBench section in the apps' READMEs (`scripts/readmes.py`) | Enabled; starts once formai.tools serves the scores |
+| Tests | 127 tests in 6 files; actionlint in CI |
 | Spec build against GitHub itself | Not run in the build sandbox (BUILD_NOTES); runs in the `spec` workflow |
 
 ## Where to go

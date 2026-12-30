@@ -1,5 +1,37 @@
 # Owner setup
 
+## The FormBench scores in the 47 READMEs
+
+Nothing new to set up: the pull requests are opened with the credential that already makes every app's release. In order:
+
+1. Release the website first. It is ready when <https://formai.tools/benchmarks/formcad/score.svg> shows the picture. Before that, a run looks, says so and proposes nothing.
+2. Merge formadaptor's pull request, then formcompiler's. In the other order the `adaptor` run fails until both are in.
+3. Open <https://github.com/nodemode-dev/formcompiler/actions/workflows/adaptor.yml>. Press Run workflow, keep the branch `main`, type `readme` under the target, press the green Run workflow. (In the terminal: `gh workflow run adaptor.yml -R nodemode-dev/formcompiler -f target=readme`.)
+4. If the run says Waiting: open it, press Review deployments, tick `release`, press Approve and deploy.
+5. The run opens eight pull requests, each named "docs(readme): FormBench scores". Its summary names them. Wait until it has finished and start it again for the next eight; six runs do all 47. Or leave it: it runs by itself every 12 hours and takes eight each time.
+6. Merge them, on GitHub with Create a merge commit, or all of those with passed checks at once:
+
+```sh
+curl -fsSL -o ~/Downloads/fscores.zsh https://raw.githubusercontent.com/nodemode-dev/formadaptor/main/scripts/fscores.zsh
+zsh ~/Downloads/fscores.zsh --merge
+```
+
+`--merge` merges only a pull request that changes the FormBench section of `README.md` and nothing else, and says why it left another alone. Run it again for those whose checks were still going. When a run's summary says "47 in step, 0 to propose now", it is finished, and nothing more has to be done when scores change.
+
+If the summary says that the release App or the token cannot reach an app's repository, the credential has no "Pull requests: read and write" there. Either add it (step 4 below) or open those pull requests yourself, signed with your key:
+
+```sh
+zsh ~/Downloads/fscores.zsh --check
+zsh ~/Downloads/fscores.zsh formcad formvis
+zsh ~/Downloads/fscores.zsh --all
+```
+
+The first line changes nothing and shows where each app stands. The second opens the pull requests for the apps you name, the third for all that still need one. Then `--merge` as above. It needs `gh` signed in and uses git's own name and address on your computer, as `formpr` does. The workflow sees these pull requests as its own and opens no second one.
+
+To switch it off, set `"enabled": false` under `readmes` in `targets.json`.
+
+## The first setup
+
 The first setup has run: proposals have been merged in formMCP, formskills, form.ext and formai-templates. The steps those needed are kept here as a reference for setting up again or adding a target. Still open: the profile target (step 6). In order:
 
 1. Create the empty public repository `nodemode-dev/formadaptor`. Push `main` once, then push `feat/first-build-0.1.0` and open its pull request. Merge with a merge commit (no squash) so each commit and its signature stay.
